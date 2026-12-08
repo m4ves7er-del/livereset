@@ -14,6 +14,8 @@ public class NeustartNativePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "healthAuthorize", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "healthRead", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "healthSaveMindful", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "healthSaveWater", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openUrl", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "notifyPermission", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "notifySchedule", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "notifyOne", returnType: CAPPluginReturnPromise),
@@ -24,11 +26,32 @@ public class NeustartNativePlugin: CAPPlugin, CAPBridgedPlugin {
 
     private let store = HKHealthStore()
 
+    // MARK: - Links (Kurzbefehl → neustart66://health?...)
+
+    override public func load() {
+        NotificationCenter.default.addObserver(forName: .capacitorOpenURL, object: nil, queue: .main) { [weak self] note in
+            guard let obj = note.object as? [String: Any], let url = obj["url"] as? URL else { return }
+            self?.notifyListeners("openUrl", data: ["url": url.absoluteString], retainUntilConsumed: true)
+        }
+    }
+
+    @objc func openUrl(_ call: CAPPluginCall) {
+        guard let s = call.getString("url"), let url = URL(string: s) else {
+            call.reject("Ungültiger Link")
+            return
+        }
+        DispatchQueue.main.async {
+            UIApplication.shared.open(url, options: [:]) { ok in
+                if ok { call.resolve() } else { call.reject("Link konnte nicht geöffnet werden") }
+            }
+        }
+    }
+
     // MARK: - Apple Health
 
     private func readTypes() -> Set<HKObjectType> {
         var s = Set<HKObjectType>()
-        let q: [HKQuantityTypeIdentifier] = [.stepCount, .activeEnergyBurned, .appleExerciseTime]
+        let q: [HKQuantityTypeIdentifier] = [.stepCount, .activeEnergyBurned, .appleExerciseTime, .dietaryWater]
         for id in q { if let t = HKObjectType.quantityType(forIdentifier: id) { s.insert(t) } }
         if let t = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) { s.insert(t) }
         if let t = HKObjectType.categoryType(forIdentifier: .mindfulSession) { s.insert(t) }
@@ -39,8 +62,14 @@ public class NeustartNativePlugin: CAPPlugin, CAPBridgedPlugin {
     private func writeTypes() -> Set<HKSampleType> {
         var s = Set<HKSampleType>()
         if let t = HKObjectType.categoryType(forIdentifier: .mindfulSession) { s.insert(t) }
+        if let t = HKObjectType.quantityType(forIdentifier: .dietaryWater) { s.insert(t) }
         return s
     }
+
+    private static let boxTypes: Set<HKWorkoutActivityType> = [.boxing, .kickboxing, .martialArts]
+    private static let kraftTypes: Set<HKWorkoutActivityType> = [.traditionalStrengthTraining, .functionalStrengthTraining, .coreTraining, .crossTraining]
+    private static let cardioTypes: Set<HKWorkoutActivityType> = [.running, .cycling, .rowing, .elliptical, .swimming, .stairClimbing,
+        .jumpRope, .mixedCardio, .highIntensityIntervalTraining, .hiking, .walking, .stairs, .stepTraining, .handCycling, .crossCountrySkiing]
 
     @objc func healthAvailable(_ call: CAPPluginCall) {
         call.resolve(["available": HKHealthStore.isHealthDataAvailable()])
@@ -165,9 +194,25 @@ public class NeustartNativePlugin: CAPPlugin, CAPBridgedPlugin {
             }
         }
         group.enter()
+        sumQuantity(.dietaryWater, HKUnit.liter(), start, end) { v in
+            if let v = v, v > 0 { put("water", (v * 100).rounded() / 100) }
+            group.leave()
+        }
+        group.enter()
         mergedSeconds(HKObjectType.workoutType(), start, end, { _ in true }) { secs in
             if secs > 0 { put("workout", Int((secs / 60).rounded())) }
             group.leave()
+        }
+        let kinds: [(String, Set<HKWorkoutActivityType>)] = [("box", Self.boxTypes), ("kraft", Self.kraftTypes), ("cardio", Self.cardioTypes)]
+        for (key, types) in kinds {
+            group.enter()
+            mergedSeconds(HKObjectType.workoutType(), start, end, { s in
+                guard let w = s as? HKWorkout else { return false }
+                return types.contains(w.workoutActivityType)
+            }) { secs in
+                if secs > 0 { put(key, Int((secs / 60).rounded())) }
+                group.leave()
+            }
         }
 
         group.notify(queue: .main) {
@@ -191,6 +236,35 @@ public class NeustartNativePlugin: CAPPlugin, CAPBridgedPlugin {
                 call.resolve(["saved": ok])
             }
         }
+    }
+
+    @objc func healthSaveWater(_ call: CAPPluginCall) {
+        guard let type = HKQuantityType.quantityType(forIdentifier: .dietaryWater),
+              let ml = call.getDouble("ml"), ml != 0 else {
+            call.reject("Ungültige Menge")
+            return
+        }
+        let at = Date(timeIntervalSince1970: (call.getDouble("at") ?? Date().timeIntervalSince1970 * 1000) / 1000)
+        if ml > 0 {
+            let sample = HKQuantitySample(type: type, quantity: HKQuantity(unit: HKUnit.literUnit(with: .milli), doubleValue: ml),
+                                          start: at, end: at)
+            store.save(sample) { ok, err in
+                if let err = err { call.reject(err.localizedDescription) } else { call.resolve(["saved": ok]) }
+            }
+            return
+        }
+        // Rückgängig: den letzten eigenen Eintrag des Tages löschen.
+        let dayStart = Calendar.current.startOfDay(for: at)
+        let pred = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            HKQuery.predicateForSamples(withStart: dayStart, end: dayStart.addingTimeInterval(86400), options: []),
+            HKQuery.predicateForObjects(from: HKSource.default())
+        ])
+        let sort = [NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: false)]
+        let q = HKSampleQuery(sampleType: type, predicate: pred, limit: 1, sortDescriptors: sort) { [weak self] _, samples, _ in
+            guard let self = self, let last = samples?.first else { call.resolve(["deleted": false]); return }
+            self.store.delete(last) { ok, _ in call.resolve(["deleted": ok]) }
+        }
+        store.execute(q)
     }
 
     // MARK: - Erinnerungen

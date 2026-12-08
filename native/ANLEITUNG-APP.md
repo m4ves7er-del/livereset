@@ -36,6 +36,7 @@ Die Datei wird bei jeder Änderung an der App automatisch neu gebaut.
 ## In der App einrichten
 
 - **Apple Health:** Tools → „Mit Apple Health verbinden“ → alles erlauben. Ab dann werden Schritte, Trainingsminuten, Schlaf und Achtsamkeitsminuten bei jedem Öffnen übernommen. Garmin-Daten kommen mit, wenn Garmin Connect mit Health verbunden ist (Garmin Connect → Mehr → Einstellungen → Verbundene Apps → Apple Health).
+- **Wenn Apple Health nicht verbindet:** Mit einer kostenlosen Apple-ID nimmt Sideloadly die Health-Berechtigung oft nicht mit. Die App zeigt dann „Missing com.apple.developer.healthkit entitlement“. Nimm in dem Fall „Plan B: Werte per Kurzbefehl holen“ unter Tools → Apple Health. Dort steht Schritt für Schritt, wie du den Kurzbefehl „Neustart Health“ anlegst. Danach holt ein Tipp in der App Schritte und Trainingsminuten aus Health.
 - **Erinnerungen:** Profil → Erinnerungen → „Erinnerungen einschalten“. Dazu gehört auch die Zahl am App-Symbol.
 - **Deinen bisherigen Stand mitnehmen:**
   1. In der Web-App (Home-Bildschirm-Version) unter Profil auf **„Sicherung kopieren“** tippen.

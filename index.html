@@ -249,6 +249,32 @@ details.lib{padding:0;margin-bottom:10px}details.lib>summary{padding:14px 16px;m
 .libq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 16px}
 .libq .btn{min-width:56px;font-size:20px;padding:6px 12px}.libq .btn[disabled]{font-size:14px;opacity:.6;cursor:default}
 .hk{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--card2)}
+.water .wtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wnum{font:800 34px/1 'Barlow Condensed',Inter,sans-serif}.wnum small{font-size:18px;color:var(--mut);font-weight:700}
+.wbtn{min-width:52px;font-size:18px}
+.glasses{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.glasses i{width:18px;height:26px;border:2px solid #3a5d80;border-radius:3px 3px 6px 6px;background:transparent;transition:background .25s}
+.glasses i.on{background:linear-gradient(#7cb3f5,#3b82f6);border-color:#7cb3f5;box-shadow:0 0 8px rgba(124,179,245,.35)}
+.glasses i.ex{border-style:dashed}
+.prog{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));background:linear-gradient(120deg,var(--card) 50%,color-mix(in srgb,var(--gold) 12%,var(--card)))}
+.prog h3,.miss2 h3{margin:2px 0 0;font:800 22px/1.1 'Barlow Condensed',Inter,sans-serif;text-transform:uppercase}
+.prog.low{border-color:#3a5d80;background:linear-gradient(120deg,var(--card) 50%,rgba(124,179,245,.1))}
+.miss2{margin-top:16px;border-color:#3a5d80}
+.tag.lv{background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold)}
+.pct-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.pct-n{font:800 44px/1 'Barlow Condensed',Inter,sans-serif;color:var(--gold)}
+.pct-svg{width:100%;height:auto;margin-top:10px;display:block}
+.pct-list>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.pct-list b{color:var(--gold);white-space:nowrap}
+.how p{margin:8px 0}
+.rt{transition:background .4s,border-color .4s}
+.rt.work{border-color:#ff3d2e;background:linear-gradient(160deg,var(--card) 40%,rgba(255,61,46,.16))}
+.rt.rest{border-color:#3a5d80;background:linear-gradient(160deg,var(--card) 40%,rgba(124,179,245,.14))}
+.rt.done{border-color:var(--gold)}
+.rt-ph{text-align:center;margin:14px 0 0;font:700 16px 'Barlow Condensed',Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.rt.work .rt-ph{color:#ff6b5e}.rt.rest .rt-ph{color:#7cb3f5}
+.combo{text-align:center;min-height:40px;font:800 32px/1.2 'Barlow Condensed',Inter,sans-serif;color:var(--gold);margin:-4px 0 10px}
+.rt-opt{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px}.rt-opt input{width:20px;height:20px;accent-color:var(--pri)}
+.seg button[disabled]{opacity:.45}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -262,41 +288,83 @@ const K='neustart66-v1';
 const STATS=['Disziplin','Fokus','Stärke','Selbstvertrauen','Weisheit'];
 const XP={l:10,m:20,s:35},DL={l:'leicht',m:'mittel',s:'schwer'};
 const AREAS=[
- {id:'koerper',t:'Körper & Bewegung',q:[
+ {id:'boxen',t:'Boxen',q:[
+  ['3 Runden Schattenboxen (3 Min)','Stärke','l','Runden mit Pause sind Intervalltraining. In einer kleinen Studie steigerte Boxtraining die Ausdauer stärker als zügiges Gehen gleicher Dauer.','N'],
+  ['Boxtraining (Verein, Sandsack oder Pratzen)','Stärke','s','Eine Box-Einheit ist intensives Intervalltraining und zählt voll auf die 150 Min Bewegung pro Woche, die die WHO empfiehlt.','M'],
+  ['5 Min Seilspringen','Stärke','l','Klassisches Box-Warm-up: viel Intensität in kurzer Zeit, trainiert Ausdauer und Fußarbeit.','N'],
+  ['10 Min Technik: Kombinationen oder Fußarbeit','Weisheit','l','Kurze, häufige Übungseinheiten mit klarem Ziel lernen sich besser als seltene lange – gut belegt fürs Lernen von Bewegungen.','M']]},
+ {id:'cardio',t:'Cardio',q:[
   ['11 Min zügig gehen','Stärke','l','Schon 11 Min am Tag gehen mit rund 23 % weniger frühen Todesfällen und 18 % weniger Depressionsrisiko einher.','H'],
-  ['7.000 Schritte gehen','Stärke','m','Der Nutzen beginnt bei etwa 4.000 Schritten, der Großteil ist bei 7.000 erreicht. 10.000 sind keine Pflicht.','M'],
-  ['20 Min Sport oder Training','Stärke','m','Bewegung ist die am besten belegte Gewohnheit für Körper und Psyche – zählt auch als Gehen.','H'],
+  ['20 Min lockeres Cardio (Zone 2)','Stärke','m','Locker heißt: Du kannst noch reden. 150 Min davon pro Woche senken das Sterberisiko deutlich.','H'],
+  ['4×4-Intervalle (4 Min hart, 3 Min locker)','Stärke','s','Das norwegische 4×4-Training steigerte die Ausdauer (VO2max) in Studien stärker als gleichmäßiges Laufen. 1× pro Woche reicht.','M'],
+  ['7.000 Schritte gehen','Stärke','m','Der Nutzen beginnt bei etwa 4.000 Schritten, der Großteil ist bei 7.000 erreicht. 10.000 sind keine Pflicht.','M']]},
+ {id:'kraft',t:'Kraft',q:[
   ['Kraft-Kurzsatz: Liegestütze + Kniebeugen','Stärke','l','30–60 Min Krafttraining pro Woche gehen mit 10–20 % weniger Sterberisiko einher, mit Ausdauer kombiniert mit rund 40 %.','M'],
-  ['3× 1 Min außer Puste (Treppe, bergauf)','Stärke','l','Kurze, intensive Alltagsbewegung verbessert nachweislich die Fitness.','M'],
-  ['5 Min gehen nach dem Essen','Stärke','l','Gehen direkt nach einer Mahlzeit senkt die Blutzuckerspitze – in Studien mit Kontrollgruppe gezeigt.','M'],
-  ['Nach jeder Stunde Sitzen kurz aufstehen','Disziplin','l','Kurze Gehpausen senken den Blutzucker. Langes Sitzen ist mit höherem Sterberisiko verbunden.','M']]},
- {id:'schlaf',t:'Schlaf & Energie',q:[
+  ['Krafttraining (30 Min)','Stärke','s','Die WHO empfiehlt Krafttraining an 2 Tagen pro Woche. Kleine, regelmäßige Steigerungen sind das Grundprinzip.','H'],
+  ['45 Sek Plank (Rumpf)','Stärke','l','Ein stabiler Rumpf überträgt die Kraft aus den Beinen in den Schlag. Kostet eine Minute.','N'],
+  ['5 Min Mobility (Hüfte, Schultern)','Stärke','l','Hält Hüfte und Schultern beweglich für die Rotation beim Schlagen. Die Studienlage ist dünn, der Aufwand gering.','N']]},
+ {id:'fokus',t:'Fokus',q:[
+  ['25 Min Fokusblock ohne Benachrichtigungen','Fokus','m','Jeder Wechsel zwischen Aufgaben kostet Zeit und erzeugt Fehler – das ist gut belegt. Ein Block ohne Unterbrechung schützt davor.','M'],
+  ['Handy beim Arbeiten in einen anderen Raum','Fokus','l','Schon die Nähe des Handys kann Aufmerksamkeit kosten. Die Studien sind uneinheitlich, der Versuch kostet nichts.','N'],
+  ['1–3 Wenn-dann-Pläne für heute','Disziplin','l','„Wenn X, dann mache ich Y“ ist die am besten belegte Technik, um Vorsätze umzusetzen (d = 0,65).','H'],
+  ['3 konkrete Ziele für heute festlegen','Disziplin','l','Konkrete Ziele bringen mehr Leistung als „gib dein Bestes“ – einer der robustesten Befunde der Arbeitspsychologie.','M'],
+  ['5 Min Selbsttest: Gelerntes abrufen','Weisheit','l','Selbsttests und verteiltes Üben sind die zwei Lerntechniken mit dem höchsten belegten Nutzen.','H'],
+  ['10 Min lesen','Weisheit','l','Angenehmer Bildschirm-Ersatz am Abend. Kein 52-Bücher-Druck nötig.','N']]},
+ {id:'schlaf',t:'Schlaf',q:[
   ['Zur festen Zeit aufstehen (±30 Min)','Disziplin','m','Regelmäßiger Schlaf sagt die Lebenserwartung besser vorher als die Schlafdauer.','M'],
-  ['Letzter Kaffee bis 14 Uhr','Disziplin','l','Koffein kostet im Schnitt 45 Min Schlaf. Besserer Schlaf verbessert die Psyche nachweislich.','H'],
-  ['7+ Stunden schlafen','Stärke','m','Die niedrigste Sterblichkeit liegt bei rund 7 Stunden. Mehr Schlaf hob in einer Studie sogar den Lohn.','M'],
+  ['7+ Stunden schlafen','Stärke','m','Die niedrigste Sterblichkeit liegt bei rund 7 Stunden. Zu wenig Schlaf kostet Reaktionszeit und Konzentration.','M'],
+  ['Letzter Kaffee bis 14 Uhr','Disziplin','l','Koffein bis 6 Stunden vor dem Schlafen kostet im Schnitt rund 45 Min Schlaf.','H'],
   ['15 Min Tageslicht am Morgen','Stärke','l','Morgenlicht stellt die innere Uhr. Mehr Tageslicht hängt mit weniger Depression zusammen.','M'],
-  ['Alkoholfreier Tag','Disziplin','l','Auch moderates Trinken schützt nicht. Weniger ist immer besser.','M']]},
- {id:'geist',t:'Meditation & Ruhe',q:[
+  ['Handyfreie Stunde vor dem Zubettgehen','Disziplin','m','Schützt die feste Schlafenszeit – und Schlafregelmäßigkeit ist gut belegt.','N'],
+  ['To-do-Liste für morgen vor dem Zubettgehen','Weisheit','l','Wer abends die Aufgaben für morgen aufschrieb, schlief in einer Laborstudie schneller ein.','N']]},
+ {id:'wasser',t:'Wasser',q:[
+  ['2 Liter Wasser trinken','Disziplin','m','Schon 1–2 % Flüssigkeitsverlust können Aufmerksamkeit und Stimmung dämpfen. Die Studien sind nicht ganz einheitlich, der Aufwand ist klein.','M'],
+  ['Ein Glas Wasser direkt nach dem Aufstehen','Disziplin','l','An eine feste Routine gekoppelt wird eine Gewohnheit schneller automatisch („Habit Stacking“).','M'],
+  ['Trinkflasche immer griffbereit haben','Disziplin','l','Beim Schwitzen verlierst du schnell 1–2 % Körperwasser – genau der Bereich, in dem Konzentration leidet.','N']]},
+ {id:'geist',t:'Geist & Ruhe',q:[
   ['5 Min meditieren','Fokus','l','Senkt Stress und Burnout zuverlässig und verbessert die Aufmerksamkeit ein wenig.','M'],
-  ['5 Min langsam atmen (lang ausatmen)','Fokus','l','Langsames Atmen senkt Stress und Angst leicht bis mittel – mit minimalem Aufwand.','M'],
+  ['2 Min Atemübung (Seufzer-Atmung)','Fokus','l','5 Min zyklisches Seufzen am Tag hob in einer Stanford-Studie die Stimmung stärker als Achtsamkeitsmeditation.','M'],
   ['20 Min draußen im Grünen','Fokus','l','Schon 10–20 Min Natur verbessern Stimmung und Stresswerte. Zählt gleichzeitig als Bewegung.','N'],
   ['3 gute Dinge aufschreiben','Weisheit','l','Dankbarkeit hebt die Stimmung leicht. 1–3 Mal pro Woche reicht.','M'],
-  ['Einen Moment bewusst genießen','Weisheit','l','Bewusstes Genießen zeigt in Studien gute Effekte aufs Wohlbefinden.','N']]},
- {id:'karriere',t:'Fokus & Karriere',q:[
-  ['1–3 Wenn-dann-Pläne für heute','Disziplin','l','„Wenn X, dann mache ich Y“ ist die am besten belegte Technik, um Vorsätze umzusetzen (d = 0,65).','H'],
-  ['25 Min Fokusblock ohne Benachrichtigungen','Fokus','m','Weniger Unterbrechungen, mehr echte Arbeit. Kurze Blöcke reichen.','N'],
-  ['5 Min Selbsttest: Gelerntes abrufen','Weisheit','l','Selbsttests und verteiltes Üben sind die zwei Lerntechniken mit dem höchsten belegten Nutzen.','H'],
-  ['5 Min Abendreflexion: Was lerne ich aus heute?','Weisheit','l','Kurze Reflexion am Tagesende steigerte in einem Feldexperiment die Leistung.','N'],
-  ['10 Min lesen','Weisheit','l','Angenehmer Bildschirm-Ersatz am Abend. Kein 52-Bücher-Druck nötig.','N']]},
- {id:'sozial',t:'Kontakte & Mut',q:[
-  ['Mit jemand Neuem reden oder alten Kontakt anschreiben','Selbstvertrauen','m','Hebt die Stimmung mehr als erwartet. Lose Bekannte bringen die meisten neuen Jobchancen.','M'],
-  ['Eine bewusste Freundlichkeit','Selbstvertrauen','l','Freundlichkeit steigert dein eigenes Wohlbefinden – klein, aber robust.','M'],
-  ['Kalt-Finish: 30 Sek kalt duschen','Selbstvertrauen','l','Willenskraft-Challenge. Weniger Krankmeldungen, aber kein Stimmungseffekt. Nicht direkt nach Krafttraining.','O']]},
- {id:'digital',t:'Digitale Balance',q:[
   ['Social Media max. 30 Min','Fokus','m','Ein 30-Minuten-Limit senkte in einer Studie Einsamkeit und Niedergeschlagenheit. Vor allem gewinnst du Zeit.','N'],
-  ['Handyfreie Stunde vor dem Zubettgehen','Disziplin','m','Schützt die feste Schlafenszeit – und Schlafregelmäßigkeit ist gut belegt.','N']]}];
+  ['Kalt-Finish: 30 Sek kalt duschen','Selbstvertrauen','l','Willenskraft-Challenge. Weniger Krankmeldungen, aber kein Stimmungseffekt. Nicht direkt nach Krafttraining.','O']]}];
+const PROG=[
+ {k:'push',re:/liegestütz/i,base:10,step:1,min:3,max:60,f:n=>`Kraft-Kurzsatz: ${n} Liegestütze + ${n} Kniebeugen`},
+ {k:'shadow',re:/schattenbox/i,base:3,step:1,min:1,max:12,f:n=>`${n} ${n===1?'Runde':'Runden'} Schattenboxen (3 Min)`},
+ {k:'rope',re:/seilspring/i,base:5,step:1,min:1,max:20,f:n=>`${n} Min Seilspringen`},
+ {k:'plank',re:/plank/i,base:45,step:5,min:15,max:180,f:n=>`${n} Sek Plank (Rumpf)`},
+ {k:'zone2',re:/zone 2/i,base:20,step:5,min:10,max:60,f:n=>`${n} Min lockeres Cardio (Zone 2)`},
+ {k:'focus',re:/fokusblock/i,base:25,step:5,min:10,max:90,f:n=>`${n} Min Fokusblock ohne Benachrichtigungen`},
+ {k:'medit',re:/min meditieren/i,base:5,step:1,min:2,max:20,f:n=>`${n} Min meditieren`},
+ {k:'steps',re:/schritte gehen/i,base:7000,step:500,min:3000,max:12000,f:n=>`${num(n)} Schritte gehen`},
+ {k:'read',re:/min lesen/i,base:10,step:5,min:5,max:45,f:n=>`${n} Min lesen`},
+ {k:'tech',re:/min technik/i,base:10,step:2,min:4,max:30,f:n=>`${n} Min Technik: Kombinationen oder Fußarbeit`},
+ {k:'water',re:/liter wasser/i,base:2,step:.25,min:1.5,max:3.5,f:n=>`${num(n)} Liter Wasser trinken`}];
+const progOf=q=>q.pg&&PROG.find(p=>p.k===q.pg.k);
+function progSetup(q){if(q.pg)return q;const p=PROG.find(p=>p.re.test(q.t));if(!p)return q;const m=q.t.match(/(\d+(?:[.,]\d+)*)/);let n=m?toNum(m[1]):p.base;if(!(n>=p.min&&n<=p.max))return q;
+ q.pg={k:p.k,n,b:n,lv:1,since:today()};q.t=p.f(n);q.auto=inferAuto(q.t);return q}
+function progOffer(){const t=today();for(const q of S.quests){const p=progOf(q);if(!p||q.pg.snz===t)continue;let done=0,miss=0,days=0;
+  for(let d=q.pg.since;d<=t;d=add(d,1)){const ok=!!(S.log[d]&&S.log[d].done[q.id]);if(ok)done++;if(d<t&&d>=S.start){days++;if(!ok)miss++}}
+  if(done>=5&&q.pg.n<p.max)return{q,p,up:1,done,next:p.f(Math.min(p.max,+(q.pg.n+p.step).toFixed(2)))};
+  if(days>=7&&miss>=5&&q.pg.n>p.min)return{q,p,up:0,next:p.f(Math.max(p.min,+(q.pg.n-p.step).toFixed(2)))}}return null}
+function progCard(){const o=progOffer();if(!o)return'';return o.up?`<div class="card prog"><p class="fe-k">1 % besser</p><h3>Bereit für die nächste Stufe?</h3><p class="sm" style="margin:4px 0 10px">Du hast „${esc(o.q.t)}“ ${o.done}× geschafft. Nächste Stufe: <b>${esc(o.next)}</b></p><div class="row"><button class="btn" data-pg="up:${o.q.id}">Steigern · +15 XP</button><button class="btn ghost" data-pg="stay:${o.q.id}">Noch eine Runde so</button></div></div>`
+ :`<div class="card prog low"><p class="fe-k">Lieber klein als gar nicht</p><h3>Diese Quest hakt gerade</h3><p class="sm" style="margin:4px 0 10px">„${esc(o.q.t)}“ hat zuletzt selten geklappt. Mach sie kleiner – die kleine Version zählt genauso: <b>${esc(o.next)}</b></p><div class="row"><button class="btn" data-pg="down:${o.q.id}">Kleiner machen</button><button class="btn ghost" data-pg="stay:${o.q.id}">Bleibt so</button></div></div>`}
+function onePct(){const ks=Object.keys(S.days).sort(),pts=[1];let v=1;ks.forEach(d=>{const r=S.days[d];v*=r.pass?1.01:r.shield?1:.99;pts.push(v)});if(pctOf(today())>=need()){v*=1.01;pts.push(v)}return pts}
+function pctCard(){const pts=onePct(),n=pts.length-1,v=pts[n],W=320,H=130,mx=Math.max(8,n),ideal=Math.pow(1.01,mx),hi=Math.max(ideal,...pts)*1.02,lo=Math.min(.95,...pts);
+ const X=i=>(i/mx*(W-8)+4).toFixed(1),Y=x=>(H-6-(x-lo)/(hi-lo)*(H-14)).toFixed(1);
+ const line=pts.map((x,i)=>(i?'L':'M')+X(i)+' '+Y(x)).join(' ');let id='';for(let i=0;i<=mx;i++)id+=(i?'L':'M')+X(i)+' '+Y(Math.pow(1.01,i));
+ const pq=S.quests.filter(q=>progOf(q));const ch=(v-1)*100;
+ return`<h2>1 %-Methode</h2><div class="card"><div class="pct-top"><div><p class="fe-k">Dein 1 %-Index</p><b class="pct-n">${v.toFixed(2).replace('.',',')}</b></div><p class="sm mut" style="margin:0;text-align:right">${ch>=0?'+':''}${ch.toFixed(0)} % seit Start<br>${n} ${n===1?'Tag':'Tage'} gezählt</p></div>
+ <svg viewBox="0 0 ${W} ${H}" class="pct-svg" role="img" aria-label="Verlauf deines 1 %-Index"><path d="${id}" fill="none" stroke="#5a4a40" stroke-width="1.5" stroke-dasharray="4 4"/><path d="${line}" fill="none" stroke="var(--pri)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(n)}" cy="${Y(v)}" r="4.5" fill="var(--gold)"/></svg>
+ <p class="sm mut" style="margin:4px 0 10px">Jeder geschaffte Tag: ×1,01. Jeder verpasste: ×0,99. Ein Schild-Tag hält den Wert. Gestrichelt: jeden Tag 1 % besser.</p>
+ ${pq.length?`<div class="pct-list">${pq.map(q=>{const p=progOf(q),g=q.pg.b?Math.round((q.pg.n/q.pg.b-1)*100):0;return`<div><span>${esc(q.t)}</span><b>Stufe ${q.pg.lv}${g>0?' · +'+g+' %':''}</b></div>`}).join('')}</div>`:''}
+ <details class="sm" style="margin-top:10px"><summary>Was hinter der 1 %-Methode steckt</summary><div class="how">
+ <p><b>Die Idee</b> (James Clear, „Atomic Habits“): Kleine Verbesserungen summieren sich wie Zinsen. 1,01 hoch 365 ergibt rund 37,8. Wer jeden Tag 1 % nachlässt, landet bei 0,03.</p>
+ <p><b>Was davon belegt ist:</b> Gewohnheiten entstehen durch Wiederholung im gleichen Zusammenhang, im Schnitt in rund 66 Tagen (je nach Person 18 bis 254). Ein einzelner verpasster Tag bremst das kaum. Im Training ist die schrittweise Steigerung der Belastung das Grundprinzip. Große Sprünge erhöhen das Verletzungsrisiko.</p>
+ <p><b>Was nicht stimmt:</b> Niemand wird wirklich jeden Tag 1 % besser. Fortschritt kommt am Anfang schnell, dann folgen Plateaus. Die „37-mal besser“ sind ein Bild, kein Messwert. Auch die berühmte Erfolgsgeschichte des britischen Radsports mit den „Marginal Gains“ ist umstritten.</p>
+ <p><b>So nutzt die App das:</b> Quests mit Zahl steigen in kleinen Stufen – aber erst, wenn du sie 5× geschafft hast, und nur, wenn du zustimmst. Klappt eine Quest eine Woche lang kaum, schlägt die App vor, sie kleiner zu machen. Und nach einem verpassten Tag gilt: nie zweimal verpassen.</p></div></details></div>`}
 const EVL={H:'Stark belegt',M:'Gut belegt',N:'Schwach belegt',O:'Challenge'};
-const BONUS=[['Schreib einem alten Kontakt','Selbstvertrauen'],['Räum 10 Minuten lang auf','Disziplin'],['20 Min spazieren – ohne Handy','Fokus'],['Nimm heute überall die Treppe','Stärke'],['Geh nach dem Abendessen 10 Min raus','Stärke'],['Mach jemandem ein ehrliches Kompliment','Selbstvertrauen'],['Sprich eine fremde Person an (Kassiererin zählt)','Selbstvertrauen'],['Kalt-Finish: 30 Sek kalt duschen','Selbstvertrauen'],['5 Min Mobility vor dem Schlafen','Stärke'],['Geh 15 Minuten früher ins Bett','Disziplin'],['Lies 10 Min statt zu scrollen','Weisheit'],['Sag einmal bewusst Nein','Selbstvertrauen'],['Eine Stunde ohne Bildschirm','Fokus'],['3 gute Dinge von dieser Woche aufschreiben','Weisheit'],['Bring jemandem etwas bei, das du kannst','Weisheit'],['Ein Glas Wasser direkt nach dem Aufstehen','Disziplin']];
+const BONUS=[['Schreib einem alten Kontakt','Selbstvertrauen'],['Räum 10 Minuten lang auf','Disziplin'],['20 Min spazieren – ohne Handy','Fokus'],['Nimm heute überall die Treppe','Stärke'],['1 Extra-Runde Schattenboxen','Stärke'],['Vor jeder Mahlzeit ein Glas Wasser','Disziplin'],['10 Min Dehnen nach dem Training','Stärke'],['Handy heute Abend um 21 Uhr weglegen','Disziplin'],['Geh nach dem Abendessen 10 Min raus','Stärke'],['Mach jemandem ein ehrliches Kompliment','Selbstvertrauen'],['Sprich eine fremde Person an (Kassiererin zählt)','Selbstvertrauen'],['Kalt-Finish: 30 Sek kalt duschen','Selbstvertrauen'],['5 Min Mobility vor dem Schlafen','Stärke'],['Geh 15 Minuten früher ins Bett','Disziplin'],['Lies 10 Min statt zu scrollen','Weisheit'],['Sag einmal bewusst Nein','Selbstvertrauen'],['Eine Stunde ohne Bildschirm','Fokus'],['3 gute Dinge von dieser Woche aufschreiben','Weisheit'],['Bring jemandem etwas bei, das du kannst','Weisheit'],['Ein Glas Wasser direkt nach dem Aufstehen','Disziplin']];
 const BOSSES=[
  ['Prokrastinor','Herr der Deadlines','Fang doch morgen an. Morgen ist auch noch ein Tag.','Okay … vielleicht war heute doch ein guter Tag.','#ff6a1f'],
  ['Der Doomscroller','Wächter der Endlosschleife','Nur noch ein Video. Versprochen.','Akku leer. Und ich auch.','#6aa8ff'],
@@ -311,7 +379,7 @@ const BOSSES=[
 const RANKS=[[1,'Rekrut'],[3,'Anwärter'],[5,'Krieger'],[8,'Veteran'],[11,'Champion'],[15,'Meister'],[20,'Legende']];
 const PROMPTS=['Was lief heute gut?','Wofür bist du heute dankbar?','Was hat dich heute Kraft gekostet?','Was machst du morgen besser?','Worauf bist du heute stolz?','Welche Ausrede hast du heute besiegt?','Was hast du heute gelernt?'];
 const MOODS=['Mies','Naja','Okay','Gut','Stark'];
-const MET={steps:'Schritte',active:'Aktivminuten',sleep:'Schlaf (Std.)',medit:'Meditation (Min.)',focus:'Fokus-Timer (Min.)'},UNIT={steps:'Schritten',active:'Aktivminuten',sleep:'Std. Schlaf',medit:'Min. Meditation',focus:'Fokus-Minuten'};
+const MET={steps:'Schritte',active:'Aktivminuten',sleep:'Schlaf (Std.)',medit:'Meditation (Min.)',focus:'Fokus-Timer (Min.)',water:'Wasser (Liter)',rounds:'Box-Runden (Timer)',box:'Boxtraining (Min.)',kraft:'Krafttraining (Min.)',cardio:'Cardio (Min.)'},UNIT={steps:'Schritten',active:'Aktivminuten',sleep:'Std. Schlaf',medit:'Min. Meditation',focus:'Fokus-Minuten',water:'Liter Wasser',rounds:'Box-Runden',box:'Min. Boxen',kraft:'Min. Kraft',cardio:'Min. Cardio'};
 const RAR=['Gewöhnlich','Selten','Episch','Legendär'],LXP=[5,15,40,100];
 const RELICS=[['kiesel','Kiesel der Geduld',0],['feder','Leichte Feder',0],['kerze','Kerzenstummel',0],['kompass','Alter Kompass',0],['holzschwert','Holzschwert',0],['lederband','Lederband',0],['muenze','Kupfermünze',0],['wanderstein','Wanderstein',0],
  ['schluessel','Silberner Schlüssel',1],['eule','Eulenfeder',1],['sanduhr','Sanduhr des Fokus',1],['wolfszahn','Wolfszahn',1],['mondstein','Mondstein',1],['phiole','Kristallphiole',1],
@@ -335,14 +403,20 @@ const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.a
 const num=n=>Number(n||0).toLocaleString('de-DE',{maximumFractionDigits:1});
 const busyInput=()=>!!(document.activeElement&&document.activeElement.matches('textarea,input,select'));
 function inferAuto(t){const m=t.match(/(\d+(?:[.,]\d+)?)/),v=m?parseFloat(m[1].replace('.','').replace(',','.')):null;
+ {const w=t.match(/(\d+(?:[.,]\d+)?)\s*(?:l\b|liter)/i);if(w&&/wasser/i.test(t))return{m:'water',v:parseFloat(w[1].replace(',','.'))}}
+ if(/schattenbox/i.test(t))return{m:'rounds',v:v&&v<=20?v:3};
+ if(/boxtraining|sandsack|pratzen/i.test(t))return{m:'box',v:30};
+ if(/krafttraining/i.test(t))return{m:'kraft',v:v&&v<=180?v:30};
+ if(/zone 2|cardio|4×4/i.test(t))return{m:'cardio',v:/4×4/.test(t)?25:v&&v<=300?v:20};
  if(/zügig/i.test(t))return{m:'active',v:v&&v<=300?v:11};
  if(/schritt/i.test(t))return{m:'steps',v:v&&v>=500?v:8000};
- if(/schlaf/i.test(t))return{m:'sleep',v:v&&v<=12?v:7};
+ if(/stunden schlaf|std\.? schlaf|schlaf\b/i.test(t)&&!/vor dem/i.test(t))return{m:'sleep',v:v&&v<=12?v:7};
  if(/medit/i.test(t))return{m:'medit',v:v&&v<=120?v:10};
  if(/deep work|fokus/i.test(t))return{m:'focus',v:v&&v<=240?v:25};
  if(/sport|training|workout|joggen|laufen|radfahren|fitness/i.test(t))return{m:'active',v:v&&v<=300?v:30};return null}
 function migrate(){if(!S)return;S.kcalGoal=S.kcalGoal||2200;S.rem=S.rem||{m:'08:00',e:'20:30'};S.quests.forEach(q=>{if(!('auto' in q))q.auto=inferAuto(q.t)});if(!S.mig3){S.quests.forEach(q=>{if(!q.auto){const a=inferAuto(q.t);if(a)q.auto=a}});S.mig3=1}
  if(!S.mig2){S.mig2=1;S.quests.forEach(q=>{if(!q.auto){const a=inferAuto(q.t);if(a&&(a.m==='medit'||a.m==='focus'))q.auto=a}})}
+ if(!S.mig4){S.mig4=1;S.quests.forEach(q=>{const a=progSetup(q);if(!a.auto)a.auto=inferAuto(a.t)})}S.waterGoal=S.waterGoal||2000;S.rt=S.rt||{rounds:6,work:180,rest:60,combo:true};if(S.rem&&!S.rem.b)S.rem.b='22:30';
  if(S.shields==null)S.shields=1;S.fx=S.fx||{sound:true,haptic:true,fx:true};S.pity=S.pity||{r:0,l:0};S.ach=S.ach||{};S.mile=S.mile||{}}
 let S=null;try{S=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
 let view='heute',onb={step:0,name:'',areas:[],hard:false,qs:[]};
@@ -369,16 +443,17 @@ function evaluate(){const t=today();let d=S.evalUntil?add(S.evalUntil,1):S.start
   if(S.hard&&!pass&&!shield){let f=0,e=d;while(e>=S.start&&S.days[e]&&!(S.days[e].pass||S.days[e].shield)){f++;e=add(e,-1)}
    if(f>=3){S.resets.push({date:d,day:dayNum(d)});S.start=t;S.cycle++;S.evalUntil=add(t,-1);S.notice='Hard Mode: 3 verpasste Tage in Folge – dein Lauf startet heute neu bei Tag 1. Deine XP und Level bleiben.';break}}}
   S.evalUntil=d;d=add(d,1)}}
-function calc(){let xp=0;const st={};STATS.forEach(s=>st[s]=0);let quests=0,perfect=0,journals=0,focus=0;
+function calc(){let xp=0;const st={};STATS.forEach(s=>st[s]=0);let quests=0,perfect=0,journals=0,focus=0,water=0,rounds=0;
  for(const[d,l]of Object.entries(S.log)){for(const[k,v]of Object.entries(l.done)){xp+=v.x;st[v.s]=(st[v.s]||0)+v.x/10;if(k!=='bonus')quests++;if(v.drop&&REL[v.drop])xp+=LXP[REL[v.drop].t]}
   if(l.chest){xp+=l.chest.xp+(REL[l.chest.item]?LXP[REL[l.chest.item].t]:0)}if(l.comeback)xp+=l.comeback;if(l.medit){xp+=Math.floor(l.medit/2);st.Fokus+=l.medit/40;st.Weisheit+=l.medit/40}
   if(l.jx){xp+=10;st.Weisheit+=1;journals++}if(l.meals&&l.meals.length){const b=Math.min(3,l.meals.length);xp+=b*5;st.Disziplin+=b*.5}if(l.focus){focus+=l.focus;xp+=Math.floor(l.focus/5);st.Fokus+=l.focus/50}
-  if(l.breath){const b=Math.min(3,l.breath);xp+=b*5;st.Fokus+=b*.5}}
+  if(l.breath){const b=Math.min(3,l.breath);xp+=b*5;st.Fokus+=b*.5}
+  if(l.water>=(S.waterGoal||2000)){xp+=10;st.Disziplin+=1;water++}if(l.rounds){rounds+=l.rounds;const r=Math.min(12,l.rounds);xp+=r*3;st.Stärke+=r*.3}}
  for(const[d,r]of Object.entries(S.days)){xp-=r.pen||0;if(r.pct>=1){xp+=20;perfect++}}
  const t=today();if(pctOf(t)>=1){xp+=20;perfect++}
- xp+=Object.keys(S.bosses).length*150;xp=Math.max(0,Math.round(xp));
+ xp+=Object.keys(S.bosses).length*150+(S.pgx||0);xp=Math.max(0,Math.round(xp));
  let lv=1;while(xp>=thr(lv+1))lv++;
- return{xp,lv,st,quests,perfect,journals,focus,cur:xp-thr(lv),next:thr(lv+1)-thr(lv)}}
+ return{xp,lv,st,quests,perfect,journals,focus,water,rounds,cur:xp-thr(lv),next:thr(lv+1)-thr(lv)}}
 const thr=l=>50*l*(l-1);
 const rank=lv=>RANKS.filter(r=>lv>=r[0]).pop()[1];
 function streak(){const t=today();let s=0,d=add(t,-1);while(d>=S.start&&S.days[d]&&(S.days[d].pass||S.days[d].shield)){s++;d=add(d,-1)}if(pctOf(t)>=need())s++;return s}
@@ -388,11 +463,11 @@ function boss(){const t=today(),n=dayNum(t),w=Math.floor((n-1)/7),ws=add(S.start
  const dmg=S.quests.length?done/(S.quests.length*7):0;const hp=Math.max(0,Math.round(100-dmg/.6*100));
  const key=S.cycle+'-'+w;const B=BOSSES[w%BOSSES.length];return{w,name:B[0],title:B[1],taunt:B[2],lose:B[3],col:B[4],hp,key,dead:!!S.bosses[key],left:6-diff(ws,t)}}
 
-function applyWatch(d){const l=L(d),g=Object.assign({},l.garmin||{});if(l.medit)g.medit=l.medit;if(l.focus)g.focus=l.focus;let n=0;if(!l.total)l.total=S.quests.length;
+function applyWatch(d){const l=L(d),g=Object.assign({},l.garmin||{});if(l.medit)g.medit=l.medit;if(l.focus)g.focus=l.focus;if(l.water)g.water=l.water/1000;if(l.rounds)g.rounds=l.rounds;if(l.boxmin)g.box=Math.max(g.box||0,l.boxmin);let n=0;if(!l.total)l.total=S.quests.length;
  S.quests.forEach(q=>{if(q.auto&&g[q.auto.m]!=null&&g[q.auto.m]>=q.auto.v&&!l.done[q.id]){l.rolls=l.rolls||{};const r=l.rolls[q.id]||(l.rolls[q.id]=rollQuest());const v={x:XP[q.d]*(r.crit?2:1),s:q.stat,auto:1,at:Date.now()};if(r.crit)v.crit=1;if(r.drop)v.drop=r.drop;l.done[q.id]=v;n++}});return n}
 function reeval(d){const r=S.days[d];if(!r||d>=today())return;const l=S.log[d]||{done:{}},tot=l.total||S.quests.length,n=Object.keys(l.done).filter(k=>k!=='bonus').length;
  r.pct=tot?Math.min(1,n/tot):0;r.pass=r.pct>=(r.hard?1:.7);r.pen=r.hard&&!r.pass?(tot-n)*15:0}
-function watchLine(g){return[g.steps!=null&&num(g.steps)+' Schritte',g.active!=null&&num(g.active)+' Aktivmin',g.sleep!=null&&num(g.sleep)+' Std. Schlaf',g.burn!=null&&num(g.burn)+' kcal verbrannt'].filter(Boolean).join(' · ')}
+function watchLine(g){return[g.steps!=null&&num(g.steps)+' Schritte',g.active!=null&&num(g.active)+' Aktivmin',g.sleep!=null&&num(g.sleep)+' Std. Schlaf',g.box&&'Boxen '+num(g.box)+' Min',g.kraft&&'Kraft '+num(g.kraft)+' Min',g.cardio&&'Cardio '+num(g.cardio)+' Min',g.burn!=null&&num(g.burn)+' kcal verbrannt'].filter(Boolean).join(' · ')}
 /* ---------- Belohnungen: Zufall, Juice, Feiern ---------- */
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NN=NATIVE?((Capacitor.Plugins&&Capacitor.Plugins.NeustartNative)||(Capacitor.registerPlugin&&Capacitor.registerPlugin('NeustartNative'))):null;
@@ -577,12 +652,11 @@ function emblem(n,on){const g='eg'+n;return`<svg viewBox="0 0 80 92" width="70" 
  <path d="M40.6 20c.9 5.4 7.4 8.7 7.4 16.5a8 8 0 0 1-16 0c0-3.6 1.8-6 3.6-7.7.1 3.1 1.5 5.1 3.4 5.1-.4-5.2-.9-9.6 1.6-13.9z" fill="${on?'#fff3e0':'#3d3129'}"/>
  <text x="40" y="69" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="17" fill="${on?'#fff':'#6b5a4d'}">${n}</text></svg>`}
 function emblems(){const bs=bestStreak();return`<div class="emblems">${[7,14,21,33,50,66].map(n=>{const on=bs>=n;return`<div class="emb ${on?'on':''}">${emblem(n,on)}<b>${n} Tage</b><span>${on?'Erreicht':'Noch '+(n-bs)+' Tage'}</span></div>`}).join('')}</div>`}
-const TIL=[['mbox','Meditieren','#7b5cff','#2b1a66','<path d="M12 5.5a2 2 0 1 0 0-.01M12 8v5M7 11l5 2 5-2M5 19c2-3 4.5-4 7-4s5 1 7 4M8 19h8"/>'],
+const TIL=[['rbox','Runden','#ff4d3d','#5c0d1c','<path d="M7 10V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v5a5 5 0 0 1-5 5h-2a4 4 0 0 1-4-4zM7 12H5.5a1.5 1.5 0 0 1 0-3H7M9 17v4h7v-4M11 8h4"/>'],['mbox','Meditieren','#7b5cff','#2b1a66','<path d="M12 5.5a2 2 0 1 0 0-.01M12 8v5M7 11l5 2 5-2M5 19c2-3 4.5-4 7-4s5 1 7 4M8 19h8"/>'],
  ['fbox','Fokus','#ff7a2a','#6e2306','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'],
  ['bbox','Atmung','#2ec4c4','#0b4250','<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>'],
  ['wbox','Uhr-Daten','#38c172','#0d4a2b','<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3M12 10v2l1.5 1"/>'],
- ['tab:journal','Tagebuch','#e0a050','#5a3212','<path d="M6 3h10l3 3v15H6zM9 8h6M9 12h6M9 16h4"/>'],
- ['blbox','Sperren','#ff4d5e','#5c0d1c','<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>']];
+ ['tab:journal','Tagebuch','#e0a050','#5a3212','<path d="M6 3h10l3 3v15H6zM9 8h6M9 12h6M9 16h4"/>']];
 function tiles(){return`<div class="tiles">${TIL.map(t=>`<button class="tile" ${t[0].startsWith('tab:')?'data-tab="'+t[0].slice(4)+'"':'data-jump="'+t[0]+'"'} style="--t1:${t[2]};--t2:${t[3]}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t[4]}</svg></i>${t[1]}</button>`).join('')}</div>`}
 
 const ICON={heute:'<path d="M3 12l9-8 9 8M5 10v10h14V10"/>',essen:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1-3 4-3 8h3"/>',fortschritt:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',journal:'<path d="M5 3h12l2 2v16H5zM9 8h6M9 12h6M9 16h4"/>',tools:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',profil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/>'};
@@ -595,13 +669,16 @@ function head(c){const t=today(),n=dayNum(t);
  <div class="hero">${ring()}<div><p class="hi">Hallo ${esc(S.name||'Held')}</p><h1 class="day"><b>Tag ${n}</b><span>/66</span></h1><div class="lvl"><span>Level ${c.lv} · ${rank(c.lv)}</span><span>${c.cur}/${c.next} XP</span></div><div class="bar"><i style="width:${c.cur/c.next*100}%"></i></div></div></div>
  ${week()}<p class="wkline">${n<=66?`Noch ${66-n} Tage bis zur neuen Gewohnheit.`:`66 Tage geschafft – du bist im Bonus-Modus.`}</p></div></header>`}
 function vHeute(c){const t=today(),l=S.log[t]||{done:{}},b=bonusOf(t),pct=pctOf(t),bo=boss();
- const qs=S.quests.map(q=>{const d=!!l.done[q.id];return`<button class="q ${d?'done':''}" data-q="${q.id}" aria-pressed="${d}" style="--qc:${STC[q.stat]||'#ff6a1f'}">${statArt(q.stat)}<span class="qt">${esc(q.t)}<br><span class="tag xp">+${XP[q.d]} XP</span><span class="tag">${esc(q.stat)}</span><span class="tag">${DL[q.d]}</span>${q.auto?'<span class="tag">per Uhr</span>':''}</span><span class="box">${d?'✓':''}</span></button>`}).join('');
+ const qs=S.quests.map(q=>{const d=!!l.done[q.id];return`<button class="q ${d?'done':''}" data-q="${q.id}" aria-pressed="${d}" style="--qc:${STC[q.stat]||'#ff6a1f'}">${statArt(q.stat)}<span class="qt">${esc(q.t)}<br><span class="tag xp">+${XP[q.d]} XP</span><span class="tag">${esc(q.stat)}</span><span class="tag">${DL[q.d]}</span>${q.pg?'<span class="tag lv">Stufe '+q.pg.lv+'</span>':''}${q.auto?'<span class="tag">automatisch</span>':''}</span><span class="box">${d?'✓':''}</span></button>`}).join('');
  const mk=(l.meals||[]).reduce((a,m)=>a+m.kcal,0);
  const bd=!!l.done.bonus;
  return head(c)+`<main class="wrap">${S.notice?`<div class="card" style="margin-top:16px;border-color:var(--acc)"><p style="margin:0">${esc(S.notice)}</p><button class="btn ghost" data-act="clearNotice" style="margin-top:10px">Verstanden</button></div>`:''}
  ${dayNum(t)===66&&pct>=need()?'<div class="win"><h3>Tag 66 – geschafft!</h3><p style="margin:4px 0 0">Deine neue Gewohnheit steht. Starte im Profil einen neuen Lauf oder mach einfach weiter.</p></div>':''}
+ ${(()=>{const y=add(t,-1),r=S.days[y];return r&&!r.pass&&!r.shield&&pct<need()?'<div class="card miss2"><p class="fe-k">Nie zweimal verpassen</p><p style="margin:4px 0 0">Gestern hat nicht geklappt – kein Drama. Ein einzelner verpasster Tag bremst eine Gewohnheit kaum. Zwei in Folge schon eher. Heute zählt auch die kleine Version.</p></div>':''})()}
  <div class="qhead"><h2>Quests heute</h2><span class="mut sm">${Math.round(pct*100)} % · Ziel ${S.hard?'100':'70'} %</span></div>
  ${S.quests.length?`<div class="quests">${qs}</div>`:`<div class="card"><p style="margin:0">Du hast noch keine Quests. Leg im Profil welche an.</p></div>`}
+ ${progCard()}
+ ${waterCard(t)}
  ${chestCard()}
  <p class="sm mut" style="margin:10px 0 0">${l.garmin?'Uhr: '+esc(watchLine(l.garmin))+' · ':''}<button class="linkb" data-tab="tools">${l.garmin?'Uhr-Daten ändern':'Uhr-Daten eintragen (Garmin)'}</button></p>
  <h2>Bonus-Quest des Tages</h2><button class="q bonus ${bd?'done':''}" data-q="bonus" aria-pressed="${bd}">${statArt(b.stat)}<span class="qt">${esc(b.t)}<br><span class="tag xp">+25 XP</span><span class="tag">${b.stat}</span><span class="tag">optional</span></span><span class="box">${bd?'✓':''}</span></button>
@@ -610,14 +687,17 @@ function vHeute(c){const t=today(),l=S.log[t]||{done:{}},b=bonusOf(t),pct=pctOf(
  <p class="sm mut" style="margin:0">${bo.dead?'+150 XP kassiert.':`${bo.hp} % Lebenspunkte · jede erledigte Quest ist ein Treffer.`}</p></div><p class="fe-q">„${esc(bo.dead?bo.lose:bo.hp<=35?'Moment … so war das nicht geplant.':bo.taunt)}“</p></div>
  <h2>Tagebuch</h2><div class="card"><p style="margin:0 0 10px">${l.note?'Eintrag für heute gespeichert.':'Noch kein Eintrag heute.'}</p><button class="btn ghost" data-tab="journal">${l.note?'Eintrag ansehen':'Jetzt schreiben (+10 XP)'}</button></div>
  </main>`}
+function waterCard(t){const l=S.log[t]||{},w=l.water||0,goal=S.waterGoal||2000,n=Math.max(Math.round(goal/250),Math.ceil(w/250));let gl='';for(let i=0;i<n;i++)gl+=`<i class="${(i+1)*250<=w?'on':''}${(i+1)*250>goal?' ex':''}"></i>`;
+ return`<div class="card water"><div class="wtop"><div><p class="fe-k">Wasser</p><b class="wnum">${num(w/1000)}<small> / ${num(goal/1000)} L</small></b></div><div class="row"><button class="btn ghost wbtn" data-act="wminus" aria-label="Ein Glas weniger" ${w?'':'disabled'}>−</button><button class="btn wbtn" data-act="wplus">+ Glas</button></div></div><div class="glasses" role="img" aria-label="${Math.floor(w/250)} von ${Math.round(goal/250)} Gläsern">${gl}</div><p class="sm mut" style="margin:8px 0 0">${w>=goal?'Ziel erreicht · +10 XP':'Ein Glas = 250 ml · Ziel erreicht = +10 XP'}${typeof NN!=='undefined'&&NN&&S.health?' · landet in Apple Health':''}</p></div>`}
 function vFortschritt(c){const t=today(),max=Math.max(10,...STATS.map(s=>c.st[s]));
  const cells=[];for(let i=0;i<66;i++){const d=add(S.start,i),r=S.days[d];let cl='';if(d===t)cl='t';else if(r)cl=r.pass?'p':r.shield?'s':'f';cells.push(`<div class="${cl}" title="${fmt(d)}${r?' · '+Math.round(r.pct*100)+' %':''}">${i+1}</div>`)}
  const sts=STATS.map(s=>`<div class="stat"><span>${s}</span><div class="hp"><i style="width:${c.st[s]/max*100}%"></i></div><b>${Math.floor(c.st[s])}</b></div>`).join('');
  const bs=bestStreak(),bosses=Object.keys(S.bosses).length,n=dayNum(t);
- const BADGES=[['Erster Schritt','Erste Quest erledigt',c.quests>=1],['Perfekter Tag','Alle Quests an einem Tag',c.perfect>=1],['Eine Woche','7 Tage Streak',bs>=7],['Gewohnheitstier','21 Tage Streak',bs>=21],['Nemesis-Bezwinger','Ersten Erzfeind besiegt',bosses>=1],['Halbzeit','Tag 33 erreicht',n>=33],['Neues Ich','Tag 66 erreicht',n>=66],['Chronist','7 Tagebucheinträge',c.journals>=7],['Tiefenfokus','300 Fokus-Minuten',c.focus>=300],['Level 5','Rang Krieger',c.lv>=5],['Level 10','Echter Veteran',c.lv>=10],['Hardcore','Eine Woche im Hard Mode',S.hard&&streak()>=7]];
+ const BADGES=[['Erster Schritt','Erste Quest erledigt',c.quests>=1],['Perfekter Tag','Alle Quests an einem Tag',c.perfect>=1],['Eine Woche','7 Tage Streak',bs>=7],['Gewohnheitstier','21 Tage Streak',bs>=21],['Nemesis-Bezwinger','Ersten Erzfeind besiegt',bosses>=1],['Halbzeit','Tag 33 erreicht',n>=33],['Neues Ich','Tag 66 erreicht',n>=66],['Chronist','7 Tagebucheinträge',c.journals>=7],['Tiefenfokus','300 Fokus-Minuten',c.focus>=300],['Level 5','Rang Krieger',c.lv>=5],['Level 10','Echter Veteran',c.lv>=10],['Hardcore','Eine Woche im Hard Mode',S.hard&&streak()>=7],['Ringrost','50 Box-Runden mit dem Timer',c.rounds>=50],['Gut geölt','7 Tage Wasserziel erreicht',c.water>=7],['1 % besser','Eine Quest zum ersten Mal gesteigert',S.quests.some(q=>q.pg&&q.pg.lv>1)]];
  return head(c)+`<main class="wrap"><h2>Streak-Abzeichen</h2>${emblems()}<h2>Deine 66 Tage</h2><div class="card"><div class="grid66">${cells.join('')}</div><p class="sm mut" style="margin:10px 0 0">Orange: bestanden · Blau: per Schild gerettet · Dunkelrot: verpasst · Umrandet: heute. Start: ${fmt(S.start)}${S.cycle>1?` · Lauf ${S.cycle}`:''}</p></div>
+ ${pctCard()}
  <h2>Charakter-Werte</h2><div class="card">${sts}</div>
- <h2>Zahlen</h2><div class="badges"><div class="badge"><b>${c.quests}</b>Quests erledigt</div><div class="badge"><b>${bs}</b>Bester Streak</div><div class="badge"><b>${c.perfect}</b>Perfekte Tage</div><div class="badge"><b>${bosses}</b>Erzfeinde besiegt</div><div class="badge"><b>${c.focus}</b>Fokus-Minuten</div><div class="badge"><b>${S.resets.length}</b>Neustarts</div></div>
+ <h2>Zahlen</h2><div class="badges"><div class="badge"><b>${c.quests}</b>Quests erledigt</div><div class="badge"><b>${bs}</b>Bester Streak</div><div class="badge"><b>${c.perfect}</b>Perfekte Tage</div><div class="badge"><b>${bosses}</b>Erzfeinde besiegt</div><div class="badge"><b>${c.focus}</b>Fokus-Minuten</div><div class="badge"><b>${c.rounds}</b>Box-Runden</div><div class="badge"><b>${c.water}</b>Tage Wasserziel</div><div class="badge"><b>${S.resets.length}</b>Neustarts</div></div>
  <h2>Sammlung</h2>${(()=>{const co=collection(),n=Object.keys(co).length;return`<p class="mut sm" style="margin:-4px 0 10px">${n} von ${RELICS.length} Relikten gefunden. Relikte fallen zufällig beim Abhaken von Quests und aus der Tagestruhe.</p><div class="relics">${RELICS.map(r=>co[r.id]?`<div class="relic r${r.t}">${gem(r.t)}<b class="rar">${esc(r.n)}</b><span class="mut">${RAR[r.t]}${co[r.id]>1?' · ×'+co[r.id]:''}</span></div>`:`<div class="relic no">${gem(0)}<b>???</b><span class="mut">${RAR[r.t]}</span></div>`).join('')}</div>`})()}
  <h2>Erfolge</h2><div class="badges">${BADGES.map(b=>`<div class="badge ${b[2]?'':'off'}"><b>${b[0]}</b>${b[1]}</div>`).join('')}${SECRET.map(a=>S.ach[a[0]]?`<div class="badge"><b>${a[1]}</b>${a[2]}</div>`:'<div class="badge off"><b>???</b>Geheimer Erfolg</div>').join('')}</div></main>`}
 let jq='';
@@ -628,7 +708,7 @@ function vJournal(c){const t=today(),l=S.log[t]||{},pr=PROMPTS[hash(t)%PROMPTS.l
  <label class="f" for="note">${esc(pr)}</label><textarea id="note" placeholder="Schreib ein paar Sätze …">${esc(l.note||'')}</textarea><p class="sm mut" id="nsaved" style="margin:6px 0 0">${l.jx?'+10 XP für heute erhalten.':'Ab 20 Zeichen gibt es +10 XP (Weisheit).'} Wird automatisch gespeichert.</p></div>
  <h2>Frühere Einträge</h2><input type="text" id="jsearch" placeholder="Einträge durchsuchen" value="${esc(jq)}" aria-label="Einträge durchsuchen">
  <div id="jlist">${list.length?list.map(([d,e])=>`<div class="entry"><b>${fmt(d)}</b> <span class="mut sm">Tag ${dayNum(d)>0?dayNum(d):'–'}${e.mood!=null?' · '+MOODS[e.mood]:''}</span><p>${esc(e.note||'')}</p></div>`).join(''):'<p class="mut">Noch keine früheren Einträge.</p>'}</div></main>`}
-let T={mode:'focus',len:25,brk:5,left:25*60,run:false,id:null},B={run:false,id:null,phase:0,cyc:0};
+let T={mode:'focus',len:25,brk:5,left:25*60,run:false,id:null},B={run:false,id:null,phase:0,cyc:0,mode:'sigh'};
 function resForm(){const r=F.res;return`<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px">
  ${r.items.length?`<p class="sm" style="margin:0 0 8px">${r.items.map(i=>esc(i.name)+(i.menge?' ('+esc(i.menge)+')':'')+': '+num(i.kcal)+' kcal').join('<br>')}</p>`:''}
  ${r.hint?`<p class="sm mut" style="margin:0 0 8px">${esc(r.hint)}</p>`:''}
@@ -729,19 +809,38 @@ function updateBadge(){if(!S||!canBadge()||Notification.permission!=='granted')r
  (open?navigator.setAppBadge(open):navigator.clearAppBadge()).catch(()=>{})}
 /* ---------- Native iPhone-App: Apple Health, Erinnerungen, Badge ---------- */
 var HS={busy:false,err:''};
-function hkCard(){const h=S.health,at=h&&h.at?new Date(h.at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'';
- return`<div class="hk"><p style="margin:0 0 4px"><b>Apple Health</b></p><p class="sm mut" style="margin:0 0 10px">${h?`Verbunden. Schritte, Trainingsminuten, aktive Energie, Schlaf und Achtsamkeitsminuten werden beim Öffnen der App automatisch übernommen${at?' · zuletzt '+at+' Uhr':''}. Deine Meditationen landen als Achtsamkeitsminuten in Health.`:'Verbinde Apple Health, dann werden Schritte, Trainingsminuten, Schlaf und Achtsamkeitsminuten automatisch übernommen – auch von deiner Garmin-Uhr, wenn Garmin Connect mit Health verbunden ist.'}</p>
+function hkErr(){if(!HS.err)return'';const ent=/entitlement|berechtigung|not entitled|code=4\b/i.test(HS.err);
+ return`<p class="err">${ent?'Apple Health lehnt den Zugriff ab, weil der App die Health-Berechtigung fehlt. Das liegt am kostenlosen Signieren mit Sideloadly, nicht an dir – nimm den Weg über Kurzbefehle unten.':'Apple Health hat nicht geantwortet. Prüfe den Zugriff in den iPhone-Einstellungen → Health → Datenzugriff & Geräte → Neustart 66, oder nimm den Weg über Kurzbefehle.'}</p><p class="sm mut" style="margin:4px 0 0">Fehlermeldung: ${esc(HS.err)}</p>`}
+function hkCard(){const h=S.health,tm=x=>new Date(x).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),at=h&&h.at?tm(h.at):'';
+ return`<div class="hk"><p style="margin:0 0 4px"><b>Apple Health</b></p><p class="sm mut" style="margin:0 0 10px">${h?`Verbunden. Schritte, Trainingsminuten, Box-, Kraft- und Cardio-Trainings, Schlaf, Wasser und Achtsamkeitsminuten kommen beim Öffnen der App automatisch rein${at?' · zuletzt '+at+' Uhr':''}. Meditationen und Wasser aus der App landen auch in Health.`:'Verbinde Apple Health, dann kommen Schritte, Trainings (Boxen, Kraft, Cardio), Schlaf und Wasser automatisch rein – auch von deiner Garmin-Uhr, wenn Garmin Connect mit Health verbunden ist.'}</p>
  <button class="btn" data-act="hsync" style="width:100%" ${HS.busy?'disabled':''}>${HS.busy?'Lädt …':h?'Jetzt abgleichen':'Mit Apple Health verbinden'}</button>
- ${HS.err?`<p class="err">${esc(HS.err)}</p>`:''}${h?'<p class="sm mut" style="margin:8px 0 0">Keine Werte? iPhone-Einstellungen → Health → Datenzugriff & Geräte → Neustart 66 → alles erlauben.</p>':''}</div>`}
+ ${hkErr()}${h&&!HS.err?'<p class="sm mut" style="margin:8px 0 0">Keine Werte? iPhone-Einstellungen → Health → Datenzugriff & Geräte → Neustart 66 → alles erlauben.</p>':''}
+ <details class="sm" style="margin-top:10px" ${HS.err||S.scAt?'open':''}><summary>Plan B: Werte per Kurzbefehl holen</summary><ol class="how">
+ <li>App <b>Kurzbefehle</b> öffnen → „+“. Den Kurzbefehl <b>Neustart Health</b> nennen (genau so).</li>
+ <li>Aktion <b>„Health-Samples suchen“</b>: Typ „Schritte“, Startdatum „ist heute“, „Gruppieren nach: Tag“.</li>
+ <li>Dieselbe Aktion nochmal mit „Trainingsminuten“ (oder „Aktive Energie“, falls deine Garmin keine Trainingsminuten liefert).</li>
+ <li>Aktion <b>„URL“</b> mit diesem Text: <code>neustart66://health?steps=</code> + Ergebnis 1 + <code>&amp;active=</code> + Ergebnis 2. Die Ergebnisse fügst du über die Variablen-Leiste ein.</li>
+ <li>Aktion <b>„URL öffnen“</b>. Fertig.</li></ol>
+ <p style="margin:6px 0">Ab dann reicht ein Tipp hier. Der Kurzbefehl läuft und springt mit den Werten zurück in die App:</p>
+ <button class="btn ghost" data-act="sc" style="width:100%">Kurzbefehl „Neustart Health“ starten</button>
+ <p class="mut" style="margin:6px 0 0">Beim ersten Mal fragt iOS, ob der Kurzbefehl Health lesen darf: erlauben. Weitere Werte gehen genauso: <code>&amp;sleep=</code> (Stunden), <code>&amp;water=</code>, <code>&amp;box=</code>, <code>&amp;kraft=</code>, <code>&amp;cardio=</code> (Minuten). Die Namen der Aktionen können je nach iOS-Version leicht anders heißen.${S.scAt?' Zuletzt übernommen: '+tm(S.scAt)+' Uhr.':''}</p></details></div>`}
+function handleUrl(u){try{const x=new URL(u);if(!S||!/health/i.test(x.host+x.pathname))return;const q=x.searchParams,d=/^(y|gestern)$/i.test(q.get('day')||'')?add(today(),-1):today(),l=L(d),g=Object.assign({},l.garmin||{});let got=0;
+ const val=k=>{const v=q.get(k);if(v==null)return null;const m=String(v).match(/\d+(?:[.,]\d+)*/);return m?toNum(m[0]):null};
+ ['steps','active','burn','box','kraft','cardio'].forEach(k=>{const v=val(k);if(v>0){g[k]=Math.round(v);got++}});
+ const sl=val('sleep');if(sl>0){g.sleep=Math.round((sl>1440?sl/3600:sl>24?sl/60:sl)*10)/10;got++}
+ const w=val('water');if(w>0){l.water=Math.max(l.water||0,Math.round(w>20?w:w*1000));got++}
+ const md=val('medit');if(md>0){l.medit=Math.max(l.medit||0,Math.round(md));got++}
+ if(!got){toast('Der Kurzbefehl hat keine Werte geschickt. Prüf die URL-Aktion.');return}
+ l.garmin=g;const n=applyWatch(d);if(d<today())reeval(d);S.scAt=Date.now();save();render();toast('Kurzbefehl: Werte übernommen'+(n?' · '+n+(n===1?' Quest':' Quests')+' erledigt':''))}catch(e){toast('Der Link vom Kurzbefehl war nicht lesbar.')}}
 async function healthSync(manual){if(!NN||HS.busy||!S)return;HS.busy=true;HS.err='';if(manual&&view==='tools')render();let n=0;
- try{if(!S.health){await NN.healthAuthorize();S.health={on:1}}
+ try{if(!S.health||S.health.v!==2){await NN.healthAuthorize();S.health=Object.assign(S.health||{},{on:1,v:2})}
   for(const d of [add(today(),-1),today()]){if(d<S.start)continue;const r=await NN.healthRead({date:d})||{};const l=L(d),g=Object.assign({},l.garmin||{});let got=false;
-   ['steps','active','burn','sleep'].forEach(k=>{if(typeof r[k]==='number'&&r[k]>0){g[k]=Math.max(k==='sleep'?0:(g[k]||0),r[k]);got=true}});
+   ['steps','active','burn','sleep','box','kraft','cardio'].forEach(k=>{if(typeof r[k]==='number'&&r[k]>0){g[k]=Math.max(k==='sleep'?0:(g[k]||0),r[k]);got=true}});
    if(r.workout>0){g.active=Math.max(g.active||0,r.workout);got=true}
-   if(got)l.garmin=g;if(r.medit>0)l.medit=Math.max(l.medit||0,r.medit);
+   if(got)l.garmin=g;if(r.water>0)l.water=Math.max(l.water||0,Math.round(r.water*1000));if(r.medit>0)l.medit=Math.max(l.medit||0,r.medit);
    const k=applyWatch(d);n+=k;if(k&&d<today())reeval(d)}
   S.health.at=Date.now();save();if(manual||n)toast(n?'Apple Health: '+n+(n===1?' Quest':' Quests')+' erledigt':'Apple Health abgeglichen')}
- catch(e){HS.err='Apple Health antwortet nicht ('+((e&&e.message)||e)+'). Prüfe den Zugriff in den iPhone-Einstellungen → Health.'}
+ catch(e){HS.err=String((e&&(e.message||e.errorMessage))||e)}
  HS.busy=false;if(!busyInput())render()}
 function remNative(){return S.rem.on?`<p class="sm" style="margin:10px 0">Aktiv: Morgens erinnert dich dein iPhone an deine Quests. Abends nur, wenn noch etwas offen ist – mit einem Gruß von deinem Erzfeind.</p><button class="btn ghost" data-act="remoff">Erinnerungen ausschalten</button>`
  :`<p class="sm mut" style="margin:10px 0">Dein iPhone erinnert dich morgens an deine Quests und abends, falls noch etwas offen ist. Dazu zeigt das App-Symbol, wie viele Quests heute noch fehlen.</p><button class="btn" data-act="remon">Erinnerungen einschalten</button>`}
@@ -753,12 +852,42 @@ function natSyncNow(){if(!NN||!S)return;const t=today(),l=S.log[t]||{done:{}},op
  for(let i=0;i<7;i++){const d=add(t,i),n=dayNum(d);
   items.push({id:'rem-m-'+d,title:n<=66?'Tag '+n+' von 66':'Neuer Tag, neue Quests',body:'Deine Quests warten. Die kleine Version zählt auch.',at:at(d,S.rem.m),badge:S.quests.length});
   if(i>0||pctOf(t)<need())items.push({id:'rem-e-'+d,title:i===0?'Noch '+open+(open===1?' Quest':' Quests')+' offen':'Wie lief dein Tag?',body:i===0?bo.name+': „'+bo.taunt+'“':'Hak ab, was du geschafft hast – dein Erzfeind zählt mit.',at:at(d,S.rem.e)})}
+ if(S.rem.bon)for(let i=0;i<7;i++){const d=add(t,i);items.push({id:'rem-b-'+d,title:'Zeit runterzufahren',body:'Handy weg, Licht runter. Feste Schlafzeiten bringen mehr als lange Nächte.',at:at(d,S.rem.b)})}
  NN.notifySchedule({items}).catch(()=>{})}
 function natTimer(id,secs,title,body){if(!NN)return;NN.notifyCancel({ids:['tim-'+id]}).catch(()=>{});if(secs>0)NN.notifyOne({id:'tim-'+id,title,body,at:Date.now()+secs*1000}).catch(()=>{})}
 let M={len:10,left:600,run:false,id:null};
+let R={cur:1,phase:'ready',left:0,end:0,run:false,id:null,last:0,next:0,combo:'',wl:null,warn:false};
+const COMBOS=['1','1-1','1-2','1-2','1-2-3','1-1-2','1-2-3-2','1-6-3-2','2-3-2','3-2','1-2 · abtauchen','1-2-5-2','pendeln · 2-3','1-1-2-3','5-2-3','Doppel-Jab · rein · raus','1-2 · Schritt zur Seite','4-3-2'];
+const SAY={'1':'eins','2':'zwei','3':'drei','4':'vier','5':'fünf','6':'sechs'};
+function bell(n){for(let i=0;i<n;i++){tone(1318,i*.32,.9,'sine',.2,true);tone(2637,i*.32,.5,'sine',.05,true)}}
+function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\d/g,m=>SAY[m]+' ').replace(/-/g,''));u.lang='de-DE';u.rate=1.15;speechSynthesis.speak(u)}catch(e){}}
+function rtLeft(){return Math.max(0,Math.round((R.end-Date.now())/1000))}
+function rtDraw(){const el=document.getElementById('rdisp');if(!el)return;const x=rtLeft();el.textContent=pad(Math.floor(x/60))+':'+pad(x%60);const c=document.getElementById('rcombo');if(c)c.textContent=R.combo;}
+function rtCredit(){const l=L(today()),rt=S.rt;l.rounds=(l.rounds||0)+1;l.boxmin=Math.round(((l.boxmin||0)+rt.work/60)*10)/10;const n=applyWatch(today());save();if(n)toast('Runde '+R.cur+' geschafft · Quest erledigt')}
+function rtStep(){const rt=S.rt;
+ while(R.run&&Date.now()>=R.end){
+  if(R.phase==='work'){rtCredit();if(R.cur>=rt.rounds){R.run=false;R.phase='done';R.combo='';clearInterval(R.id);bell(3);buzz([60,40,60,40,120]);rtWake(false);natTimer('rnd',0);if(view==='tools')render();confetti(40);toast(rt.rounds+' Runden geschafft · +'+Math.min(12,rt.rounds)*3+' XP');return}
+   R.phase='rest';R.end+=rt.rest*1000;R.combo='Pause';bell(3)}
+  else{R.cur++;R.phase='work';R.end+=rt.work*1000;R.combo='';R.warn=false;bell(1);R.next=Date.now()+3000}
+  natTimer('rnd',rtLeft(),R.phase==='work'?'Runde '+R.cur+' läuft':'Runde vorbei – Pause',R.phase==='work'?'Hände hoch!':'Atmen. Gleich geht’s weiter.');if(view==='tools')render()}
+ if(!R.run)return;const x=rtLeft();
+ if(R.phase==='work'&&x<=10&&!R.warn){R.warn=true;tone(1800,0,.05,'square',.08,true);tone(1800,.15,.05,'square',.08,true);if(S.rt.combo)say('Letzte zehn')}
+ if(R.phase==='work'&&S.rt.combo&&x>10&&Date.now()>=R.next){R.combo=COMBOS[Math.floor(Math.random()*COMBOS.length)];say(R.combo);R.next=Date.now()+5000+Math.random()*4000}
+ rtDraw()}
+async function rtWake(on){try{if(on&&'wakeLock' in navigator)R.wl=await navigator.wakeLock.request('screen');else if(R.wl){R.wl.release();R.wl=null}}catch(e){}}
+function rtCard(){const rt=S.rt,l=S.log[today()]||{},x=R.run?rtLeft():R.phase==='rest'||R.phase==='work'?R.left:rt.work,ph=R.phase==='work'?'Kampf':R.phase==='rest'?'Pause':R.phase==='done'?'Geschafft':'Bereit';
+ const lock=R.run||R.phase==='work'||R.phase==='rest';
+ return`<h2 id="rbox">Runden-Timer</h2><div class="card rt ${R.phase}">${lock?'':`<div class="seg">${[3,6,9,12].map(n=>`<button data-rtn="${n}" class="${rt.rounds===n?'on':''}" ${lock?'disabled':''}>${n} Runden</button>`).join('')}</div>
+ <div class="seg" style="margin-top:6px">${[[120,'2 Min'],[180,'3 Min']].map(([v,t])=>`<button data-rtw="${v}" class="${rt.work===v?'on':''}" ${lock?'disabled':''}>Runde ${t}</button>`).join('')}${[[30,'30 Sek'],[60,'1 Min']].map(([v,t])=>`<button data-rtr="${v}" class="${rt.rest===v?'on':''}" ${lock?'disabled':''}>Pause ${t}</button>`).join('')}</div>`}
+ <p class="rt-ph">${R.phase==='ready'?rt.rounds+' × '+rt.work/60+' Min':'Runde '+R.cur+'/'+rt.rounds} · ${ph}</p><div class="timer" id="rdisp">${pad(Math.floor(x/60))}:${pad(x%60)}</div><div class="combo" id="rcombo" aria-live="polite">${esc(R.combo)}</div>
+ <div class="row" style="justify-content:center"><button class="btn" data-act="rstart">${R.run?'Pause':lock?'Weiter':'Start'}</button><button class="btn ghost" data-act="rreset">Zurücksetzen</button></div>
+ <label class="rt-opt"><input type="checkbox" id="rtcombo" ${rt.combo?'checked':''}> Kombis ansagen (Stimme)</label>
+ <p class="sm mut" style="margin:6px 0 0">1 Jab · 2 Gerade · 3 linker Haken · 4 rechter Haken · 5 linker, 6 rechter Aufwärtshaken. Schattenboxen, Sandsack oder Seilspringen – jede Runde zählt.</p>
+ <p class="sm mut" style="text-align:center;margin:10px 0 0">Heute ${l.rounds||0} Runden · je Runde 3 XP (max. 12) · hakt Schattenbox- und Box-Quests ab</p></div>`}
 function vTools(){const m=Math.floor(T.left/60),s=T.left%60,t=today(),l=S.log[t]||{};
  return`<main class="wrap" style="padding-top:calc(20px + env(safe-area-inset-top))"><h1 style="font-size:32px">Tools</h1>
  ${tiles()}
+ ${rtCard()}
  ${watchCard()}
  <h2 id="fbox">Fokus-Timer</h2><div class="card"><div class="seg">${[[25,5],[50,10],[90,15]].map(([a,b])=>`<button data-preset="${a}-${b}" class="${T.len===a?'on':''}">${a}/${b} Min</button>`).join('')}</div>
  <p class="mut sm" style="margin:12px 0 0;text-align:center">${T.mode==='focus'?'Fokus-Phase':'Pause'}</p><div class="timer" id="tdisp">${pad(m)}:${pad(s)}</div>
@@ -768,7 +897,7 @@ function vTools(){const m=Math.floor(T.left/60),s=T.left%60,t=today(),l=S.log[t]
  <div class="timer" id="mdisp">${pad(Math.floor(M.left/60))}:${pad(M.left%60)}</div>
  <div class="row" style="justify-content:center"><button class="btn" data-act="mstart">${M.run?'Pause':'Start'}</button><button class="btn ghost" data-act="mreset">Zurücksetzen</button></div>
  <p class="sm mut" style="text-align:center;margin:10px 0 0">Heute ${l.medit||0} Min. meditiert · Gong am Anfang und Ende · hakt Meditations-Quests automatisch ab</p></div>
- <h2 id="bbox">Box-Atmung</h2><div class="card"><p class="mut sm" style="margin:0">4 Sekunden einatmen, 4 halten, 4 ausatmen, 4 halten. Vier Runden. Beruhigt in Stressmomenten.</p>
+ <h2 id="bbox">Atmung</h2><div class="card"><div class="seg">${[['sigh','Seufzer-Atmung'],['box','Box-Atmung']].map(([k,t])=>`<button data-bmode="${k}" class="${B.mode===k?'on':''}" ${B.run?'disabled':''}>${t}</button>`).join('')}</div><p class="mut sm" style="margin:10px 0 0">${B.mode==='box'?'4 Sekunden einatmen, 4 halten, 4 ausatmen, 4 halten. Vier Runden. Beruhigt in Stressmomenten.':'Zweimal durch die Nase einatmen, dann lange durch den Mund aus. 12 Atemzüge, gut 2 Minuten. Hob in einer Stanford-Studie die Stimmung stärker als Meditation.'}</p>
  <div class="breath" id="bcirc">${B.run?'':'Bereit'}</div><div class="row" style="justify-content:center"><button class="btn" data-act="bstart">${B.run?'Stopp':'Starten'}</button></div>
  <p class="sm mut" style="text-align:center;margin:10px 0 0">Heute ${l.breath||0}× gemacht · +5 XP je Runde (max. 3 am Tag)</p></div>
  ${blockCard()}</main>`}
@@ -781,8 +910,10 @@ function vProfil(c){return`<main class="wrap" style="padding-top:calc(20px + env
  <label class="f" for="nq">Neue Quest</label><input type="text" id="nq" placeholder="z. B. 15 Min Spanisch üben" maxlength="80">
  <div class="row" style="margin-top:8px"><select id="nqs" style="flex:1" aria-label="Wert">${STATS.map(s=>`<option>${s}</option>`).join('')}</select><select id="nqd" style="flex:1" aria-label="Schwierigkeit"><option value="l">leicht · 10 XP</option><option value="m" selected>mittel · 20 XP</option><option value="s">schwer · 35 XP</option></select></div>
  <button class="btn" data-act="addq" style="margin-top:10px;width:100%">Quest hinzufügen</button></div>
- <h2>Quest-Bibliothek</h2><p class="sm mut" style="margin:-4px 0 10px">Gewohnheiten mit wissenschaftlich belegtem Nutzen, in Einstiegsdosis. Tippen zum Hinzufügen.</p>${libCard()}
+ <h2>Quest-Bibliothek</h2><p class="sm mut" style="margin:-4px 0 10px">Boxen, Cardio, Kraft, Fokus, Schlaf, Wasser und Geist – alles mit belegtem Nutzen und in Einstiegsdosis. Quests mit Zahl steigen nach der 1 %-Methode in kleinen Stufen.</p>${libCard()}
+ <h2>Wasser</h2><div class="card"><label class="f" for="wgoal" style="margin-top:0">Tagesziel (Getränke)</label><select id="wgoal">${[1500,2000,2500,3000,3500].map(v=>`<option value="${v}" ${S.waterGoal===v?'selected':''}>${num(v/1000)} Liter</option>`).join('')}</select><p class="sm mut" style="margin:8px 0 0">Richtwert für Männer: rund 2 Liter aus Getränken (insgesamt 2,5 Liter inklusive Essen). An Trainingstagen etwas mehr.</p></div>
  <h2>Erinnerungen</h2><div class="card"><div class="nums"><label>Morgens<input type="time" id="rm" value="${S.rem.m}"></label><label>Abends<input type="time" id="re" value="${S.rem.e}"></label></div>
+ ${NATIVE?`<label class="rt-opt"><input type="checkbox" id="rbon" ${S.rem.bon?'checked':''}> Abendroutine: Erinnerung zum Runterfahren um</label><input type="time" id="rb" value="${S.rem.b}" aria-label="Uhrzeit Abendroutine">`:''}
  ${NATIVE?remNative():`<p class="sm mut" style="margin:10px 0">Tippe auf den Knopf und dann auf „Alle hinzufügen“. Dein Kalender meldet sich jeden Tag zu diesen Uhrzeiten – bis Tag 66.</p>
  <button class="btn" data-act="ics">Erinnerungen in den Kalender</button>
  <details class="sm" style="margin-top:10px"><summary>Alternative: Erinnerung per Kurzbefehl</summary><ol class="how"><li>App „Kurzbefehle“ → Tab „Automation“ → „+“ → „Tageszeit“</li><li>Uhrzeit wählen, „Täglich“, „Sofort ausführen“ → Weiter</li><li>Aktion „Mitteilung anzeigen“ hinzufügen, Text z. B. „Neustart 66: Quests checken!“</li><li>Für den Abend wiederholen</li></ol></details>`}</div>
@@ -822,7 +953,7 @@ function render(){const app=document.getElementById('app');
 let noteT=null;
 document.addEventListener('click',e=>{const b=e.target.closest('button,input[type=checkbox],input[type=radio]');if(!b)return;const ds=b.dataset;
  if(ds.tab){view=ds.tab;window.scrollTo(0,0);render();return}
- if(ds.addcat){const[ai,qi]=ds.addcat.split('-').map(Number),q=AREAS[ai]&&AREAS[ai].q[qi];if(!q||S.quests.some(x=>x.t.toLowerCase()===q[0].toLowerCase()))return;S.quests.push({id:uid(),t:q[0],stat:q[1],d:q[2],auto:inferAuto(q[0])});save();const y=window.scrollY;render();window.scrollTo(0,y);toast('Neue Quest: '+q[0]);return}
+ if(ds.addcat){const[ai,qi]=ds.addcat.split('-').map(Number),q=AREAS[ai]&&AREAS[ai].q[qi];if(!q||S.quests.some(x=>x.t.toLowerCase()===q[0].toLowerCase()))return;S.quests.push(progSetup({id:uid(),t:q[0],stat:q[1],d:q[2],auto:inferAuto(q[0])}));save();const y=window.scrollY;render();window.scrollTo(0,y);toast('Neue Quest: '+q[0]);return}
  if(ds.jump){const el=document.getElementById(ds.jump);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});return}
  if(ds.area!=null){onb.areas=onb.areas.includes(ds.area)?onb.areas.filter(a=>a!==ds.area):[...onb.areas,ds.area];return}
  if(ds.oq!=null){onb.qs[+ds.oq].on=b.checked;return}
@@ -840,6 +971,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,input[typ
  if(ds.hard!=null){const h=ds.hard==='1';if(h===S.hard)return;
   if(h)ask('Hard Mode aktivieren?','Ab jetzt zählt ein Tag nur mit 100 %. Offene Quests kosten 15 XP pro Stück, und drei verpasste Tage in Folge setzen dich auf Tag 1 zurück.','Aktivieren',()=>{S.hard=true;save();render()},true);else{S.hard=false;save();render()}return}
  if(ds.del){const q=S.quests.find(q=>q.id===ds.del);ask('Quest löschen?','„'+(q?q.t:'')+'“ wird entfernt. Bereits verdiente XP bleiben.','Löschen',()=>{S.quests=S.quests.filter(q=>q.id!==ds.del);save();render()},true);return}
+ if(ds.rtn||ds.rtw||ds.rtr){if(ds.rtn)S.rt.rounds=+ds.rtn;if(ds.rtw)S.rt.work=+ds.rtw;if(ds.rtr)S.rt.rest=+ds.rtr;R.phase='ready';save();render();return}
+ if(ds.bmode){if(B.run)return;B.mode=ds.bmode;render();return}
+ if(ds.pg){const[k,id]=ds.pg.split(':'),q=S.quests.find(x=>x.id===id),p=q&&progOf(q);if(!p)return;const t=today();
+  if(k==='stay'){q.pg.since=t;q.pg.snz=t;save();render();toast('Alles klar – bleibt so.');return}
+  const old=q.pg.n;q.pg.n=k==='up'?Math.min(p.max,+(old+p.step).toFixed(2)):Math.max(p.min,+(old-p.step).toFixed(2));q.pg.since=t;q.pg.snz=t;
+  if(k==='up'){q.pg.lv++;S.pgx=(S.pgx||0)+15}else q.pg.lv=Math.max(1,q.pg.lv-1);q.t=p.f(q.pg.n);const au=inferAuto(q.t);if(au)q.auto=au;save();render();
+  if(k==='up'){SND.level();buzz([40,30,80]);confetti(40);toast('Neue Stufe: '+q.t+' · +15 XP')}else toast('Kleiner gemacht. Dranbleiben schlägt Perfektion.');return}
  if(ds.preset){if(T.run)return;const[a,bb]=ds.preset.split('-').map(Number);T.len=a;T.brk=bb;T.mode='focus';T.left=a*60;render();return}
  const a=ds.act;if(!a)return;
  if(a==='onext'){if(onb.step===0){onb.name=document.getElementById('oname').value.trim();}
@@ -848,7 +986,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,input[typ
   if(onb.step===2&&!onb.qs.some(q=>q.on)){toast('Wähle mindestens eine Quest.');return}
   onb.step++;render();return}
  if(a==='oback'){onb.step--;render();return}
- if(a==='ostart'){const t=today();S={v:1,name:onb.name,hard:onb.hard,start:t,cycle:1,resets:[],bosses:{},quests:onb.qs.filter(q=>q.on).map(q=>({id:uid(),t:q.t,stat:q.stat,d:q.d})),log:{},days:{},evalUntil:add(t,-1),lastLv:1};save();view='heute';render();window.scrollTo(0,0);toast('Tag 1 – los geht’s!');return}
+ if(a==='ostart'){const t=today();S={v:1,name:onb.name,hard:onb.hard,start:t,cycle:1,resets:[],bosses:{},quests:onb.qs.filter(q=>q.on).map(q=>progSetup({id:uid(),t:q.t,stat:q.stat,d:q.d,auto:inferAuto(q.t)})),log:{},days:{},evalUntil:add(t,-1),lastLv:1};save();view='heute';render();window.scrollTo(0,0);toast('Tag 1 – los geht’s!');return}
  if(a==='clearNotice'){delete S.notice;save();render();return}
  if(a==='addq'){const t=document.getElementById('nq').value.trim();if(!t){toast('Gib der Quest einen Namen.');return}
   const au=inferAuto(t);S.quests.push({id:uid(),t,stat:document.getElementById('nqs').value,d:document.getElementById('nqd').value,auto:au});const l=S.log[today()];if(l)l.total=S.quests.length;save();render();toast(au?'Quest hinzugefügt und mit der Uhr verknüpft':'Quest hinzugefügt');return}
@@ -864,6 +1002,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,input[typ
  if(a==='osearch'){if(!O.busy)offSearch();return}
  if(a==='hpaste'){if(!navigator.clipboard||!navigator.clipboard.readText){toast('Einfügen geht hier nicht. Trag die Werte unten ein.');return}navigator.clipboard.readText().then(importHealth,()=>toast('Einfügen nicht erlaubt. Trag die Werte unten ein.'));return}
  if(a==='hsync'){healthSync(true);return}
+ if(a==='sc'){if(NN)NN.openUrl({url:'shortcuts://run-shortcut?name='+encodeURIComponent('Neustart Health')}).catch(()=>toast('Die Kurzbefehle-App ließ sich nicht öffnen.'));return}
  if(a==='remon'){NN.notifyPermission().then(r=>{if(r&&r.granted){S.rem.on=true;save();toast('Erinnerungen aktiv')}else toast('Mitteilungen sind blockiert. Erlaube sie in den iPhone-Einstellungen → Neustart 66.');render()}).catch(()=>toast('Mitteilungen konnten nicht aktiviert werden.'));return}
  if(a==='remoff'){S.rem.on=false;save();render();return}
  if(a==='badge'){Notification.requestPermission().then(()=>render()).catch(()=>{});return}
@@ -890,13 +1029,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,input[typ
   T.run=true;T.end=Date.now()+T.left*1000;natTimer('fok',T.left,T.mode==='focus'?'Fokus-Block geschafft':'Pause vorbei','Zurück in die App zum Eintragen.');T.id=setInterval(()=>{T.left=Math.max(0,Math.round((T.end-Date.now())/1000));if(T.left<=0){beep();if(T.mode==='focus'){const l=L(today());l.focus=(l.focus||0)+T.len;applyWatch(today());save();toast(T.len+' Fokus-Minuten geschafft! Pause.');T.mode='break';T.left=T.brk*60}else{toast('Pause vorbei – weiter geht’s.');T.mode='focus';T.left=T.len*60}T.end=Date.now()+T.left*1000;natTimer('fok',T.left,T.mode==='focus'?'Fokus-Block geschafft':'Pause vorbei','Zurück in die App.');if(view==='tools')render();return}
    const el=document.getElementById('tdisp');if(el)el.textContent=pad(Math.floor(T.left/60))+':'+pad(T.left%60)},1000);render();return}
  if(a==='treset'){clearInterval(T.id);T.run=false;natTimer('fok',0);T.mode='focus';T.left=T.len*60;render();return}
+ if(a==='wplus'||a==='wminus'){const l=L(today()),before=l.water||0,goal=S.waterGoal||2000;if(a==='wminus'&&!before)return;l.water=Math.max(0,before+(a==='wplus'?250:-250));
+  if(typeof NN!=='undefined'&&NN&&S.health)NN.healthSaveWater({ml:a==='wplus'?250:-250,at:Date.now()}).catch(()=>{});
+  const n=applyWatch(today());save();render();if(a==='wplus'){SND.tick();buzz(15);if(before<goal&&l.water>=goal){SND.chord();confetti(30);toast('Wasserziel geschafft · +10 XP'+(n?' · Quest erledigt':''))}else if(n)toast('Quest erledigt')}return}
+ if(a==='rstart'){const rt=S.rt;if(R.run){R.run=false;R.left=rtLeft();clearInterval(R.id);natTimer('rnd',0);rtWake(false);if(window.speechSynthesis)speechSynthesis.cancel();render();return}
+  ac(true);if(R.phase==='ready'||R.phase==='done'){R.cur=1;R.phase='work';R.left=rt.work;R.combo='';R.warn=false;bell(1);R.next=Date.now()+3000}
+  R.run=true;R.end=Date.now()+R.left*1000;rtWake(true);natTimer('rnd',R.left,R.phase==='work'?'Runde '+R.cur+' vorbei':'Pause vorbei','Zurück in die App.');R.id=setInterval(rtStep,250);render();return}
+ if(a==='rreset'){clearInterval(R.id);R.run=false;R.phase='ready';R.combo='';natTimer('rnd',0);rtWake(false);if(window.speechSynthesis)speechSynthesis.cancel();render();return}
  if(a==='bstart'){if(B.run){clearTimeout(B.id);B.run=false;render();return}B.run=true;B.phase=0;B.cyc=0;render();breathe();return}
 });
-const PH=[['Einatmen',1],['Halten',1],['Ausatmen',.6],['Halten',.6]];
+const PHS={box:{n:4,p:[['Einatmen',1,4],['Halten',1,4],['Ausatmen',.6,4],['Halten',.6,4]]},sigh:{n:12,p:[['Tief einatmen',.88,2.5],['Nachatmen',1,1],['Lang ausatmen',.6,6]]}};
 function breathe(){if(!B.run)return;const c=document.getElementById('bcirc');
- if(B.cyc>=4){B.run=false;const l=L(today());l.breath=(l.breath||0)+1;save();toast('Atemrunde geschafft'+(l.breath<=3?' – +5 XP':''));if(view==='tools')render();return}
- const[p,s]=PH[B.phase];if(c){c.textContent=p;c.style.transform='scale('+s+')'}
- B.id=setTimeout(()=>{B.phase++;if(B.phase>3){B.phase=0;B.cyc++}breathe()},4000)}
+ const PM=PHS[B.mode]||PHS.box,PH=PM.p;if(B.cyc>=PM.n){B.run=false;const l=L(today());l.breath=(l.breath||0)+1;save();toast('Atemrunde geschafft'+(l.breath<=3?' – +5 XP':''));if(view==='tools')render();return}
+ const[p,s,sec]=PH[B.phase];if(c){c.textContent=p;c.style.transitionDuration=sec+'s';c.style.transform='scale('+s+')'}
+ B.id=setTimeout(()=>{B.phase++;if(B.phase>=PH.length){B.phase=0;B.cyc++}breathe()},sec*1000)}
 document.addEventListener('input',e=>{const id=e.target.id;
  if(id==='note'){const t=today(),l=L(t);l.note=e.target.value;clearTimeout(noteT);noteT=setTimeout(()=>{const had=l.jx;if(l.note.trim().length>=20)l.jx=true;save();const ns=document.getElementById('nsaved');if(ns)ns.textContent=(l.jx?'+10 XP für heute erhalten.':'Ab 20 Zeichen gibt es +10 XP (Weisheit).')+' Gespeichert.';if(!had&&l.jx)toast('+10 XP für dein Tagebuch')},600)}
  if(id==='jsearch'){jq=e.target.value;const tmp=document.createElement('div');tmp.innerHTML=vJournal(calc());document.getElementById('jlist').replaceWith(tmp.querySelector('#jlist'))}
@@ -908,6 +1054,10 @@ document.addEventListener('change',e=>{const id=e.target.id;
  if(id==='gfile'){G.file=e.target.files[0]||null;G.err='';G.info='';const s=e.target.parentElement.querySelector('span');if(s)s.textContent=G.file?G.file.name:'keine Datei'}
  if(id==='obar'){const f=e.target.files[0];if(f)scanBarcode(f)}
  if(id==='kgoal'){const v=Math.round(+e.target.value);if(v>=800&&v<=6000){S.kcalGoal=v;save();render()}else toast('Bitte zwischen 800 und 6000 kcal.')}
+ if(id==='wgoal'){S.waterGoal=+e.target.value;applyWatch(today());save();render()}
+ if(id==='rtcombo'){S.rt.combo=e.target.checked;save()}
+ if(id==='rbon'){S.rem.bon=e.target.checked;save()}
+ if(id==='rb'&&e.target.value){S.rem.b=e.target.value;save()}
  if(id==='rm'||id==='re'){if(e.target.value){S.rem[id==='rm'?'m':'e']=e.target.value;save()}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='oq'){e.preventDefault();if(!O.busy)offSearch()}if(e.key==='Enter'&&e.target.id==='nq'){e.preventDefault();document.querySelector('[data-act=addq]').click()}if(e.key==='Escape')document.getElementById('layer').innerHTML=''});
 
@@ -919,7 +1069,7 @@ dl={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{t
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if(!NATIVE&&'serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 let hsLast=0;function hsAuto(){if(NN&&S&&S.health&&Date.now()-hsLast>60000){hsLast=Date.now();healthSync(false)}}
-if(NATIVE){document.documentElement.classList.add('native');setTimeout(()=>{hsAuto();natSync()},800)}
+if(NATIVE){document.documentElement.classList.add('native');try{NN.addListener('openUrl',e=>{if(e&&e.url)setTimeout(()=>handleUrl(e.url),300)})}catch(e){}setTimeout(()=>{hsAuto();natSync()},800)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S){if(!busyInput())render();hsAuto();natSync()}});
 }
 </script>
