@@ -1,0 +1,37 @@
+NEUSTART 66 – SO KOMMT DIE APP AUF DEIN IPHONE
+=============================================
+
+Einmalig am Windows-PC (ca. 10 Minuten, kostenlos):
+
+1. Entpacke die ZIP-Datei (Rechtsklick -> "Alle extrahieren").
+2. Erstelle ein kostenloses Konto auf https://github.com (falls noch keins).
+3. Oben rechts "+" -> "New repository".
+   Name: neustart66 · "Public" auswählen · "Create repository".
+4. Auf der neuen Seite: "uploading an existing file" anklicken.
+   ALLE Dateien und den Ordner "icons" aus dem entpackten Ordner
+   ins Browserfenster ziehen -> unten "Commit changes".
+   (Wichtig: index.html muss direkt oben in der Liste stehen,
+   nicht in einem Unterordner.)
+5. Im Repository: "Settings" -> links "Pages" ->
+   Source: "Deploy from a branch" · Branch: "main" · Ordner "/ (root)" -> "Save".
+6. Nach 1–2 Minuten steht oben auf der Pages-Seite deine Adresse, z. B.
+   https://DEINNAME.github.io/neustart66/
+
+Auf dem iPhone:
+
+7. Die Adresse in SAFARI öffnen (nicht Chrome).
+8. Teilen-Symbol (Quadrat mit Pfeil) -> "Zum Home-Bildschirm" -> "Hinzufügen".
+9. Ab jetzt Neustart 66 immer über das neue Symbol starten.
+
+Stand aus der Claude-Version übernehmen:
+- In der Claude-Version: Profil -> "Sicherung kopieren".
+- Text z. B. per Notizen-App aufs iPhone bringen, kopieren.
+- In der iPhone-App beim ersten Start: "Ich habe schon eine Sicherung" -> einfügen.
+
+Gut zu wissen:
+- Deine Daten liegen nur auf deinem iPhone. Ab und zu im Profil
+  "Sicherung kopieren" und in die Notizen-App einfügen.
+- Die Adresse ist öffentlich erreichbar, aber jeder sieht nur eine leere App –
+  deine Daten verlassen dein iPhone nie.
+- Updates: Neue Dateien im Repository hochladen (gleiche Namen überschreiben)
+  und in sw.js die Zahl in 'neustart66-v1' um eins erhöhen.
