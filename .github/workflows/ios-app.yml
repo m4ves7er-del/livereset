@@ -1,0 +1,98 @@
+# Baut die iPhone-App (Neustart66.ipa) auf einem Mac von GitHub.
+# Das Ergebnis liegt danach unter "Releases" → "iPhone-App" zum Herunterladen.
+name: iPhone-App bauen
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'icons/**'
+      - 'native/**'
+      - '.github/workflows/ios-app.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-app
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Neueste Xcode-Version wählen
+        run: |
+          X=$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -1)
+          echo "Nutze $X"
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: Abhängigkeiten installieren
+        working-directory: native
+        run: npm ci
+
+      - name: Web-App in die App kopieren
+        working-directory: native
+        run: |
+          npm run prepare-web
+          npx cap sync ios
+
+      - name: App bauen (unsigniert)
+        working-directory: native/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | grep -E "error:|warning: .*NeustartNative|BUILD (SUCCEEDED|FAILED)" || true
+          test -d build/Build/Products/Release-iphoneos/App.app
+
+      - name: Apple-Health-Berechtigung eintragen und IPA packen
+        working-directory: native/ios/App
+        run: |
+          brew install ldid
+          APP=build/Build/Products/Release-iphoneos/App.app
+          ldid -SApp/App.entitlements "$APP/App"
+          ldid -e "$APP/App"
+          rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
+          zip -qry "$GITHUB_WORKSPACE/Neustart66.ipa" Payload
+          ls -la "$GITHUB_WORKSPACE/Neustart66.ipa"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Neustart66-iPhone-App
+          path: Neustart66.ipa
+
+      - name: Als Download unter "Releases" veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="Automatisch gebaut am $(date -u '+%d.%m.%Y %H:%M') UTC aus Commit ${GITHUB_SHA::7}. Installation: siehe native/ANLEITUNG-APP.md"
+          if gh release view iphone-app >/dev/null 2>&1; then
+            gh release upload iphone-app Neustart66.ipa --clobber
+            gh release edit iphone-app --notes "$NOTES"
+          else
+            gh release create iphone-app Neustart66.ipa --title "iPhone-App" --notes "$NOTES"
+          fi
+
+      - name: Fehlerprotokoll veröffentlichen
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LOG="$RUNNER_TEMP/xcodebuild.log"; [ -f "$LOG" ] || echo "Kein xcodebuild-Log (Fehler davor)." > "$LOG"
+          grep -n "error:" "$LOG" | head -40 | while read -r l; do echo "::error::$l"; done || true
+          cp "$LOG" build-log.txt
+          gh release view build-log >/dev/null 2>&1 || gh release create build-log --prerelease --title "Build-Protokoll" --notes "Protokoll des letzten fehlgeschlagenen Builds."
+          gh release upload build-log build-log.txt --clobber

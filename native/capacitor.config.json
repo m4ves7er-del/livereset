@@ -1,0 +1,12 @@
+{
+  "appId": "de.neustart66.app",
+  "appName": "Neustart 66",
+  "webDir": "www",
+  "backgroundColor": "#0d0a08",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0d0a08",
+    "scrollEnabled": true,
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

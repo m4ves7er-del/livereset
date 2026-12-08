@@ -1,0 +1,9 @@
+{
+  "name": "neustart-native",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Apple Health, Erinnerungen, App-Badge und Haptik für Neustart 66",
+  "main": "index.js",
+  "files": ["ios/Sources", "Package.swift", "index.js"],
+  "capacitor": { "ios": { "src": "ios" } }
+}
