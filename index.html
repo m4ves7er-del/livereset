@@ -117,9 +117,9 @@ summary{cursor:pointer;padding:6px 0}
 .float{position:fixed;pointer-events:none;font:800 18px 'Barlow Condensed',sans-serif;color:var(--gold);z-index:25;animation:up 1s ease-out forwards}
 @keyframes up{to{transform:translateY(-50px);opacity:0}}
 .win{background:var(--gold);color:#2a1f00;border-radius:16px;padding:16px;margin-top:16px}
-.onb{min-height:100vh;padding:calc(32px + env(safe-area-inset-top)) 0 40px}
+.onb{min-height:100vh;padding:calc(32px + env(safe-area-inset-top)) 16px 40px}
 .onb h1{font-size:clamp(32px,8vw,46px);margin:10px 0 12px}
-.steps{display:flex;gap:6px;margin-bottom:8px}.steps i{height:5px;flex:1;border-radius:3px;background:var(--line)}.steps i.on{background:var(--pri)}
+.steps{display:flex;gap:6px;margin-bottom:8px}.oh{margin:20px 0 8px;font-size:16px}.ocore{display:grid;gap:6px;border:1px solid var(--line);background:var(--card);border-left:3px solid var(--gold);border-radius:12px;padding:10px 12px;margin-bottom:8px}.ocore .ok{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}.ocore select{font-weight:600}.oplan{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}.oplan span{display:grid;gap:2px;text-align:center;font-size:11px;line-height:1.15;padding:6px 2px;border-radius:8px;background:var(--sand);overflow-wrap:anywhere}.oplan span.r{opacity:.55}.oplan small{font-weight:700;font-size:11px;opacity:.8}.steps i{height:5px;flex:1;border-radius:3px;background:var(--line)}.steps i.on{background:var(--pri)}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px}.ringc b{font-size:34px}.stat{grid-template-columns:7em minmax(0,1fr) 2.6em}}
 @media(max-width:380px){.hero{grid-template-columns:1fr}.ringbox{max-width:180px;margin:0 auto}}
 .pt{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:45}
@@ -308,6 +308,7 @@ details.lib{padding:0;margin-bottom:10px}details.lib>summary{padding:14px 16px;m
 const K='neustart66-v1';
 const STATS=['Disziplin','Fokus','Stärke','Selbstvertrauen','Weisheit'];
 const XP={l:10,m:20,s:35},DL={l:'leicht',m:'mittel',s:'schwer'};
+const HOBW='In einer Tagebuchstudie mit 658 jungen Erwachsenen folgten auf kreative Tage mehr Energie und Wohlbefinden am nächsten Tag. Nähen, Musik, Malen, Kochen – alles zählt.';
 const AREAS=[
  {id:'training',t:'Training des Tages',q:[
   ['Training des Tages','Stärke','s','Eine Quest statt vieler: je nach Wochentag Kraft, Ausdauer, Intervalle, Sport oder Erholung. Die WHO empfiehlt 150 Min Bewegung und 2× Kraft pro Woche – so kommst du automatisch hin.','H']]},
@@ -330,6 +331,8 @@ const AREAS=[
   ['Handy beim Arbeiten in einen anderen Raum','Fokus','l','Schon die Nähe des Handys kann Aufmerksamkeit kosten. Die Studien sind uneinheitlich, der Versuch kostet nichts.','N'],
   ['1–3 Wenn-dann-Pläne für heute','Disziplin','l','„Wenn X, dann mache ich Y“ ist die am besten belegte Technik, um Vorsätze umzusetzen (d = 0,65).','H'],
   ['3 konkrete Ziele für heute festlegen','Disziplin','l','Konkrete Ziele bringen mehr Leistung als „gib dein Bestes“ – einer der robustesten Befunde der Arbeitspsychologie.','M'],
+  ['Lernblock: 25 Min mit Selbsttest','Weisheit','m','Selbsttests und verteiltes Üben sind die zwei Lerntechniken mit dem höchsten belegten Nutzen – wirksamer als nochmal lesen.','H'],
+  ['25 Min für deine Zukunft (Bewerbung, Lernen, Projekt)','Disziplin','m','Ein fester Block für das, was dich weiterbringt. Ohne festen Rahmen zerfließt der Tag – feste Zeiten geben Halt.','M'],
   ['5 Min Selbsttest: Gelerntes abrufen','Weisheit','l','Selbsttests und verteiltes Üben sind die zwei Lerntechniken mit dem höchsten belegten Nutzen.','H'],
   ['10 Min lesen','Weisheit','l','Angenehmer Bildschirm-Ersatz am Abend. Kein 52-Bücher-Druck nötig.','N']]},
  {id:'schlaf',t:'Schlaf',q:[
@@ -352,7 +355,10 @@ const AREAS=[
   ['Kalt-Finish: 30 Sek kalt duschen','Selbstvertrauen','l','Willenskraft-Challenge. Weniger Krankmeldungen, aber kein Stimmungseffekt. Nicht direkt nach Krafttraining.','O']]},
  {id:'sozial',t:'Kontakte & Mut',q:[
   ['Mit jemand Neuem reden oder alten Kontakt anschreiben','Selbstvertrauen','m','Hebt die Stimmung mehr als erwartet. Lose Bekannte bringen die meisten neuen Jobchancen.','M'],
-  ['Eine bewusste Freundlichkeit','Selbstvertrauen','l','Freundlichkeit steigert dein eigenes Wohlbefinden – klein, aber robust.','M']]}];
+  ['Eine bewusste Freundlichkeit','Selbstvertrauen','l','Freundlichkeit steigert dein eigenes Wohlbefinden – klein, aber robust.','M']]},
+ {id:'hobby',t:'Hobby & Kreativität',q:[
+  ['20 Min Hobby oder etwas Kreatives','Weisheit','m',HOBW,'N'],
+  ['10 Min zeichnen, schreiben oder musizieren','Weisheit','l',HOBW,'N']]}];
 const PROG=[
  {k:'push',re:/liegestütz/i,base:10,step:1,min:3,max:60,f:n=>`Kraft-Kurzsatz: ${n} Liegestütze + ${n} Kniebeugen`},
  {k:'shadow',re:/schattenbox|runden-timer/i,base:3,step:1,min:1,max:12,f:n=>`${n} ${n===1?'Runde':'Runden'} mit dem Runden-Timer (3 Min)`},
@@ -389,9 +395,9 @@ function pctCard(){const pts=onePct(),n=pts.length-1,v=pts[n],W=320,H=130,mx=Mat
  <p><b>Was nicht stimmt:</b> Niemand wird wirklich jeden Tag 1 % besser. Fortschritt kommt am Anfang schnell, dann folgen Plateaus. Die „37-mal besser“ sind ein Bild, kein Messwert. Auch die berühmte Erfolgsgeschichte des britischen Radsports mit den „Marginal Gains“ ist umstritten.</p>
  <p><b>So nutzt die App das:</b> Quests mit Zahl steigen in kleinen Stufen – aber erst, wenn du sie 5× geschafft hast, und nur, wenn du zustimmst. Klappt eine Quest eine Woche lang kaum, schlägt die App vor, sie kleiner zu machen. Und nach einem verpassten Tag gilt: nie zweimal verpassen.</p></div></details></div>`}
 const TRAIN_T='Training des Tages';
-const TRAIN={kraft:{s:'Kraft',t:'Krafttraining',d:'30 Min – Gym, Hanteln oder Körpergewicht',x:45,a:{m:'kraft',v:20}},
+const TRAIN={kraft:{s:'Kraft',t:'Krafttraining',d:'30 Min – Gym, Kettlebell, Hanteln oder Körpergewicht',x:45,a:{m:'kraft',v:20}},
  zone2:{s:'Ausdauer',t:'Lockere Ausdauer',d:'30 Min laufen, Rad, Schwimmen oder Rudern – du kannst noch reden',x:40,a:{m:'cardio',v:30}},
- int:{s:'Intervalle',t:'Intervalltraining',d:'z. B. 4×4: 4 Min hart, 3 Min locker – oder HIIT',x:50,a:{m:'cardio',v:25}},
+ int:{s:'Intervalle',t:'Intervalltraining',d:'z. B. 4×4, HIIT oder ein CrossFit-WOD',x:50,a:{m:'cardio',v:25}},
  box:{s:'Kampfsport',t:'Kampfsport / Boxen',d:'Training im Verein, am Sandsack oder mit Partner',x:50,a:{m:'box',v:30}},
  sport:{s:'Sport',t:'Sport nach Wahl',d:'Fußball, Klettern, Tennis, Tanzen … rund 45 Min',x:40,a:{m:'active',v:45}},
  runden:{s:'Zirkel',t:'Zirkel mit dem Runden-Timer',d:'6 Runden: Übungen im Wechsel, Seilspringen oder Schattenboxen',x:35,a:{m:'rounds',v:6}},
@@ -487,7 +493,7 @@ function migrate(){if(!S)return;S.kcalGoal=S.kcalGoal||2200;S.rem=S.rem||{m:'08:
  if(!S.mig5){S.mig5=1;const had=Object.keys(S.log||{}).length>0&&S.quests.length>3;autoCore();if(had)S.notice='Neu: Hauptquests und Punkte. Deine 3 wichtigsten Quests bringen 1,5-fache XP. Jede Quest zählt mit ihren XP zum Tagesziel, der Tag ist ab 70 % der Punkte geschafft. Hauptquests wählst du im Profil über den Stern.'}
  if(S.shields==null)S.shields=1;S.fx=S.fx||{sound:true,haptic:true,fx:true};S.pity=S.pity||{r:0,l:0};S.ach=S.ach||{};S.mile=S.mile||{}}
 let S=null;try{S=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
-let view='heute',onb={step:0,name:'',areas:[],hard:false,qs:[]};
+let view='heute',onb={step:0,name:'',areas:[],hard:false,qs:[],life:'',act:'',sports:[],goals:[],hobby:'',core:[],copt:[],side:[]};
 let db=null,uidUser=null,saving=false,pending=false,tmr=null,syncState='local';
 
 function save(){S.updated=Date.now();natSync();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}clearTimeout(tmr);tmr=setTimeout(push,900)}
@@ -1013,11 +1019,53 @@ function deskCard(){let b;
  else if(deskInstall==='installed')b='<p class="sm" style="margin:0 0 10px">Die Desktop-App ist auf diesem Computer installiert.</p>'+(desk&&desk.install&&desk.install.open?'<button class="btn" data-act="deskopen">Desktop-App öffnen</button>':'');
  else b='<p class="sm mut" style="margin:0">Auf dem Computer kannst du Neustart 66 in der Claude-Desktop-App (Mac oder Windows) über das Menü des Artefakts als eigene App installieren. Dann gibt es ein Widget mit deinen Quests und Mitteilungen.</p>';
  return'<h2>Desktop-Widget</h2><div class="card">'+b+'</div>'}
-function vOnb(){const st=onb.step,steps=`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;let body='';
+const OLIFE=[['job','Arbeit in Vollzeit'],['teil','Teilzeit oder Minijob'],['uni','Studium, Schule oder Ausbildung'],['frei','Gerade ohne Job'],['anders','Etwas anderes (z. B. Elternzeit)']];
+const OACT=[['0','Kaum oder gar nicht',2],['1','1–2× pro Woche',3],['3','3–4× pro Woche',4],['5','5× oder öfter',5]];
+const OSPORT=[['gym','Gym / Krafttraining','kraft'],['home','Kettlebell oder Training zu Hause','kraft'],['ausd','Laufen, Radfahren oder Schwimmen','zone2'],['hiit','CrossFit oder HIIT','int'],['kampf','Kampfsport oder Boxen','box'],['team','Mannschaftssport, Klettern, Tanzen …','sport'],['yoga','Yoga oder Pilates','yoga'],['none','Noch nichts – ich will anfangen',null]];
+const OGOAL=[['fit','Fitter und stärker werden'],['fokus','Fokus – mehr geschafft kriegen'],['schlaf','Besser schlafen, mehr Energie'],['ruhe','Weniger Stress, mehr Ruhe'],['sozial','Kontakte und Selbstvertrauen'],['struktur','Mehr Struktur im Alltag'],['hobby','Mehr Zeit für mein Hobby']];
+const OSLOT=[['Körper','Bewegung wirkt auf fast alles: Stimmung, Schlaf, Konzentration. Die WHO empfiehlt 150 Min pro Woche und 2× Kraft.'],['Schlaf','Ein fester Rhythmus ist die Basis für Energie und Fokus. Regelmäßiger Schlaf sagt die Gesundheit sogar besser vorher als die Schlafdauer.'],['Ziel','Eine Quest für dein Hauptziel. Ein Ziel mit konkretem Plan klappt besser als viele Vorsätze gleichzeitig.']];
+const oHob=()=>{const h=(onb.hobby||'').trim().replace(/\s+/g,' ').slice(0,30);return h?'20 Min '+h.charAt(0).toUpperCase()+h.slice(1):'20 Min Hobby oder etwas Kreatives'};
+function oq(t){if(t===TRAIN_T)return{t,stat:'Stärke',d:'s',w:AREAS[0].q[0][3],ev:'H'};for(const a of AREAS)for(const q of a.q)if(q[0]===t)return{t:q[0],stat:q[1],d:q[2],w:q[3],ev:q[4]};if(t===oHob())return{t,stat:'Weisheit',d:'m',w:HOBW,ev:'N'};return null}
+const oTrain=()=>onb.act!=='0'||onb.sports.some(x=>x!=='none');
+function oGoalQ(g){const L=onb.life;
+ if(g==='fit')return oTrain()?['7.000 Schritte gehen','Kraft-Kurzsatz: Liegestütze + Kniebeugen','45 Sek Plank (Rumpf)','5 Min Mobility (Hüfte, Schultern)']:['Kraft-Kurzsatz: Liegestütze + Kniebeugen','7.000 Schritte gehen','3× 1 Min außer Puste (Treppe, bergauf)','5 Min Mobility (Hüfte, Schultern)'];
+ if(g==='fokus')return L==='uni'?['Lernblock: 25 Min mit Selbsttest','Handy beim Arbeiten in einen anderen Raum','25 Min Fokusblock ohne Benachrichtigungen','5 Min Selbsttest: Gelerntes abrufen']:L==='frei'?['25 Min für deine Zukunft (Bewerbung, Lernen, Projekt)','3 konkrete Ziele für heute festlegen','10 Min lesen']:['25 Min Fokusblock ohne Benachrichtigungen','Handy beim Arbeiten in einen anderen Raum','3 konkrete Ziele für heute festlegen','1–3 Wenn-dann-Pläne für heute'];
+ if(g==='schlaf')return['7+ Stunden schlafen','Handyfreie Stunde vor dem Zubettgehen','Letzter Kaffee bis 14 Uhr','15 Min Tageslicht am Morgen','To-do-Liste für morgen vor dem Zubettgehen'];
+ if(g==='ruhe')return['5 Min meditieren','2 Min Atemübung (Seufzer-Atmung)','20 Min draußen im Grünen','3 gute Dinge aufschreiben','Social Media max. 30 Min'];
+ if(g==='sozial')return['Mit jemand Neuem reden oder alten Kontakt anschreiben','Eine bewusste Freundlichkeit','Kalt-Finish: 30 Sek kalt duschen'];
+ if(g==='struktur')return['3 konkrete Ziele für heute festlegen','1–3 Wenn-dann-Pläne für heute','To-do-Liste für morgen vor dem Zubettgehen','Ein Glas Wasser direkt nach dem Aufstehen'];
+ if(g==='hobby')return[oHob(),'10 Min lesen','20 Min draußen im Grünen'];return[]}
+function oSuggest(){const g=onb.goals,tr=oTrain(),body=tr?[TRAIN_T,'11 Min zügig gehen','7.000 Schritte gehen']:['11 Min zügig gehen',TRAIN_T,'7.000 Schritte gehen'],
+ sleep=['Zur festen Zeit aufstehen (±30 Min)','7+ Stunden schlafen','Handyfreie Stunde vor dem Zubettgehen','Letzter Kaffee bis 14 Uhr'],
+ zg=g[0]==='fit'&&tr&&g[1]?g[1]:g[0],zg2=zg===g[0]?g[1]:g[0],used=new Set([body[0],sleep[0]]),
+ gl=[...oGoalQ(zg),...oGoalQ(zg2)].filter((t,i,a)=>!used.has(t)&&a.indexOf(t)===i);
+ onb.copt=[body,sleep,gl];onb.core=[body[0],sleep[0],gl[0]];onb.zg=zg;used.add(gl[0]);
+ const side=[],add=(t,on)=>{if(t&&!used.has(t)&&oq(t)){used.add(t);side.push({t,on})}};
+ const pri=[zg2&&oGoalQ(zg2)[0],(onb.hobby||'').trim()&&oHob(),'2 Liter Wasser trinken',oGoalQ(zg)[1]].filter(Boolean);
+ for(const t of pri){if(side.length>=2)break;add(t,true)}
+ const L=onb.life,lx=L==='job'?['Nach jeder Stunde Sitzen kurz aufstehen']:L==='uni'?['5 Min Selbsttest: Gelerntes abrufen']:L==='frei'?['15 Min Tageslicht am Morgen','20 Min draußen im Grünen']:['15 Min Tageslicht am Morgen'];
+ const n0=side.length;[...lx,...oGoalQ(zg).slice(1),...(zg2?oGoalQ(zg2).slice(1):[]),'2 Liter Wasser trinken'].forEach(t=>{if(side.length<n0+4)add(t,false)});onb.side=side}
+function oPlan(){const n=(OACT.find(a=>a[0]===onb.act)||OACT[0])[2],days={2:[2,5],3:[1,3,5],4:[1,3,5,6],5:[1,2,4,5,6]}[n];
+ let ks=[...new Set(OSPORT.filter(x=>onb.sports.includes(x[0])).map(x=>x[2]).filter(Boolean))];const yo=ks.includes('yoga');ks=ks.filter(k=>k!=='yoga');
+ if(!ks.length)ks=yo?['yoga']:['kraft','zone2'];const p={};for(let w=0;w<7;w++)p[w]='erholung';days.forEach((w,i)=>p[w]=ks[i%ks.length]);
+ if(yo&&ks[0]!=='yoga'){const r=[3,4,0,2].find(w=>!days.includes(w));if(r!=null)p[r]='yoga'}return p}
+function oKeep(){const h=document.getElementById('ohobby');if(h)onb.hobby=h.value}
+const oRad=(name,arr,cur,key)=>`<div class="pick">${arr.map(x=>`<label><input type="radio" name="${name}" data-${key}="${x[0]}" ${cur===x[0]?'checked':''}><span>${x[1]}</span></label>`).join('')}</div>`;
+function oQL(t,i,on,k){const o=oq(t);return`<label><input type="checkbox" data-${k}="${i}" ${on?'checked':''}><span style="flex:1">${esc(o.t)}<br><span class="tag">${o.stat}</span><span class="tag">${DL[o.d]} · ${XP[o.d]} XP</span>${o.ev?`<span class="tag ev ev${o.ev}">${EVL[o.ev]}</span>`:''}</span></label>`}
+function oSugView(){const pl=oPlan(),hasT=onb.core.includes(TRAIN_T),gl=(OGOAL.find(x=>x[0]===onb.zg)||[])[1],sm=onb.side.filter(x=>x.on).length;
+ return`<h1>Dein Start: 3 + ${sm}</h1><p class="mut">Bewusst schlank. Deine 3 Hauptquests folgen der Faustregel <b>Körper, Schlaf, Ziel</b> – das braucht jeder. Mehr kannst du später in der Bibliothek ergänzen, am besten erst, wenn die ersten sitzen.</p>
+ <h3 class="oh">★ Hauptquests · 1,5-fache XP</h3>${onb.core.map((t,i)=>{const o=oq(t);return`<div class="ocore"><span class="ok">${OSLOT[i][0]}${i===2&&gl?' · '+esc(gl):''}</span><select id="ocore_${i}" aria-label="Hauptquest ${OSLOT[i][0]}">${onb.copt[i].map(x=>`<option ${x===t?'selected':''}>${esc(x)}</option>`).join('')}</select><span class="sm mut">${OSLOT[i][1]}</span>${t===TRAIN_T?'':`<span class="sm"><span class="tag">${o.stat}</span><span class="tag">${Math.round(XP[o.d]*1.5/5)*5} XP</span></span>`}</div>`}).join('')}
+ ${hasT?`<div class="oplan" aria-label="Dein Trainingsplan">${[1,2,3,4,5,6,0].map(w=>`<span class="${pl[w]==='erholung'?'r':''}"><small>${WDN[w].slice(0,2)}</small>${TRAIN[pl[w]].s}</span>`).join('')}</div><p class="sm mut" style="margin:6px 0 0">Trainingsplan für „Training des Tages“ – aus deinen Antworten. Ändern kannst du ihn jederzeit im Profil.</p>`:''}
+ <h3 class="oh">Nebenquests · Bonus</h3><div class="pick">${onb.side.map((x,i)=>x.on||i<2?oQL(x.t,i,x.on,'os2'):'').join('')}</div>
+ ${onb.side.length>2?`<h3 class="oh">Passt auch zu dir <span class="sm mut">(optional)</span></h3><div class="pick">${onb.side.map((x,i)=>x.on||i<2?'':oQL(x.t,i,x.on,'os2')).join('')}</div>`:''}
+ <div class="row" style="margin-top:18px"><button class="btn ghost" data-act="oback">Zurück</button><button class="btn" data-act="onext" style="flex:1">Weiter</button></div>`}
+function vOnb(){const st=onb.step,steps=`<div class="steps">${[0,1,2,3,4,5].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;let body='';
  if(st===0)body=`<h1>Dein Neustart in 66 Tagen</h1><p>Forscher gehen davon aus, dass eine neue Gewohnheit im Schnitt rund 66 Tage braucht, bis sie automatisch läuft. Hier wird daraus ein Spiel: Quests erledigen, XP sammeln, aufsteigen und jede Woche einen Erzfeind besiegen.</p><label class="f" for="oname">Wie heißt du?</label><input type="text" id="oname" value="${esc(onb.name)}" placeholder="Dein Name" maxlength="30"><button class="btn" data-act="onext" style="margin-top:18px;width:100%">Weiter</button><p style="margin-top:18px"><button class="linkb" data-act="showimp">Ich habe schon eine Sicherung (z. B. aus der Claude-Version)</button></p><div id="imp" hidden><textarea id="impt" placeholder="Sicherungstext hier einfügen"></textarea><button class="btn" data-act="imp" style="margin-top:8px">Wiederherstellen</button></div>`;
- if(st===1)body=`<h1>Was willst du verändern?</h1><p class="mut">Wähle einen oder mehrere Bereiche.</p><div class="pick">${AREAS.map(a=>`<label><input type="checkbox" data-area="${a.id}" ${onb.areas.includes(a.id)?'checked':''}>${a.t}</label>`).join('')}</div><div class="row" style="margin-top:18px"><button class="btn ghost" data-act="oback">Zurück</button><button class="btn" data-act="onext" style="flex:1">Weiter</button></div>`;
- if(st===2)body=`<h1>Deine täglichen Quests</h1><p class="mut">Weniger ist mehr: Wer sich viele Vorsätze auf einmal vornimmt, schafft laut Studien oft weniger. Die 3 wichtigsten werden deine Hauptquests mit mehr XP. Der Tag zählt ab 70 % deiner Quest-Punkte – Wichtiges wiegt also mehr.</p><div class="pick">${onb.qs.map((q,i)=>`<label><input type="checkbox" data-oq="${i}" ${q.on?'checked':''}><span style="flex:1">${esc(q.t)}<br><span class="tag">${q.stat}</span><span class="tag">${DL[q.d]}</span>${q.ev?`<span class="tag ev ev${q.ev}">${EVL[q.ev]}</span>`:''}${q.w?`<span class="why">${esc(q.w)}</span>`:''}</span></label>`).join('')}</div><div class="row" style="margin-top:18px"><button class="btn ghost" data-act="oback">Zurück</button><button class="btn" data-act="onext" style="flex:1">Weiter</button></div>`;
- if(st===3)body=`<h1>Wie hart willst du’s?</h1><div class="pick"><label><input type="radio" name="hm" data-hm="0" ${onb.hard?'':'checked'}><span><b>Normal</b><br><span class="sm mut">Tag geschafft ab 70 % deiner Quest-Punkte. Keine Strafen.</span></span></label><label><input type="radio" name="hm" data-hm="1" ${onb.hard?'checked':''}><span><b>Hard Mode</b><br><span class="sm mut">Nur 100 % zählen. Offene Quests kosten XP. 3 verpasste Tage in Folge = zurück auf Tag 1.</span></span></label></div><div class="row" style="margin-top:18px"><button class="btn ghost" data-act="oback">Zurück</button><button class="btn" data-act="ostart" style="flex:1">Tag 1 starten</button></div>`;
+ if(st===1)body=`<h1>Wie sieht dein Alltag aus?</h1><p class="mut">Ein paar kurze Fragen, damit die App zu dir passt – nicht umgekehrt.</p><h3 class="oh">Gerade bin ich …</h3>${oRad('ol',OLIFE,onb.life,'ol')}<h3 class="oh">Sport mache ich zurzeit …</h3>${oRad('oa',OACT,onb.act,'oa')}<div class="row" style="margin-top:18px"><button class="btn ghost" data-act="oback">Zurück</button><button class="btn" data-act="onext" style="flex:1">Weiter</button></div>`;
+ if(st===2)body=`<h1>Was machst du gern – oder willst du anfangen?</h1><p class="mut">Mehrfachauswahl. Daraus entsteht dein Trainingsplan.</p><div class="pick">${OSPORT.map(x=>`<label><input type="checkbox" data-osp="${x[0]}" ${onb.sports.includes(x[0])?'checked':''}><span>${x[1]}</span></label>`).join('')}</div><div class="row" style="margin-top:18px"><button class="btn ghost" data-act="oback">Zurück</button><button class="btn" data-act="onext" style="flex:1">Weiter</button></div>`;
+ if(st===3)body=`<h1>Was ist dir gerade am wichtigsten?</h1><p class="mut">Wähle 1 oder 2. Das erste wird dein Hauptziel.</p><div class="pick">${OGOAL.map(x=>{const k=onb.goals.indexOf(x[0]);return`<label><input type="checkbox" data-og="${x[0]}" ${k>=0?'checked':''}><span style="flex:1">${x[1]}</span>${k===0?'<span class="tag ev evH">Hauptziel</span>':k===1?'<span class="tag">2. Ziel</span>':''}</label>`}).join('')}</div><label class="f" for="ohobby" style="margin-top:16px">Ein Hobby, für das du mehr Zeit willst? <span class="mut">(optional)</span></label><input type="text" id="ohobby" value="${esc(onb.hobby||'')}" placeholder="z. B. Nähen, Gitarre, Zeichnen" maxlength="30"><div class="row" style="margin-top:18px"><button class="btn ghost" data-act="oback">Zurück</button><button class="btn" data-act="onext" style="flex:1">Vorschlag ansehen</button></div>`;
+ if(st===4)body=oSugView();
+ if(st===5)body=`<h1>Wie hart willst du’s?</h1><div class="pick"><label><input type="radio" name="hm" data-hm="0" ${onb.hard?'':'checked'}><span><b>Normal</b><br><span class="sm mut">Tag geschafft ab 70 % deiner Quest-Punkte. Keine Strafen.</span></span></label><label><input type="radio" name="hm" data-hm="1" ${onb.hard?'checked':''}><span><b>Hard Mode</b><br><span class="sm mut">Nur 100 % zählen. Offene Quests kosten XP. 3 verpasste Tage in Folge = zurück auf Tag 1.</span></span></label></div><div class="row" style="margin-top:18px"><button class="btn ghost" data-act="oback">Zurück</button><button class="btn" data-act="ostart" style="flex:1">Tag 1 starten</button></div>`;
  return`<div class="wrap onb">${steps}${body}</div>`}
 
 function render(){const app=document.getElementById('app');
@@ -1037,6 +1085,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,input[typ
  if(ds.jump){const el=document.getElementById(ds.jump);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});return}
  if(ds.area!=null){onb.areas=onb.areas.includes(ds.area)?onb.areas.filter(a=>a!==ds.area):[...onb.areas,ds.area];return}
  if(ds.oq!=null){onb.qs[+ds.oq].on=b.checked;return}
+ if(ds.ol!=null){onb.life=ds.ol;return}
+ if(ds.oa!=null){onb.act=ds.oa;return}
+ if(ds.osp!=null){const k=ds.osp;onb.sports=b.checked?(k==='none'?['none']:[...onb.sports.filter(x=>x!=='none'),k]):onb.sports.filter(x=>x!==k);render();return}
+ if(ds.og!=null){oKeep();const k=ds.og;if(b.checked&&onb.goals.length>=2){b.checked=false;toast('Höchstens 2 – weniger Ziele, mehr Wirkung.');return}onb.goals=b.checked?[...onb.goals,k]:onb.goals.filter(x=>x!==k);render();return}
+ if(ds.os2!=null){const x=onb.side[+ds.os2];if(b.checked&&onb.side.filter(y=>y.on).length>=3){b.checked=false;toast('Für den Start reichen 3 Nebenquests. Mehr später in der Bibliothek.');return}x.on=b.checked;const y=window.scrollY;render();window.scrollTo(0,y);return}
  if(ds.hm!=null){onb.hard=ds.hm==='1';return}
  if(ds.q){toggleQuest(ds.q,b);return}
  if(ds.fxk!=null){S.fx[ds.fxk]=b.checked;save();if(b.checked&&ds.fxk==='sound')SND.quest(3);if(b.checked&&ds.fxk==='haptic')buzz(30);return}
@@ -1064,12 +1117,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,input[typ
  if(ds.preset){if(T.run)return;const[a,bb]=ds.preset.split('-').map(Number);T.len=a;T.brk=bb;T.mode='focus';T.left=a*60;render();return}
  const a=ds.act;if(!a)return;
  if(a==='onext'){if(onb.step===0){onb.name=document.getElementById('oname').value.trim();}
-  if(onb.step===1){if(!onb.areas.length){toast('Wähle mindestens einen Bereich.');return}
-   onb.qs=[];AREAS.filter(x=>onb.areas.includes(x.id)).forEach(x=>x.q.forEach((q,i)=>onb.qs.push({t:q[0],stat:q[1],d:q[2],w:q[3],ev:q[4],on:i<2})))}
-  if(onb.step===2&&!onb.qs.some(q=>q.on)){toast('Wähle mindestens eine Quest.');return}
-  onb.step++;render();return}
- if(a==='oback'){onb.step--;render();return}
- if(a==='ostart'){const t=today();S={v:1,name:onb.name,hard:onb.hard,start:t,cycle:1,resets:[],bosses:{},quests:onb.qs.filter(q=>q.on).map(q=>mkQ(q.t,q.stat,q.d)),log:{},days:{},evalUntil:add(t,-1),lastLv:1};save();view='heute';render();window.scrollTo(0,0);toast('Tag 1 – los geht’s!');return}
+  if(onb.step===1){if(!onb.life||!onb.act){toast(!onb.life?'Wähle, wie dein Alltag gerade aussieht.':'Wähle, wie oft du gerade Sport machst.');return}}
+  if(onb.step===2&&!onb.sports.length){toast('Wähle mindestens eins – oder „Noch nichts“.');return}
+  if(onb.step===3){oKeep();if(!onb.goals.length){toast('Wähle mindestens ein Ziel.');return}oSuggest()}
+  onb.step++;if(onb.step===3&&!onb.goals.length&&onb.life==='frei')onb.goals=['struktur'];render();window.scrollTo(0,0);return}
+ if(a==='oback'){oKeep();onb.step--;render();window.scrollTo(0,0);return}
+ if(a==='ostart'){const t=today(),seen=new Set(),qs=[],addQ=(x,c)=>{const k=x.toLowerCase();if(seen.has(k))return;const o=oq(x);if(!o)return;seen.add(k);const q=mkQ(o.t,o.stat,o.d);if(c)q.core=true;qs.push(q)};
+  onb.core.forEach(x=>addQ(x,1));onb.side.filter(x=>x.on).forEach(x=>addQ(x.t,0));
+  S={v:1,name:onb.name,hard:onb.hard,start:t,cycle:1,resets:[],bosses:{},quests:qs,plan:oPlan(),prof:{life:onb.life,act:onb.act,sports:onb.sports,goals:onb.goals,hobby:(onb.hobby||'').trim()},log:{},days:{},evalUntil:add(t,-1),lastLv:1,mig5:1};save();view='heute';render();window.scrollTo(0,0);toast('Tag 1 – los geht’s!');return}
  if(a==='clearNotice'){delete S.notice;save();render();return}
  if(a==='addq'){const t=document.getElementById('nq').value.trim();if(!t){toast('Gib der Quest einen Namen.');return}
   const au=inferAuto(t);S.quests.push({id:uid(),t,stat:document.getElementById('nqs').value,d:document.getElementById('nqd').value,auto:au});const l=S.log[today()];if(l)l.total=S.quests.length;save();render();toast(au?'Quest hinzugefügt und mit der Uhr verknüpft':'Quest hinzugefügt');return}
@@ -1102,7 +1157,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,input[typ
  if(a==='showimp'){document.getElementById('imp').hidden=false;return}
  if(a==='imp'){try{const o=JSON.parse(document.getElementById('impt').value);if(!o||!o.start||!o.quests||!o.log)throw 0;ask('Sicherung wiederherstellen?','Deine aktuellen Daten werden durch die Sicherung ersetzt.','Wiederherstellen',()=>{S=o;save();view='heute';render();toast('Wiederhergestellt')},true)}catch(err){toast('Das ist keine gültige Sicherung.')}return}
  if(a==='newrun'){ask('Neuen Lauf starten?','Heute wird wieder Tag 1. XP, Level, Tagebuch und Erfolge bleiben erhalten.','Neu starten',()=>{const t=today();S.resets.push({date:t,day:dayNum(t),manual:true});S.start=t;S.cycle++;S.evalUntil=add(t,-1);save();view='heute';render()});return}
- if(a==='wipe'){ask('Wirklich alles löschen?','Alle Quests, XP, Tagebucheinträge und Fortschritte werden endgültig gelöscht.','Endgültig löschen',()=>{S=null;try{localStorage.removeItem(K)}catch(e){}if(db&&uidUser)db.doc('data/users/'+uidUser+'/state').delete().catch(()=>{});onb={step:0,name:'',areas:[],hard:false,qs:[]};render()},true);return}
+ if(a==='wipe'){ask('Wirklich alles löschen?','Alle Quests, XP, Tagebucheinträge und Fortschritte werden endgültig gelöscht.','Endgültig löschen',()=>{S=null;try{localStorage.removeItem(K)}catch(e){}if(db&&uidUser)db.doc('data/users/'+uidUser+'/state').delete().catch(()=>{});onb={step:0,name:'',areas:[],hard:false,qs:[],life:'',act:'',sports:[],goals:[],hobby:'',core:[],copt:[],side:[]};render()},true);return}
  if(a==='chest'){openChest();return}
  if(a==='mstart'){if(M.run){clearInterval(M.id);M.run=false;natTimer('med',0);render();return}if(M.left===M.len*60){SND.gong();M.t0=Date.now()}M.run=true;M.end=Date.now()+M.left*1000;natTimer('med',M.left,'Meditation beendet','Schön gemacht. Öffne die App für deine XP.');
   M.id=setInterval(()=>{M.left=Math.max(0,Math.round((M.end-Date.now())/1000));const el=document.getElementById('mdisp');if(el)el.textContent=pad(Math.floor(M.left/60))+':'+pad(M.left%60);
@@ -1133,6 +1188,7 @@ document.addEventListener('input',e=>{const id=e.target.id;
  if(id==='fdesc')F.desc=e.target.value
  if(id==='rg'&&F.res&&F.res.per){const g=Math.max(0,+e.target.value||0),pp=F.res.per,f=g/100;F.res.g=g;[['rk',pp.kcal],['rp',pp.p],['rc',pp.c],['rf',pp.f]].forEach(([i,v])=>{const el=document.getElementById(i);if(el)el.value=Math.round(v*f)})}});
 document.addEventListener('change',e=>{const id=e.target.id;
+ if(id.startsWith('ocore_')){const i=+id.slice(6),v=e.target.value,k=onb.side.findIndex(x=>x.t===v),old=onb.core[i];onb.core[i]=v;if(k>=0)onb.side[k].t=old;const y=window.scrollY;render();window.scrollTo(0,y);return}
  if(id==='fimg'){F.file=e.target.files[0]||null;F.err='';const s=e.target.parentElement.querySelector('span');if(s)s.textContent=F.file?F.file.name:'kein Foto'}
  if(id==='gfile'){G.file=e.target.files[0]||null;G.err='';G.info='';const s=e.target.parentElement.querySelector('span');if(s)s.textContent=G.file?G.file.name:'keine Datei'}
  if(id==='obar'){const f=e.target.files[0];if(f)scanBarcode(f)}
