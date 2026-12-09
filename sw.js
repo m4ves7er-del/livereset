@@ -1,5 +1,5 @@
 // Neustart 66 – Offline-Speicher. Bei Änderungen an der App die Versionsnummer erhöhen.
-const C = 'neustart66-v17';
+const C = 'neustart66-v18';
 const CORE = ['./', './index.html', './manifest.webmanifest', './zxing.min.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
