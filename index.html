@@ -298,6 +298,7 @@ details.lib{padding:0;margin-bottom:10px}details.lib>summary{padding:14px 16px;m
 .tile:active{transform:scale(.97)}.tile:active i{transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+.sk.fok{border-color:var(--pri)}
 .frmini{display:grid;gap:6px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin-top:16px}
 .frtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.frtop b{font-size:24px}
 .hp.big{height:12px}.warnc{border-color:var(--acc)!important;margin-top:16px}
@@ -311,6 +312,9 @@ details.lib{padding:0;margin-bottom:10px}details.lib>summary{padding:14px 16px;m
 .wkp{display:grid;gap:6px}.wkp div{display:grid;grid-template-columns:30px 1fr;column-gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.wkp div.on{border-color:var(--pri)}.wkp small{grid-column:2;color:var(--mut);font-size:13px}.wkp div.fx span{font-weight:600}
 .vres{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.frhint{margin:8px 0 0}.btn.sm2{padding:8px 12px;min-height:40px}
 .cnote{margin:6px 0 0;font-size:14px}
+
+.frw{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}.frw li{display:grid;gap:2px}.frw span{font-size:13px;color:var(--mut);line-height:1.4}
+.wq{display:grid;gap:12px}.wqr .skh{margin-bottom:4px}.wqr.done b{color:var(--pri)}
 </style>
 </head>
 <body>
@@ -497,13 +501,14 @@ function frSig(d){const hv=S.log[d]&&S.log[d].garmin&&S.log[d].garmin.hrv,b=[];f
 function hardWeek(d){const m=wkMon(d);let s=0,r=0;for(let i=0;i<7;i++){const x=S.log[add(m,i)];if(x&&x.spar&&x.spar.h==='h'&&x.spar.n){s++;r+=x.spar.n}}return{s,r}}
 function frCheck(){if(!frOn())return;const f=S.fr,st=frState();f.got=f.got||{};const t=today(),l=L(t);
  st.ms.forEach(m=>{if(m.done&&!f.got[m.k]){f.got[m.k]=t;l.fx=(l.fx||0)+100;save();setTimeout(()=>celebrate({k:'Meilenstein geschafft',t:m.n,s:'+100 XP · noch '+(st.ms.length-st.done)+' bis Fight Ready'}),500)}});
+ f.wq=f.wq||{};wqList(t).forEach(q=>{const key=wkMon(t)+':'+q.k;if(q.done&&q.x&&!f.wq[key]){f.wq[key]=t;l.fx=(l.fx||0)+q.x;save();setTimeout(()=>toast('Wochenquest geschafft: '+q.n+' · +'+q.x+' XP'),400)}});
  if(st.ready&&!f.got.ready){f.got.ready=t;l.fx=(l.fx||0)+300;save();setTimeout(()=>celebrate({k:'FIGHT READY',t:FRG[f.goal][0],s:'Alle Meilensteine und die Trainerfreigabe · +300 XP'}),700)}}
 function skUp(k,why){const o=skOf(k),s=SK.find(x=>x.k===k);if(o.lv>=5)return;o.lv++;o.h=0;o.at=today();const l=L(today());l.fx=(l.fx||0)+25;save();setTimeout(()=>celebrate({k:'Skill-Level-Up',t:s.n+' · Stufe '+o.lv,s:SKN[o.lv]+(why?' · '+why:'')+' · +25 XP'}),300)}
 function frCtx(){if(!frOn())return null;const f=S.fr,st=frState(),t=today(),sg=frSig(t),hw=hardWeek(t),v=(f.vid||[]).slice(-2);
  return{ziel:FRG[f.goal][0],koerper:'1,87 m, '+num((lastG('kg',30)||{v:f.kg0||88}).v)+' kg, Southpaw (Linksausleger), wirft rechts, teilweise beidhändig',alter:frAge(t),geburtsjahr:f.by||null,phase:PHN[st.ph],tage_bis_kampf:st.dd,fight_ready_prozent:Math.round(st.pct*100),
   meilensteine:st.ms.map(m=>m.n+': '+(m.done?'erledigt':Math.round(m.p*100)+' % – '+m.i)),skills:SK.map(s=>s.n+': Stufe '+skLv(s.k)+(skLocked(s.k)?' (gesperrt)':'')),
   vereinseinheiten:clubN(),harte_sparrings_diese_woche:hw.s+' Einheiten, '+hw.r+' Runden',kopf_sperre:headBlock(),hrv_heute:sg.hrv,hrv_schnitt_3_wochen:sg.base,belastung_7_tage_srpe:sg.load,belastung_schnitt_vorwochen_srpe:sg.loadPrev,
-  letzte_videos:v.map(x=>({datum:x.d,art:x.typ,fazit:x.sum,drills:x.drills}))}}
+  wochenquests:wqList(t).map(q=>q.n+': '+Math.min(q.v,q.g)+'/'+q.g),fokus_skill_der_woche:(SK.find(x=>x.k===fokusSk(t))||{}).n||null,letzte_videos:v.map(x=>({datum:x.d,art:x.typ,fazit:x.sum,drills:x.drills}))}}
 function last28(){const t=today(),tq=S.quests.find(isTrain),out=[];for(let i=28;i>=1;i--){const d=add(t,-i),x=S.log[d];if(!x)continue;const g=x.garmin||{};
  out.push({d,tag:WDN[dow(d)].slice(0,2),training:x.tk&&TRAIN[x.tk]?TRAIN[x.tk].s+(tq&&x.done[tq.id]?'':' (nicht gemacht)'):null,rpe:x.rpe||null,min:x.min||null,srpe:sRPE(d)||null,sparring:x.spar&&x.spar.n?x.spar.n+' R '+({t:'technisch',l:'leicht',h:'hart'}[x.spar.h]||''):null,form:x.form||null,schlaf:g.sleep||null,hrv:g.hrv||null,ruhepuls:g.rhr||null,boxmin:g.box||null,kraftmin:g.kraft||null,cardiomin:g.cardio||null})}return out}
 function wochen(){const t=today(),m=wkMon(t),out=[];for(let w=4;w>=1;w--){const a=add(m,-7*w);let n=0,hard=0,sp=0,load=0,sl=[],hv=[];const ty={};
@@ -563,8 +568,9 @@ function frLogCard(t){if(!frOn()||!S.quests.some(isTrain))return'';const l=S.log
  ${hb&&sp.n?'<p class="sm" style="color:var(--acc);margin:8px 0 0">Achtung: Kopf-Schutzsperre aktiv.</p>':''}${hw.s>1||hw.r>6?'<p class="sm" style="color:var(--acc);margin:8px 0 0">Deckel erreicht: diese Woche schon '+hw.s+'× hart ('+hw.r+' Runden). Rest bitte technisch.</p>':''}
  <p class="sm mut" style="margin:8px 0 0">${l.rpe?'Belastung heute: '+sRPE(t)+' (RPE × Minuten) · ':''}+5 XP fürs Loggen, +4 XP je Sparringsrunde</p></div>`}
 function skCard(s){const lv=skLv(s.k),lk=skLocked(s.k),p=skProg(s.k),src={v:'Video',t:'Trainer',m:'Rundentest'}[s.src],last=(S.fr.vid||[]).slice(-1)[0],vs=last&&last.sc&&last.sc[s.k];
- return`<div class="sk ${lk?'lock':''}"><div class="skh"><b>${esc(s.n)}</b><span class="tag">${src}</span></div><div class="pips">${[1,2,3,4,5].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}<span>${lk?'gesperrt':'Stufe '+lv+' · '+SKN[lv]}</span></div>
- ${lk?'<p class="sm mut">Wird frei, wenn Stand & Jab auf Stufe 3 sind und die Grundausbildung steht. Erst eine Auslage festigen.</p>':`<div class="hp"><i style="width:${Math.round(p.p*100)}%"></i></div><p class="sm mut" style="margin:4px 0 0">${esc(p.t)}</p>${lv<5?`<p class="sm" style="margin:4px 0 0">Nächste Stufe: ${esc(s.l[lv])}</p>`:''}${vs?`<p class="sm" style="margin:4px 0 0"><b>Letztes Video:</b> ${esc(vs.k||vs.g)}</p>`:''}${s.src!=='m'&&lv<5?`<button class="linkb" data-skup="${s.k}">Trainer bestätigt Stufe ${lv+1}</button>`:''}`}</div>`}
+ const dq=S.quests.find(isDrill),fk=dq&&SKD[s.k]&&fokusSk(today())===s.k,pr=dq&&SKD[s.k]?Object.keys(S.log).filter(d=>d>=(skOf(s.k).at||S.fr.set)&&S.log[d].dk===s.k&&S.log[d].done[dq.id]).length:0;
+ return`<div class="sk ${lk?'lock':''}${fk?' fok':''}"><div class="skh"><b>${esc(s.n)}</b><span>${fk?'<span class="tag xp">Fokus der Woche</span>':''}<span class="tag">${src}</span></span></div><div class="pips">${[1,2,3,4,5].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}<span>${lk?'gesperrt':'Stufe '+lv+' · '+SKN[lv]}</span></div>
+ ${lk?'<p class="sm mut">Wird frei, wenn Stand & Jab auf Stufe 3 sind und die Grundausbildung steht. Erst eine Auslage festigen.</p>':`<div class="hp"><i style="width:${Math.round(p.p*100)}%"></i></div><p class="sm mut" style="margin:4px 0 0">${esc(p.t)}</p>${lv<5?`<p class="sm" style="margin:4px 0 0">Nächste Stufe: ${esc(s.l[lv])}</p>`:''}${dq&&SKD[s.k]?`<p class="sm mut" style="margin:4px 0 0">Drill-Tage seit der letzten Stufe: ${pr}</p>`:''}${vs?`<p class="sm" style="margin:4px 0 0"><b>Letztes Video:</b> ${esc(vs.k||vs.g)}</p>`:''}${s.src!=='m'&&lv<5?`<button class="linkb" data-skup="${s.k}">Trainer bestätigt Stufe ${lv+1}</button>`:''}`}</div>`}
 function vFight(c){const top=`<main class="wrap" style="padding-top:calc(20px + env(safe-area-inset-top))"><h1 style="font-size:32px">Fight Ready</h1>`;if(!frOn())return top+frSetup()+'</main>';
  const f=S.fr,st=frState(),pr=frProg(st),t=today(),age=frAge(t),last=(f.vid||[]).slice(-1)[0],wv=(f.vid||[]).some(x=>wkMon(x.d)===wkMon(t)),ms=st.ms,ctl={
   tech:f.tech?`<button class="linkb" data-frset="tech:0">zurücknehmen</button>`:`<button class="btn ghost sm2" data-frset="tech:1">Trainer hat bestätigt</button>`,
@@ -579,6 +585,7 @@ function vFight(c){const top=`<main class="wrap" style="padding-top:calc(20px + 
  ${f.goal==='amateur'&&age!=null?`<p class="sm" style="margin:6px 0 0">${age>=30?'<b style="color:var(--acc)">Du bist 30 oder älter – ein olympischer Erstkampf ist laut neuen Regeln nicht mehr möglich. Wechsel unten zu Masterboxen.</b>':(f.by+30-+t.slice(0,4)<=1?'<b>Dein 30. Geburtstag ist ca. '+(f.by+30)+'.</b> Ein olympischer Erstkampf müsste vorher stattfinden, sonst bleibt Masterboxen. Kläre mit dem Verein, ob das zeitlich klappt.':'Erstkampf nur bis zum 30. Geburtstag (ca. '+(f.by+30)+') – noch rund '+(f.by+30-+t.slice(0,4))+' Jahre. Mit dem Verein klären.')}</p>`:''}
  <p class="sm mut" style="margin:6px 0 0">Plateaus sind normal: Spätere Spitzensportler kamen am Anfang oft langsamer voran. Den Kampf gewinnt das Training, nicht die App.</p></div>
  ${st.ph==='camp'||st.ph==='taper'?`<div class="card"><p class="fe-k">${st.ph==='camp'?'Fight Camp':'Taper'}</p><p class="sm" style="margin:4px 0 8px">${st.ph==='camp'?'Wochen 1–4: Umfang und Sparring aufbauen. Wochen 5–8: Runden im Wettkampfformat. 80–90 % Boxen, Kraft 1× pro Woche halten.':'Umfang −40–60 %, Intensität halten, kein hartes Sparring in den letzten 7–10 Tagen.'}</p>${f.plan1?'<button class="btn ghost" data-act="campoff">Zurück zum normalen Plan</button>':'<button class="btn" data-act="campon">Camp-Plan übernehmen</button>'}</div>`:''}
+ ${frqCard()}${S.frq===1?`<details class="card" style="margin-top:16px"><summary><b>Warum diese Quests?</b></summary>${frqWhy()}</details>`:''}${wqCard(t)}
  ${frWeekCard()}
  <h2>Skill-Baum</h2><p class="sm mut" style="margin:-4px 0 10px">Video-Skills steigen, wenn zwei Wochenvideos in Folge die nächste Stufe zeigen. Trainer-Skills steigen mit seiner Bestätigung. Jede Stufe gibt +25 XP.</p><div class="skl">${SK.map(skCard).join('')}</div>
  <h2>Wochenvideo</h2><div class="card"><p class="sm mut" style="margin:0 0 10px">${wv?'Diese Woche erledigt. Ein weiteres Video zählt auch, gibt aber keine Extra-XP.':'Einmal pro Woche · +30 XP.'} Handy aufs Stativ, ganzer Körper im Bild, immer gleicher Winkel (seitlich oder von vorn), 1–3 Min. Die App holt Standbilder heraus und schickt nur diese an die KI – das Video bleibt auf deinem Handy.</p>
@@ -587,7 +594,43 @@ function vFight(c){const top=`<main class="wrap" style="padding-top:calc(20px + 
  <h2>Meilensteine</h2>${ms.map((m,i)=>`<div class="card ms ${m.done?'done':''}"><div class="skh"><b>${i+1}. ${esc(m.n)}</b><span>${m.done?'✓':Math.round(m.p*100)+' %'}</span></div><div class="hp"><i style="width:${Math.round(m.p*100)}%"></i></div><p class="sm mut" style="margin:6px 0 0">${esc(m.d)}</p><p class="sm" style="margin:4px 0 0">${esc(m.i)}</p>${ctl[m.k]?'<div style="margin-top:8px">'+ctl[m.k]+'</div>':''}</div>`).join('')}
  <div class="card ms boss2 ${st.boss?'done':''}"><div class="skh"><b>Boss: ${f.goal==='spar'?'Freigabe für hartes Sparring':'Trainerfreigabe und Kampftermin'}</b><span>${st.boss?'✓':''}</span></div><p class="sm mut" style="margin:6px 0 8px">Das entscheidet dein Trainer, nicht die App.</p><label class="rt-opt"><input type="checkbox" id="fr_free" ${f.free?'checked':''}> Trainer gibt mich frei</label>${f.goal!=='spar'?`<label class="f">Kampftermin</label><input type="date" id="fr_fight" value="${esc(f.fight||'')}">`:''}</div>
  <h2>Gesundheit</h2><div class="card"><p class="sm mut" style="margin:0 0 10px">Kopfschmerz, Schwindel, Übelkeit oder Benommenheit nach Kopftreffern? Dann ist Schluss mit Sparring, bis ein Arzt grünes Licht gibt.</p><div class="row"><button class="btn ghost" data-act="frhead">Symptome</button><button class="btn ghost" data-act="frko">KO / Abbruch</button>${f.head||f.ko?'<button class="btn" data-act="frclear">Arzt hat freigegeben</button>':''}</div></div>
- <details class="card" style="margin-top:16px"><summary><b>Ziel und Daten ändern</b></summary><div class="frg" style="margin-top:10px">${Object.entries(FRG).map(([k,v])=>`<button data-frgoal="${k}" class="${f.goal===k?'on':''}"><b>${v[0]}</b><small>${esc(v[1])}</small></button>`).join('')}</div><div class="nums" style="margin-top:10px"><label>Geburtsjahr<input type="number" id="fr_by2" inputmode="numeric" value="${f.by||''}"></label><label>Vereinseinheiten vor Start<input type="number" id="fr_club2" inputmode="numeric" value="${f.club0||0}"></label></div></details></main>`}
+ <details class="card" style="margin-top:16px"><summary><b>Ziel und Daten ändern</b></summary><div class="frg" style="margin-top:10px">${Object.entries(FRG).map(([k,v])=>`<button data-frgoal="${k}" class="${f.goal===k?'on':''}"><b>${v[0]}</b><small>${esc(v[1])}</small></button>`).join('')}</div><div class="nums" style="margin-top:10px"><label>Geburtsjahr<input type="number" id="fr_by2" inputmode="numeric" value="${f.by||''}"></label><label>Vereinseinheiten vor Start<input type="number" id="fr_club2" inputmode="numeric" value="${f.club0||0}"></label></div>${S.frq!==1?'<button class="btn ghost" data-act="frqre" style="margin-top:10px">Fight-Ready-Quests anzeigen</button>':''}</details></main>`}
+
+const DRILL_T='Technik-Drill: 10 Min',isDrill=q=>!!q&&q.kind==='drill';
+const FR_Q=[[TRAIN_T,'Stärke','s',1,'Genug und das richtige Training: 4–6 Einheiten pro Woche, rund 70 % Boxen, verteilt statt geballt. Der Coach plant es.'],
+ [DRILL_T,'Weisheit','m',1,'Technik ist am Anfang der größte Engpass. 10 Min täglich ist verteiltes Üben – das schlägt geballtes Üben deutlich. Trainiert deinen Fokus-Skill der Woche und die Drills aus dem Wochenvideo.'],
+ ['7,5 Std. Schlaf (Licht aus 22:30)','Disziplin','m',1,'Mehr Schlaf ist die wirksamste Schlafmaßnahme für Leistung: Sportler mit Schlafverlängerung waren schneller und trafen besser. Hakt sich mit der Garmin-Schlafzeit ab.'],
+ ['Extra-Cardio: 30 Min locker laufen','Stärke','m',0,'Ein Kampf läuft zu rund drei Vierteln über das aerobe System – die Basis trägt Runde 3. Locker, weil der Verein die harten Intervalle schon liefert.'],
+ ['Kopf: 5 Min Seufzer-Atmung oder Kampf visualisieren','Selbstvertrauen','l',0,'Seufzer-Atmung hob in einer Stanford-Studie die Stimmung stärker als Meditation. Vorstellungstraining verbessert laut Meta-Analysen die sportliche Leistung moderat. Hakt sich mit der Atemübung ab.'],
+ ['Protein: ca. 140 g (1,6 g pro kg)','Disziplin','m',0,'Bis rund 1,6 g pro kg Körpergewicht steigert Protein die Kraftzuwächse (Meta-Analyse). Hakt sich ab, wenn deine eingetragenen Mahlzeiten das erreichen.'],
+ ['2,5 Liter Wasser trinken','Disziplin','m',0,'Schon rund 2 % Flüssigkeitsdefizit senken die Leistung.']];
+const SKD={stand:['Spiegel-Schattenboxen 3×3 Min: nach jedem Schlag sofort Hände ans Kinn','Stand halten 3×1 Min: Gewicht verlagern, Kinn hinter die rechte Schulter','Schattenboxen mit Tennisball unterm Kinn 3×2 Min'],
+ jab:['Jab mit Schritt rein und raus 3×2 Min – rechte Führhand','Doppel-Jab + Rückschritt 3×2 Min','Jab Kopf–Körper im Wechsel 3×2 Min am Sack'],
+ combo:['1-2 und 1-2-3 am Sack 3×3 Min, nach jeder Kombi Deckung','Kombi + Seitschritt raus 3×2 Min','4er-Kombi Kopf–Körper 3×2 Min: erst langsam, dann schneller'],
+ feet:['Schritt-Nachziehen vor/zurück/seitlich 4×1 Min, Füße nie kreuzen','Führfuß außen: um einen Stuhl kreisen 3×2 Min','Nach der 1-2 nach links pivotieren 3×2 Min'],
+ def:['Abtauchen unter einem Seil 3×2 Min','Blocken und Pendeln vor dem Spiegel 3×2 Min, danach kontern','Gerade blocken + linke Gerade kontern 3×2 Min'],
+ sp:['Southpaw-Schattenboxen: Führfuß außen + linke Gerade 3×2 Min','Rechter Haken aus der Führhand am Sack 3×2 Min','Gegen einen gedachten Rechtsausleger: Jab parieren, links kontern 3×2 Min'],
+ in:['Kurze Haken und Uppercuts am Sack aus naher Distanz 3×2 Min','Raus aus der Ecke: Pivot + Seitschritt 3×1 Min','Kopf an die Brust, kurze Körperhaken 3×1 Min']};
+function fokusSk(d){const w=wkMon(d),f=S.fr||{};if(f.fk&&f.fk.w===w&&SKD[f.fk.k])return f.fk.k;const ks=Object.keys(SKD).filter(k=>!frOn()||!skLocked(k)),k=frOn()?ks.slice().sort((a,b)=>skLv(a)-skLv(b)||ks.indexOf(a)-ks.indexOf(b))[0]:ks[diff('2026-01-05',w)/7%ks.length];if(frOn())f.fk={w,k};return k}
+function drillOf(d){const k=fokusSk(d),v=frOn()?(S.fr.vid||[]).slice(-1)[0]:null,pool=[...(v&&diff(v.d,d)<=10?v.drills:[]),...SKD[k]],i=Math.abs(diff(S.start,d))%pool.length;return{k,n:(SK.find(s=>s.k===k)||{}).n||k,t:pool[i]}}
+function drillHtml(t){const l=S.log[t]||{},x=l.dx?{k:l.dk,n:(SK.find(s=>s.k===l.dk)||{}).n||'',t:l.dx}:drillOf(t);return`<span class="tlab">Technik-Drill · 10 Min</span>${esc(x.t)}<span class="tdesc">Fokus der Woche: ${esc(x.n)}${frOn()?' · '+(skLv(x.k)?'Stufe '+skLv(x.k):'noch nicht eingestuft'):''}</span>`}
+function frqMatch(t,used){const k=t.toLowerCase(),pk=(PROG.find(p=>p.re.test(t))||{}).k;return S.quests.find(o=>!used.includes(o)&&(o.t.toLowerCase()===k||(t===TRAIN_T&&isTrain(o))||(t===DRILL_T&&isDrill(o))||(pk&&o.pg&&o.pg.k===pk)||(/extra-cardio/i.test(t)&&/extra-cardio/i.test(o.t))))}
+function frqPlan(){const used=[],keep=[];FR_Q.forEach(([t])=>{const q=frqMatch(t,used);if(q){used.push(q);keep.push(isTrain(q)?TRAIN_T:q.t)}});return{keep,drop:S.quests.filter(q=>!used.includes(q)).map(q=>isTrain(q)?TRAIN_T:q.t)}}
+function frqApply(){const used=[],qs=[];FR_Q.forEach(([t,st,d,c])=>{let q=frqMatch(t,used);if(q){used.push(q);if(q.pg){const p=progOf(q),m=t.match(/(\d+(?:[.,]\d+)?)/),n=m?toNum(m[1]):0;if(p&&n>q.pg.n){q.pg.n=n;q.t=p.f(n);q.auto=inferAuto(q.t)}}}else q=mkQ(t,st,d);
+  if(/^Kopf:/.test(t))q.auto={m:'breath',v:1};if(/^Protein/.test(t))q.auto={m:'protein',v:140};if(/Schlaf \(Licht/.test(t))q.auto={m:'sleep',v:7.5};q.core=!!c;qs.push(q)});
+ S.quests=qs;S.frq=1;applyWatch(today());save();view='heute';render();window.scrollTo(0,0);toast('Fight-Ready-Quests aktiv – Level, XP und Streak bleiben.')}
+function frqWhy(){return`<ul class="frw">${FR_Q.map(([t,,,c,w])=>`<li><b>${c?'★ ':''}${esc(t===TRAIN_T?'Training des Tages':t)}</b><span>${esc(w)}</span></li>`).join('')}</ul>`}
+function frqCard(){if(!frOn()||S.frq)return'';const p=frqPlan();return`<div class="card mec"><p class="fe-k">Quests auf Fight Ready umstellen</p><h3>Jede Quest bringt dich näher an den Kampf</h3><p class="sm" style="margin:4px 0 6px">Jede Quest deckt einen belegten Hebel ab: genug und das richtige Training, Technik, Schlaf, Kopf und Ernährung. ★ = Hauptquest.</p>${frqWhy()}
+ <p class="sm mut" style="margin:8px 0 10px">Behalten mit allen Stufen: ${esc(p.keep.join(' · ')||'–')}${p.drop.length?'<br>Fällt weg (später wieder in der Bibliothek): '+esc(p.drop.join(' · ')):''}<br>Dazu kommen Wochenquests: 4 Einheiten, 3× Boxen, 1× Sparring, Wochenvideo, Rundentest.</p>
+ <div class="row"><button class="btn" data-act="frqapply" style="flex:1">Umstellen</button><button class="btn ghost" data-act="frqskip">Später</button></div></div>`}
+function wqList(t){if(!frOn())return[];const m=wkMon(t),tq=S.quests.find(isTrain);let n=0,bx=0,sp=0;for(let i=0;i<7;i++){const d=add(m,i);if(d>t)break;const l=S.log[d];if(!l)continue;if(tq&&l.done[tq.id]&&l.tk&&l.tk!=='erholung'){n++;if(l.tk==='box'||l.tk==='runden')bx++}if(l.spar&&l.spar.n)sp++}
+ const f=S.fr,vid=(f.vid||[]).some(x=>wkMon(x.d)===m),rt=(f.rt||[]).slice(-1)[0],rtDone=!!(rt&&wkMon(rt.d)===m),rtDue=!rt||diff(rt.d,t)>=28,hb=headBlock();
+ return[{k:'vol',n:'4 Trainingseinheiten',w:'4–6 Einheiten pro Woche',v:n,g:4,x:30},{k:'box',n:'3× Boxen – Verein oder zu Hause',w:'rund 70 % Boxen',v:bx,g:3,x:30},
+  hb?null:{k:'spar',n:'1× Sparring mit Partner',w:'technisch oder leicht reicht',v:sp,g:1,x:25},{k:'vid',n:'Wochenvideo hochladen',w:'misst deine Video-Skills',v:vid?1:0,g:1,x:0,xt:30},
+  rtDue||rtDone?{k:'rt',n:'Rundentest (alle 4 Wochen)',w:'misst den Rundenmotor',v:rtDone?1:0,g:1,x:25}:null].filter(Boolean).map(q=>Object.assign(q,{done:q.v>=q.g}))}
+function wqCard(t){const L2=wqList(t);if(!L2.length)return'';const left=6-diff(wkMon(t),t);
+ return`<div class="qhead"><h2>Wochenquests</h2><span class="mut sm">${L2.filter(q=>q.done).length}/${L2.length} · ${left?'noch '+left+(left===1?' Tag':' Tage'):'letzter Tag'}</span></div><div class="card wq">${L2.map(q=>`<div class="wqr ${q.done?'done':''}"><div class="skh"><b>${q.done?'✓ ':''}${esc(q.n)}</b><span class="tag xp">+${q.x||q.xt} XP</span></div><div class="hp"><i style="width:${Math.min(100,Math.round(q.v/q.g*100))}%"></i></div><p class="sm mut" style="margin:2px 0 0">${Math.min(q.v,q.g)}/${q.g} · ${esc(q.w)}</p></div>`).join('')}</div>`}
+
 const CAMP={1:'box',2:'int',3:'box',4:'kraft',5:'box',6:'zone2',0:'erholung'},CAMPB={1:'runden',5:'runden',2:'zone2'};
 
 function trainOf(d){const l=S.log[d],pl=Object.assign({},PLAN0,S.plan||{}),tq=S.quests.find(isTrain),fz=l&&l.tk&&(d<today()||(tq&&l.done[tq.id])),k=(l&&l.train)||(fz?l.tk:d===today()?coach(d).k:null)||planFor(d)||'kraft';return Object.assign({k},TRAIN[k]||TRAIN.kraft,TRAIN[k]?tpOv(k):{})}
@@ -596,7 +639,7 @@ const hasCore=()=>!!S&&S.quests.some(q=>q.core);
 const openCount=l=>{const c=S.quests.filter(q=>q.core);return(c.length&&!S.hard?c:S.quests).filter(q=>!l.done[q.id]).length};
 function autoCore(){if(hasCore())return;[...S.quests].sort((a,b)=>(isTrain(b)-isTrain(a))||('lms'.indexOf(b.d)-'lms'.indexOf(a.d))).slice(0,3).forEach(q=>q.core=true)}
 const qAuto=(q,d)=>isTrain(q)?trainOf(d).a:q.auto;
-const mkQ=(t,stat,d)=>t===TRAIN_T?{id:uid(),t,stat,d,kind:'train',auto:null}:progSetup({id:uid(),t,stat,d,auto:inferAuto(t)});
+const mkQ=(t,stat,d)=>t===TRAIN_T?{id:uid(),t,stat,d,kind:'train',auto:null}:t===DRILL_T?{id:uid(),t,stat,d,kind:'drill',auto:null}:progSetup({id:uid(),t,stat,d,auto:inferAuto(t)});
 const TI={kraft:3,box:3,int:3,cf:3,lang:2,zone2:2,sport:2,runden:2,yoga:1,erholung:1},TIN=['','locker','mittel','intensiv'];
 const DOWN={kraft:'zone2',box:'runden',cf:'zone2',lang:'zone2',int:'zone2',zone2:'erholung',sport:'yoga',runden:'yoga',yoga:'erholung',erholung:'erholung'};
 const FORM=[[1,'Platt'],[2,'Okay'],[3,'Stark']];
@@ -654,7 +697,7 @@ const BOSSES=[
 const RANKS=[[1,'Rekrut'],[3,'Anwärter'],[5,'Krieger'],[8,'Veteran'],[11,'Champion'],[15,'Meister'],[20,'Legende']];
 const PROMPTS=['Was lief heute gut?','Wofür bist du heute dankbar?','Was hat dich heute Kraft gekostet?','Was machst du morgen besser?','Worauf bist du heute stolz?','Welche Ausrede hast du heute besiegt?','Was hast du heute gelernt?'];
 const MOODS=['Mies','Naja','Okay','Gut','Stark'];
-const MET={steps:'Schritte',active:'Aktivminuten',sleep:'Schlaf (Std.)',medit:'Meditation (Min.)',focus:'Fokus-Timer (Min.)',water:'Wasser (Liter)',rounds:'Box-Runden (Timer)',box:'Boxtraining (Min.)',kraft:'Krafttraining (Min.)',cardio:'Cardio (Min.)'},UNIT={steps:'Schritten',active:'Aktivminuten',sleep:'Std. Schlaf',medit:'Min. Meditation',focus:'Fokus-Minuten',water:'Liter Wasser',rounds:'Box-Runden',box:'Min. Boxen',kraft:'Min. Kraft',cardio:'Min. Cardio'};
+const MET={steps:'Schritte',active:'Aktivminuten',sleep:'Schlaf (Std.)',medit:'Meditation (Min.)',focus:'Fokus-Timer (Min.)',water:'Wasser (Liter)',rounds:'Box-Runden (Timer)',box:'Boxtraining (Min.)',kraft:'Krafttraining (Min.)',cardio:'Cardio (Min.)',breath:'Atemübung (Runden)',protein:'Protein (g)'},UNIT={steps:'Schritten',active:'Aktivminuten',sleep:'Std. Schlaf',medit:'Min. Meditation',focus:'Fokus-Minuten',water:'Liter Wasser',rounds:'Box-Runden',box:'Min. Boxen',kraft:'Min. Kraft',cardio:'Min. Cardio',breath:'Atemrunde',protein:'g Protein'};
 const RAR=['Gewöhnlich','Selten','Episch','Legendär'],LXP=[5,15,40,100];
 const RELICS=[['kiesel','Kiesel der Geduld',0],['feder','Leichte Feder',0],['kerze','Kerzenstummel',0],['kompass','Alter Kompass',0],['holzschwert','Holzschwert',0],['lederband','Lederband',0],['muenze','Kupfermünze',0],['wanderstein','Wanderstein',0],
  ['schluessel','Silberner Schlüssel',1],['eule','Eulenfeder',1],['sanduhr','Sanduhr des Fokus',1],['wolfszahn','Wolfszahn',1],['mondstein','Mondstein',1],['phiole','Kristallphiole',1],
@@ -741,7 +784,7 @@ function boss(){const t=today(),n=dayNum(t),w=Math.floor((n-1)/7),ws=add(S.start
  const dmg=S.quests.length?done/(S.quests.length*7):0;const hp=Math.max(0,Math.round(100-dmg/.6*100));
  const key=S.cycle+'-'+w;const B=BOSSES[w%BOSSES.length];return{w,name:B[0],title:B[1],taunt:B[2],lose:B[3],col:B[4],hp,key,dead:!!S.bosses[key],left:6-diff(ws,t)}}
 
-function applyWatch(d){const l=L(d),g=Object.assign({},l.garmin||{});if(l.medit)g.medit=l.medit;if(l.focus)g.focus=l.focus;if(l.water)g.water=l.water/1000;if(l.rounds)g.rounds=l.rounds;if(l.boxmin)g.box=Math.max(g.box||0,l.boxmin);let n=0;if(!l.total)l.total=S.quests.length;
+function applyWatch(d){const l=L(d),g=Object.assign({},l.garmin||{});if(l.medit)g.medit=l.medit;if(l.focus)g.focus=l.focus;if(l.water)g.water=l.water/1000;if(l.rounds)g.rounds=l.rounds;if(l.boxmin)g.box=Math.max(g.box||0,l.boxmin);if(l.breath)g.breath=l.breath;if(l.meals&&l.meals.length)g.protein=l.meals.reduce((a,m)=>a+(+m.p||0),0);let n=0;if(!l.total)l.total=S.quests.length;
  S.quests.forEach(q=>{const au=qAuto(q,d);if(au&&g[au.m]!=null&&g[au.m]>=au.v&&!l.done[q.id]){l.rolls=l.rolls||{};const r=l.rolls[q.id]||(l.rolls[q.id]=rollQuest());const v={x:qXP(q,d)*(r.crit?2:1),s:q.stat,auto:1,at:Date.now()};if(r.crit)v.crit=1;if(r.drop)v.drop=r.drop;l.done[q.id]=v;n++}});return n}
 function reeval(d){const r=S.days[d];if(!r||d>=today())return;const l=S.log[d]||{done:{}},tot=l.total||S.quests.length,n=Object.keys(l.done).filter(k=>k!=='bonus').length;
  r.pct=pctOf(d);r.pass=r.pct>=(r.hard?1:need(d));r.pen=r.hard&&!r.pass?(tot-n)*15:0}
@@ -997,16 +1040,16 @@ function head(c){const t=today(),n=dayNum(t);
  <div class="hero">${ring()}<div><p class="hi">Hallo ${esc(S.name||'Held')}</p><h1 class="day"><b>Tag ${n}</b><span>/66</span></h1><div class="lvl"><span>Level ${c.lv} · ${rank(c.lv)}</span><span>${c.cur}/${c.next} XP</span></div><div class="bar"><i style="width:${c.cur/c.next*100}%"></i></div></div></div>
  ${week()}<p class="wkline">${n<=66?`Noch ${66-n} Tage bis zur neuen Gewohnheit.`:`66 Tage geschafft – du bist im Bonus-Modus.`}</p></div></header>`}
 function vHeute(c){const t=today(),l=S.log[t]||{done:{}},b=bonusOf(t),pct=pctOf(t),bo=boss();
- const hc=hasCore()&&!S.hard,cq=S.quests.filter(q=>q.core),ord=hc?[...cq,...S.quests.filter(q=>!q.core)]:S.quests;let sideHead=false;const qs=ord.map(q=>{const d=!!l.done[q.id];const sh=hc&&!q.core&&!sideHead?(sideHead=true,'<p class="qsec">Nebenquests <span>zählen mit ihren Punkten zum Tagesziel</span></p>'):'';return sh+`<button class="q ${d?'done':''}${hc?(q.core?' core':' side'):''}" data-q="${q.id}" aria-pressed="${d}" style="--qc:${STC[q.stat]||'#ff6a1f'}">${statArt(q.stat)}<span class="qt">${isTrain(q)?(()=>{const tr=trainOf(t);return`<span class="tlab">Training des Tages</span>${esc(tr.t)}<span class="tdesc">${esc(tr.d)}</span>`})():esc(q.t)}<br><span class="tag xp">+${qXP(q,t)} ${'XP'}</span>${q.core&&hc?'<span class="tag core">★ Hauptquest</span>':''}<span class="tag">${esc(q.stat)}</span><span class="tag">${isTrain(q)?TIN[TI[trainOf(t).k]]:DL[q.d]}</span>${q.pg?'<span class="tag lv">Stufe '+q.pg.lv+'</span>':''}${qAuto(q,t)?'<span class="tag">automatisch</span>':''}</span><span class="box">${d?'✓':''}</span></button>${isTrain(q)&&!d?trainChips(t):''}`}).join('');
+ const hc=hasCore()&&!S.hard,cq=S.quests.filter(q=>q.core),ord=hc?[...cq,...S.quests.filter(q=>!q.core)]:S.quests;let sideHead=false;const qs=ord.map(q=>{const d=!!l.done[q.id];const sh=hc&&!q.core&&!sideHead?(sideHead=true,'<p class="qsec">Nebenquests <span>zählen mit ihren Punkten zum Tagesziel</span></p>'):'';return sh+`<button class="q ${d?'done':''}${hc?(q.core?' core':' side'):''}" data-q="${q.id}" aria-pressed="${d}" style="--qc:${STC[q.stat]||'#ff6a1f'}">${statArt(q.stat)}<span class="qt">${isTrain(q)?(()=>{const tr=trainOf(t);return`<span class="tlab">Training des Tages</span>${esc(tr.t)}<span class="tdesc">${esc(tr.d)}</span>`})():isDrill(q)?drillHtml(t):esc(q.t)}<br><span class="tag xp">+${qXP(q,t)} ${'XP'}</span>${q.core&&hc?'<span class="tag core">★ Hauptquest</span>':''}<span class="tag">${esc(q.stat)}</span><span class="tag">${isTrain(q)?TIN[TI[trainOf(t).k]]:DL[q.d]}</span>${q.pg?'<span class="tag lv">Stufe '+q.pg.lv+'</span>':''}${qAuto(q,t)?'<span class="tag">automatisch</span>':''}</span><span class="box">${d?'✓':''}</span></button>${isTrain(q)&&!d?trainChips(t):''}`}).join('');
  const mk=(l.meals||[]).reduce((a,m)=>a+m.kcal,0);
  const bd=!!l.done.bonus;
- return head(c)+`<main class="wrap">${meCard()}${frMini()}${S.notice?`<div class="card" style="margin-top:16px;border-color:var(--acc)"><p style="margin:0">${esc(S.notice)}</p><button class="btn ghost" data-act="clearNotice" style="margin-top:10px">Verstanden</button></div>`:''}
+ return head(c)+`<main class="wrap">${meCard()}${frMini()}${frqCard()}${S.notice?`<div class="card" style="margin-top:16px;border-color:var(--acc)"><p style="margin:0">${esc(S.notice)}</p><button class="btn ghost" data-act="clearNotice" style="margin-top:10px">Verstanden</button></div>`:''}
  ${dayNum(t)===66&&pct>=need()?'<div class="win"><h3>Tag 66 – geschafft!</h3><p style="margin:4px 0 0">Deine neue Gewohnheit steht. Starte im Profil einen neuen Lauf oder mach einfach weiter.</p></div>':''}
  ${(()=>{const y=add(t,-1),r=S.days[y];return r&&!r.pass&&!r.shield&&pct<need()?'<div class="card miss2"><p class="fe-k">Nie zweimal verpassen</p><p style="margin:4px 0 0">Gestern hat nicht geklappt – kein Drama. Ein einzelner verpasster Tag bremst eine Gewohnheit kaum. Zwei in Folge schon eher. Heute zählt auch die kleine Version.</p></div>':''})()}
  ${formCard(t)}
  <div class="qhead"><h2>${hc?'Hauptquests':'Quests heute'}</h2><span class="mut sm">${(()=>{if(S.hard)return Math.round(pct*100)+' % · Ziel 100 %';const pt=dayPts(t);return pt.got+'/'+pt.tot+' Punkte · Ziel '+Math.ceil(pt.tot*need()-1e-9)+(need()<.7?' (Schonmodus)':'')})()}</span></div>
  ${S.quests.length?`<div class="quests">${qs}</div>`:`<div class="card"><p style="margin:0">Du hast noch keine Quests. Leg im Profil welche an.</p></div>`}
- ${frLogCard(t)}${progCard()}${tpCard()}${aiCard(t)}
+ ${frLogCard(t)}${wqCard(t)}${progCard()}${tpCard()}${aiCard(t)}
  ${waterCard(t)}
  ${chestCard()}
  <p class="sm mut" style="margin:10px 0 0">${l.garmin?'Uhr: '+esc(watchLine(l.garmin))+' · ':''}<button class="linkb" data-tab="tools">${l.garmin?'Uhr-Daten ändern':'Uhr-Daten eintragen (Garmin)'}</button></p>
@@ -1321,7 +1364,7 @@ function vOnb(){const st=onb.step,steps=st===0?'':`<div class="steps">${[0,1,2,3
 
 function render(){const app=document.getElementById('app');
  if(!S||onb.retune){document.getElementById('tabs').hidden=true;app.innerHTML=vOnb();return}
- migrate();evaluate();frCheck();{const t=today();if(S.quests.some(isTrain)){const k=trainOf(t).k;if(L(t).tk!==k)L(t).tk=k}}const c=calc();const bo=boss();
+ migrate();evaluate();frCheck();{const t=today();if(S.quests.some(isTrain)){const k=trainOf(t).k;if(L(t).tk!==k)L(t).tk=k}const dq=S.quests.find(isDrill);if(dq&&!L(t).done[dq.id]){const x=drillOf(t);L(t).dk=x.k;L(t).dx=x.t}if(S.quests.some(q=>q.auto&&(q.auto.m==='protein'||q.auto.m==='breath')))applyWatch(t)}const c=calc();const bo=boss();
  if(!bo.dead&&bo.hp===0){S.bosses[bo.key]=today();save();setTimeout(()=>celebrate({k:'Erzfeind besiegt!',t:bo.name,s:'„'+bo.lose+'“ · +150 XP'}),400);return render()}
  if(S.lastLv&&c.lv>S.lastLv){const nr=RANKS.find(r=>r[0]>c.lv);setTimeout(()=>celebrate({k:'Level-Up!',t:'Level '+c.lv,s:rank(c.lv)+(nr?' · nächster Rang „'+nr[1]+'“ ab Level '+nr[0]:' · höchster Rang erreicht')}),350)}
  {const dn=dayNum(today()),mk=S.cycle+'-'+dn;if(MILE[dn]&&pctOf(today())>=need()&&!S.mile[mk]){S.mile[mk]=1;save();setTimeout(()=>celebrate({k:'Meilenstein',t:'Tag '+dn,s:MILE[dn]}),600)}}
@@ -1394,6 +1437,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,input[typ
  if(a==='meapply'){meApply();return}
  if(a==='frgo'){frKeep();const x=FRS,by=+x.by,age=by?new Date().getFullYear()-by:null,g=x.goal||(age!=null&&age>=30?'master':age!=null?'amateur':'');if(!g){toast('Wähle dein Ziel.');return}
   S.fr=Object.assign(S.fr||{},{goal:g,exp:x.exp,by:by>1940&&by<2015?by:null,club0:Math.max(0,Math.round(+(x.club!==''?x.club:FRX[x.exp][2])||0)),set:today(),kg0:88,h:187,stance:'southpaw'});save();window.scrollTo(0,0);render();toast('Fight Ready gestartet');return}
+ if(a==='frqapply'){frqApply();return}
+ if(a==='frqre'){S.frq=0;save();view='heute';render();window.scrollTo(0,0);return}
+ if(a==='frqskip'){S.frq=-1;save();render();return}
  if(a==='wkai'){if(!W.busy)aiWeek();return}
  if(a==='wkon'){S.wk.on=1;save();render();toast('Wochenplan übernommen');return}
  if(a==='wkoff'){S.wk.on=0;S.wk.from=add(today(),-7);save();render();return}
