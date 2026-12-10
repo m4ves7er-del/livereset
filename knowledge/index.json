@@ -1,7 +1,7 @@
 {
  "dokumente": [
   {
-   "titel": "Fight-ready bis Ende Mai 2027 – Trainingsplan",
+   "titel": "Fight-ready bis Ende Mai 2027 – Trainingsplan (18 Seiten)",
    "text": "trainingsplan_fight-ready_2027.txt",
    "original": "trainingsplan_fight-ready_2027.pdf",
    "r": 2
@@ -27,5 +27,58 @@
    "text": "bericht_belohnungsmechaniken.md",
    "r": 4
   }
- ]
+ ],
+ "notizen": [
+  {
+   "titel": "Rohnotiz Boxen: Amateurboxen",
+   "text": "notizen/amateur_boxing.md",
+   "r": 4
+  },
+  {
+   "titel": "Rohnotiz Belohnung: Game-Design-Techniken",
+   "text": "notizen/game_design_techniques.md",
+   "r": 4
+  },
+  {
+   "titel": "Rohnotiz Belohnung: gamifizierte Apps",
+   "text": "notizen/gamified_apps.md",
+   "r": 4
+  },
+  {
+   "titel": "Rohnotiz Gewohnheiten: Karriere",
+   "text": "notizen/karriere.md",
+   "r": 4
+  },
+  {
+   "titel": "Rohnotiz Gewohnheiten: Körper",
+   "text": "notizen/koerper.md",
+   "r": 4
+  },
+  {
+   "titel": "Rohnotiz Gewohnheiten: Mythen",
+   "text": "notizen/mythen.md",
+   "r": 4
+  },
+  {
+   "titel": "Rohnotiz Gewohnheiten: Psyche",
+   "text": "notizen/psyche.md",
+   "r": 4
+  },
+  {
+   "titel": "Rohnotiz Belohnung: Belohnungspsychologie",
+   "text": "notizen/reward_psychology.md",
+   "r": 4
+  },
+  {
+   "titel": "Rohnotiz Boxen: Skill-Erwerb",
+   "text": "notizen/skill_acquisition.md",
+   "r": 4
+  },
+  {
+   "titel": "Rohnotiz Boxen: Trainingsverteilung",
+   "text": "notizen/training_allocation.md",
+   "r": 4
+  }
+ ],
+ "hinweis": "dokumente: werden bei jeder Coach-Anfrage komplett geladen. notizen: Rang 4, nur per Stichwortsuche als Auszug."
 }
