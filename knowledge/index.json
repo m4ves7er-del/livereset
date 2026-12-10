@@ -1,0 +1,31 @@
+{
+ "dokumente": [
+  {
+   "titel": "Fight-ready bis Ende Mai 2027 – Trainingsplan",
+   "text": "trainingsplan_fight-ready_2027.txt",
+   "original": "trainingsplan_fight-ready_2027.pdf",
+   "r": 2
+  },
+  {
+   "titel": "Usbekischer Boxstil – Analyse und Trainingsplan",
+   "text": "usbekischer_boxstil.txt",
+   "original": "usbekischer_boxstil.pdf",
+   "r": 3
+  },
+  {
+   "titel": "Bericht: Boxen – Lernzeit bis fight ready",
+   "text": "bericht_lernzeit_fight-ready.md",
+   "r": 4
+  },
+  {
+   "titel": "Bericht: Gewohnheiten mit belegtem Nutzen",
+   "text": "bericht_gewohnheiten.md",
+   "r": 4
+  },
+  {
+   "titel": "Bericht: Belohnungsmechaniken aus Videospielen",
+   "text": "bericht_belohnungsmechaniken.md",
+   "r": 4
+  }
+ ]
+}
