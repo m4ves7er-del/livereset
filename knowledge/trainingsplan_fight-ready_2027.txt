@@ -1,7 +1,7 @@
 Fight-ready bis Ende Mai 2027 – Trainingsplan
-(Text automatisch aus trainingsplan_fight-ready_2027.pdf extrahiert, Inhalt unverändert. Seitenmarken = Seiten der PDF. Fassung mit 18 Seiten vom 10.12.2026: Sparring-Protokoll statt Sparringsvideo.)
+(Text automatisch aus trainingsplan_fight-ready_2027.pdf extrahiert, Inhalt unverändert. Seitenmarken = Seiten der PDF. Fassung mit 21 Seiten vom 17.12.2026: neu sind Nacken, Sprintintervalle, Kraft-Reihenfolge mit Exzentrik, Tests und Benchmarks, Ausweichoptionen (Seite 9–12) und Ergänzungen für Spitze und Kampftag (Seite 13).)
 
-=== Seite 1 von 18 ===
+=== Seite 1 von 21 ===
 Fight-ready bis Ende Mai 2027 –
 Trainingsplan
  Dec 10, 2026 · Anon
@@ -16,15 +16,14 @@ Lernzeit-Berichts, statt an seinem schnellen Ende.
 
 Der Plan in Zahlen:
 
-    Phase 1 Sparring-Fundament: 14.12.2026 bis 21.02.2027, 10 Wochen, ca. 70 % Boxen.
-    Phase 2 Aufbau: 22.02. bis 11.04.2027, 7 Wochen, Sparringshärte und Werkzeuge für
+ • Phase 1 Sparring-Fundament: 14.12.2026 bis 21.02.2027, 10 Wochen, ca. 70 % Boxen.
+ • Phase 2 Aufbau: 22.02. bis 11.04.2027, 7 Wochen, Sparringshärte und Werkzeuge für
     den Kampfplan.
-    Phase 3 Fight Camp: 12.04. bis 30.05.2027, 7 Wochen nach dem usbekischen Schema,
+ • Phase 3 Fight Camp: 12.04. bis 30.05.2027, 7 Wochen nach dem usbekischen Schema,
     ca. 85 % Boxen. Am 30.05. bist du fight-ready.
-    Taper und Kampfwoche: 31.05. bis 12.06.2027, Umfang −40 bis −60 %, Intensität
+ • Taper und Kampfwoche: 31.05. bis 12.06.2027, Umfang −40 bis −60 %, Intensität
     bleibt.
-    Umfang: 6–7 Stunden pro Woche. Fest im Verein sind nur Mittwoch und Freitag.
-
+ • Umfang: 6–7 Stunden pro Woche. Fest im Verein sind nur Mittwoch und Freitag.
 Vom usbekischen Stil übernimmst du drei Dinge: Schlagen-und-Schritt, rechter Fuß
 außen mit der Konter-Linken über den Jab und rundenweises Denken.
 
@@ -41,7 +40,7 @@ liegst du laut Lernzeit-Bericht zwischen „3 Monate Verein, kaum Sparring“ (n
 Monate) und „6–9 Monate, gelegentlich leichtes Sparring“ (noch 4–6 Monate). Bis zur
 Fight Night am 12.06. sind es 6 Monate, das passt in beide Korridore.
 
-=== Seite 2 von 18 ===
+=== Seite 2 von 21 ===
  Faktor             Stand                                Konsequenz für den Plan
 
  Vereinseinheiten   30                                   Die alte DBV-Mindestregel lag bei 50
@@ -79,7 +78,7 @@ Fight Night am 12.06. sind es 6 Monate, das passt in beide Korridore.
 Die Klasse 90 kg ist eine der 10 Männerklassen von World Boxing. Welche Klassen und
 Rundenlängen der DBV bei Erstkämpfen nutzt, klärst du mit dem Trainer.
 
-=== Seite 3 von 18 ===
+=== Seite 3 von 21 ===
 Phasen und Meilensteine
 
 
@@ -109,7 +108,7 @@ zuerst die Athletik, dann die Partnerarbeit. Kraft und Lauf liegen an getrennten
                                       Schattenboxen 3 × 3 min mit
                                       einer Aufgabe pro Runde
 
-=== Seite 4 von 18 ===
+=== Seite 4 von 21 ===
  Tag      Einheit                    Inhalt                                Dauer                 RPE
 
  Mi       Verein, fest               Technik, Pratzen,                     90 min                6–7
@@ -161,7 +160,7 @@ Phase 1 Woche für Woche
  18.01.    Aufbau            4 × 5,           40 min locker          3 × 3 min, 60 %
                              schwerer
 
-=== Seite 5 von 18 ===
+=== Seite 5 von 21 ===
  Woche      Phase               Kraft             Samstagslauf           Freitagssparring
  ab
 
@@ -211,7 +210,7 @@ ab
                       kontern. „Deckung zuerst,     (hart)
                       dann bewegen.“
 
-=== Seite 6 von 18 ===
+=== Seite 6 von 21 ===
 Woche    Phase      Schwerpunkt und Merksatz     Freitagssparring   Samstagslauf       Kraft A/B
 ab
 
@@ -261,7 +260,7 @@ Camp-Woche
  So       Ruhe oder Verein 11:00      Verein wenn möglich: Pratzen,       –                 1–7
                                       kein Sparring
 
-=== Seite 7 von 18 ===
+=== Seite 7 von 21 ===
 Auch im Camp sind nur Mittwoch und Freitag fest. Ohne Montag im Verein ist der
 Sonntag die wichtigste Bonus-Einheit, weil du dort Pratzen mit Partner bekommst.
 
@@ -315,7 +314,7 @@ ab                    Merksatz
                                               Pratzen 30 min, Fr 15
                                               min locker
 
-=== Seite 8 von 18 ===
+=== Seite 8 von 21 ===
 Die Vorlage aus der Usbekistan-Analyse sieht in der härtesten Woche 2 wettkampfnahe
 Sparrings vor. Der Plan bleibt bei der Sicherheitsregel von höchstens einem harten
 Sparring pro Woche, das zweite läuft mittwochs als Bedingungskampf bei 60 %.
@@ -383,8 +382,14 @@ die Druckarbeit aus, Nacken und Handgelenk werden geschützt. Das PDF zeigt noch
 Aufteilung; dieser Text gilt. Der Wochenwert aus „Phase 1 Woche für Woche“ gilt für
 die beiden Hauptübungen, die übrigen Übungen bleiben wie angegeben. In
 Entlastungswochen überall 2 Sätze weniger.
+Ergänzung aus Seite 11 in der App: Die Sprünge stehen in Kraft A vorne (Weitsprünge,
+danach seitliche Skater-Sprünge 3 × 4 je Seite), Kraft A endet mit Nordic Curls 3 × 3–5.
+Kraft B beginnt mit den Rotationswürfen und bekommt nach den Klimmzügen exzentrische
+Klimmzüge 3 × 3. Der Nacken läuft in Phase 1, 2 und im Camp als eigene Quest direkt nach
+der Krafteinheit. Seite 11 nennt noch die alte Zuordnung (Countermovement-Sprünge vor
+den Klimmzügen, Skater-Sprünge vor den Dips); es gilt die Aufteilung vom 17.12.2026.
 
-=== Seite 9 von 18 ===
+=== Seite 9 von 21 ===
 Die Sätze und Wiederholungen pro Woche stehen in der Tabelle „Phase 1 Woche für
 Woche“.
 
@@ -419,42 +424,217 @@ Kein Eisbad direkt nach dem Krafttraining: Es dämpfte in Studien Kraft- und
 Muskelzuwachs.
 
 
+Ergänzungen: Nacken, Sprints und Kraft
+Drei Dinge fehlten bisher: Nackentraining, echte Sprintintervalle und exzentrisches
+Training. Dazu kommt eine feste Reihenfolge in den Krafteinheiten. Quelle ist der „Combat
+Sports Strength & Conditioning Blueprint“ von Sweet Science of Fighting.
+
+
+Nacken (Di und Do nach der Kraft, 10 min)
+Ein stärkerer Nacken hängt in Beobachtungsstudien mit weniger Gehirnerschütterungen
+zusammen. Bewiesen ist das nicht, das Risiko ist aber gering. Keine Nackenbrücken, sie
+belasten die Halswirbelsäule mit Druck und Scherkraft.
+
+=== Seite 10 von 21 ===
+ Übung                                 Dosis               Hinweis
+
+ Isometrie in 4 Richtungen (Hand       2–3 × 10 s je       Mittlere Spannung, ab Woche 5
+ oder Handtuch drückt, Kopf hält       Richtung            maximale Spannung über 6–10 s
+ dagegen)
+
+ Handtuch-Flexion und -Extension       2 × 15              Langsam, nur im schmerzfreien
+ (Kopf beugen und strecken gegen                           Bereich
+ das Handtuch)
+
+ Seitneigung gegen die Hand            2 × 15 je Seite
+
+ Ab Phase 2: reaktive Isometrie mit    3 × 10 s            Dein Bruder drückt leicht aus
+ Partner                                                   wechselnden Richtungen, du hältst
+                                                           den Kopf in der Auslage
+
+
+
+Sprintintervalle statt nur lockerer Läufe
+Der Blueprint argumentiert, dass Kämpfer vor allem an der Muskulatur ermüden, nicht am
+Herz. Sprintintervalle trainieren genau das am effizientesten. Lockere Läufe bringen vor
+allem dann etwas, wenn der Ruhepuls über 55–60 liegt oder wenig Boxtraining in der
+Woche steckt.
+
+Regel für dich: Die Intervallwochen in den Wochentabellen bleiben. Ist dein Ruhepuls auf
+der Garmin im Schnitt unter 55, ersetzt du die lockeren Samstagsläufe durch einen
+Sprinttag. Liegt er darüber, bleiben sie, bis er sinkt.
+
+
+ Format                  Ablauf                              Wann
+
+ Bergsprints             6 × 10 s Vollgas bergauf,           Samstag statt lockerem Lauf
+                         zurückgehen als Pause (ca. 40
+                         s). Später 8–10 Wiederholungen
+                         oder kürzere Pausen
+
+ Sack-Sprints            2 Runden à 2 min: 10 s Vollgas      Donnerstag nach dem Sack, ab
+                         mit Kombinationen, 20 s locker      Phase 2 auch nach dem
+                                                             Mittwoch
+
+ Schatten-Sprints        6 × 10 s Vollgas, 20–40 s Pause     Ausweichoption unterwegs
+ (ohne Geräte)
+
+
+Jeder Sprint ist maximal, insgesamt nur 1–2 Minuten echte Arbeit. Nie direkt vor dem
+Sparring, danach ist erlaubt. Sprints aufs Laufband sind zu riskant, nimm dafür einen
+Hügel oder den Sack.
+
+=== Seite 11 von 21 ===
+Krafteinheiten: neue Reihenfolge und Exzentrik
+Jede Krafteinheit läuft ab jetzt in dieser Reihenfolge: Aufwärmen, Sprünge und Würfe,
+Kraftübungen, zum Schluss Rumpf, Griff und Nacken. Sprünge und Würfe kommen zuerst,
+solange du frisch bist.
+
+ • Kraft A: Countermovement-Sprünge 3 × 3 vor den Klimmzügen. Zusätzlich
+    exzentrische Klimmzüge 3 × 3, 5 s langsam runter.
+ • Kraft B: Seitliche Skater-Sprünge 3 × 4 je Seite vor den Dips. Zusätzlich Nordic Curls 3
+    × 3–5, Füße unter dem Sofa verankert.
+ • Knöchel: Faustliegestütze auf den ersten zwei Knöcheln, 2 × 8 im Aufwärmen, alle 2–3
+    Tage.
+ • Mobility: Statisches Dehnen verbessert die aktive Beweglichkeit kaum. Volle
+    Bewegungsamplitude bei den Kraftübungen und Exzentrik sind das bessere
+    Beweglichkeitstraining. Die Mobility-Routine bleibt als Aufwärmen.
+
+
+Tests und Benchmarks
+Getestet wird viermal: in der Woche ab 14.12., in den Entlastungswochen ab 01.02. und
+15.03. und in der Woche ab 26.04. Ab dem 31.05. gibt es keine Tests mehr, dann zählt nur
+noch der Kampf. Die Richtwerte stammen aus dem Blueprint und sind keine Bedingung
+für den Kampf.
+
+
+ Test                Wie                        Richtwert Boxen         Folge für das
+                                                                        Training
+
+ Vertikalsprung      Countermovement            ≥ 45 cm                 Darunter: mehr
+                     Jump, gemessen mit der                             Maximalkraft,
+                     App My Jump Lab                                    Sprünge mit wenig
+                                                                        Volumen
+
+ Klimmzug mit        1 saubere Wiederholung     +25 %                   Darunter:
+ Zusatzgewicht                                  Körpergewicht, bei      Klimmzüge schwerer
+                                                dir ca. 22 kg           progressieren
+
+ Ruhepuls            Garmin, Schnitt einer      < 55                    Darüber: lockere
+                     Woche, morgens                                     Läufe behalten
+
+ Sprinttest          2 × 30 s Vollgas am Berg   Puls fällt in 60 s um   Weniger als 12:
+                     oder Sack, 60 s Pause,     18–20+ Schläge          längere Intervalle (3
+                     Puls messen                                        × 3 min) dazu
+
+=== Seite 12 von 21 ===
+Ausweichoptionen: kein Gym, unterwegs, wenig Zeit
+Grundregel: Eine Ersatzeinheit zählt voll. Getauscht wird nach Ziel, nicht nach Ort. Fehlt
+das Sparring am Freitag, wird es nicht nachgeholt, sondern durch Technik plus Sprints
+ersetzt. Zwei harte Tage hintereinander gibt es nicht.
+
+
+ Situation                                Ersatz                                    Dauer
+
+ Mittwoch kein Gym, aber zu Hause         Sack 5 × 3 min mit den Pratzenkombis,     40 min
+                                          letzte Runde 10/20-Sprints, danach
+                                          Nacken
+
+ Freitag kein Sparring                    Schatten 4 × 3 min mit Partnerbild        35 min
+                                          (Bedingungskampf im Kopf:
+                                          Rechtsausleger-Jab → Konter-Linke →
+                                          Schritt raus), danach Sack-Sprints 2 ×
+                                          2 min
+
+ Unterwegs mit Zimmer (Hotel, Familie)    Schatten 5 × 3 min, davon 1 Runde         35–40
+                                          Technik langsam, 3 Runden Tempo, 1        min
+                                          Runde 10/20-Sprints. Danach
+                                          Liegestütze, Split-Squat-Sprünge,
+                                          Handtuch-Nacken, Türrahmen-Griff
+
+ Unterwegs mit Treppe oder Hügel          6–8 × 10 s Bergsprint oder Treppe,        20 min
+                                          zurückgehen als Pause. Danach 2 × 3
+                                          min Schatten
+
+ Nur 15 Minuten                           3 × 3 min Schatten mit Schlagen-und-      15 min
+                                          Schritt, 1 min Pause, dann 5 min Nacken
+                                          oder Rumpf
+
+ Seil dabei                               3 × 3 min Seil (Runde 3 mit 10-s-         20 min
+                                          Sprints), 3 × 3 min Schatten
+
+ Krank (Fieber, Gliederschmerzen) oder    Kein Training. Bei Kopfsymptomen gilt     –
+ Kopfschmerz nach Treffern                die Regel aus dem Abschnitt
+                                          Sicherheit
+
+
+Griff ohne Geräte: einarmiges Hängen am Türrahmen 20–60 s je Hand, Zeitung
+zusammenrollen und auswringen, Fingerliegestütze in der Plank-Position.
+
+Kreuz-Transfer bei Verletzung: Ist eine Hand oder ein Arm verletzt, trainierst du die
+andere Seite normal weiter. Krafttraining einer Seite steigert die Kraft der untrainierten
+Seite um ca. 8–16 %. Das hält den Verlust kleiner.
+
+=== Seite 13 von 21 ===
+Spitze und Kampftag: Ergänzungen
+ • Kraft ab 17.05. reduzieren: Volumen der schweren Übungen halbieren, Sprünge und
+   Würfe bleiben. Schnelle Muskelfasern brauchen ca. 3 Wochen, um nach schwerem
+   Training wieder voll auf Tempo zu kommen.
+ • Treffhaltung: Locker schlagen, Arm und Rumpf erst kurz vor dem Treffer anspannen.
+   Beine drücken, Ausatmen beim Schlag. Das erhöht die effektive Masse im Schlag.
+ • Pause zwischen den Runden: Vorgebeugt, Hände auf den Knien, durch die Nase
+   atmen. Der Puls fällt so schneller als im aufrechten Stehen.
+ • Nervosität: 4-4-Atmung (4 s ein, 4 s aus) während des Bandagierens, dazu der Satz
+   „Ich bin bereit, nicht nervös“. Ab dem Camp in jedem harten Sparring als Ritual üben.
+ • Kohlenhydrate am Kampftag: Kleine Mahlzeit mit Kohlenhydraten 2–3 h vorher, 15–20
+   min vorher ein Gel oder eine Banane. Der Adrenalinstoß verbraucht schnell Glykogen.
+ • Kein Fasten: Kein Intervallfasten im gesamten Plan, das Frühstück bleibt.
+ • Sauna: Nur nach lockeren Einheiten (Lauf, Technik), nicht nach Sparring oder Sprints.
+   Ab Camp-Beginn am 12.04. keine Sauna.
+ • Eisbad: Nicht in Phase 1 und 2, weil es den Muskelaufbau bremst. Im Camp nach
+   hartem Sparring erlaubt, 8–10 min bei 10–15 °C. Ab dem 10.06., also 48 h vor dem
+   Kampf, nicht mehr.
+
+
 Technik: der usbekische Kern
 Du übernimmst drei Dinge vom usbekischen Stil: Schlagen-und-Schritt, rechter Fuß außen
 mit der Konter-Linken über den Jab und rundenweises Denken. Mit 1,90 m bist du in der
 90-kg-Klasse oft der Längere. Deine Grunddistanz ist deshalb mittel bis lang. Du gehst nur
 mit einem Schlag rein und kommst mit einem Schritt oder Winkel raus.
 
-=== Seite 10 von 18 ===
+
 Die Prinzipien
 
- Prinzip                       So sieht es aus                       Merksatz
+ Prinzip                        So sieht es aus                       Merksatz
 
- Schlagen und Schritt (бил –   Nach jeder Serie von 2–4              Schlag, dann Schritt.
- шаг)                          Schlägen ein Schritt zur Seite. Nie
-                               gerade zurück, sonst landest du
-                               an den Seilen.
+ Schlagen und Schritt (бил –    Nach jeder Serie von 2–4              Schlag, dann Schritt.
+ шаг)                           Schlägen ein Schritt zur Seite. Nie
+                                gerade zurück, sonst landest du
+                                an den Seilen.
 
- Rechter Fuß außen             Gegen Rechtsausleger steht dein       Fuß außen, dann
-                               rechter Fuß außen neben seinem        Linke.
-                               linken. So ist deine Linke frei und
-                               seine Rechte weit weg.
+ Rechter Fuß außen              Gegen Rechtsausleger steht dein       Fuß außen, dann
+                                rechter Fuß außen neben seinem        Linke.
+                                linken. So ist deine Linke frei und
+                                seine Rechte weit weg.
 
- Konter-Linke über den Jab     Er jabbt, du schlägst die Linke       Sein Jab ist mein
-                               gerade über seinen Jab                Startsignal.
-                               (Chalokov-Prinzip). Einfach,
-                               punktet sicher, wenig Risiko.
+=== Seite 14 von 21 ===
+ Prinzip                           So sieht es aus                      Merksatz
 
- Rhythmuswechsel               Ruhige Phasen mit Führhand-           Ruhig tasten, kurz
-                               Tasten, dann kurze Ausbrüche          explodieren.
-                               von 2–4 Schlägen.
+ Konter-Linke über den Jab         Er jabbt, du schlägst die Linke      Sein Jab ist mein
+                                   gerade über seinen Jab               Startsignal.
+                                   (Chalokov-Prinzip). Einfach,
+                                   punktet sicher, wenig Risiko.
 
- Verteidigung mit Beinen und   Abtauchen (нырок), Pendeln            Deckung zuerst, dann
- Oberkörper                    (уклон), Schritt aus der Linie.       bewegen.
-                               Immer auf einer festen
-                               Doppeldeckung aufbauen, reine
-                               Kopfbewegung kostet Anfänger
-                               Treffer.
+ Rhythmuswechsel                   Ruhige Phasen mit Führhand-          Ruhig tasten, kurz
+                                   Tasten, dann kurze Ausbrüche         explodieren.
+                                   von 2–4 Schlägen.
+
+ Verteidigung mit Beinen und       Abtauchen (нырок), Pendeln           Deckung zuerst, dann
+ Oberkörper                        (уклон), Schritt aus der Linie.      bewegen.
+                                   Immer auf einer festen
+                                   Doppeldeckung aufbauen, reine
+                                   Kopfbewegung kostet Anfänger
+                                   Treffer.
 
 
 
@@ -470,30 +650,33 @@ Pratzenaktionen Verteidigung.
  5. Trainer schlägt Rechte → Abducken → linker Aufwärtshaken zum Körper → Linke zum
     Kopf
 
-=== Seite 11 von 18 ===
+
 Solo- und Partnerformate
 
- Format                         Dosis                               Aufgabe
+ Format                        Dosis                             Aufgabe
 
- Schattenboxen (бой с           3–4 × 3 min, 1 min Pause            Eine Aufgabe pro Runde: nur
- тенью)                                                             Beinarbeit, schlagen und
-                                                                    Schritt, Konter nach
-                                                                    gedachtem Jab. Bei jedem
-                                                                    Schlag kurz ausatmen.
+ Schattenboxen (бой с          3–4 × 3 min, 1 min Pause          Eine Aufgabe pro Runde: nur
+ тенью)                                                          Beinarbeit, schlagen und
+                                                                 Schritt, Konter nach
+                                                                 gedachtem Jab. Bei jedem
+                                                                 Schlag kurz ausatmen.
 
- Sack (мешок)                   4–6 × 3 min                         Abwechselnd Technikrunde
-                                                                    (ruhig, sauber) und
-                                                                    Temporunde (30 s locker, 10 s
-                                                                    Vollgas, wiederholen)
+=== Seite 15 von 21 ===
+ Format                         Dosis                             Aufgabe
 
- Schlagserien am Sack           6 × 15 s Vollgas, 45 s Pause        Schnelligkeit, ab dem Camp
+ Sack (мешок)                   4–6 × 3 min                       Abwechselnd Technikrunde
+                                                                  (ruhig, sauber) und
+                                                                  Temporunde (30 s locker, 10 s
+                                                                  Vollgas, wiederholen)
 
- Bedingungskampf                3 × 3 min                           Mit Regeln, z. B. A nur Jab, B
- (условный бой)                                                     nur Konter. Im Verein am
-                                                                    Mittwoch oder sonntags mit
-                                                                    deinem Bruder.
+ Schlagserien am Sack           6 × 15 s Vollgas, 45 s Pause      Schnelligkeit, ab dem Camp
 
- Sparring (вольный бой)         technisch 3–4 × 2–3 min bei         Siehe Sparringsleiter
+ Bedingungskampf                3 × 3 min                         Mit Regeln, z. B. A nur Jab, B
+ (условный бой)                                                   nur Konter. Im Verein am
+                                                                  Mittwoch oder sonntags mit
+                                                                  deinem Bruder.
+
+ Sparring (вольный бой)         technisch 3–4 × 2–3 min bei       Siehe Sparringsleiter
                                 50–60 %, wettkampfnah 3 × 3
                                 min
 
@@ -503,28 +686,30 @@ Technikblöcke in Phase 1
 In Phase 2 und im Camp steht der Schwerpunkt pro Woche in den Wochentabellen.
 
 
- Zeitraum        Schwerpunkt                               Merksatz                   Pratzen-
-                                                                                      Kombis
+ Zeitraum        Schwerpunkt                             Merksatz                   Pratzen-
+                                                                                    Kombis
 
- 14.12.–         Jab, Linke, Schritt raus                  Schlag, dann Schritt.      1
+ 14.12.–         Jab, Linke, Schritt raus                Schlag, dann Schritt.      1
  27.12.
 
- 28.12.–         Rechter Fuß außen vor dem Schlag          Fuß außen, dann Linke.     1, 2
+ 28.12.–         Rechter Fuß außen vor dem Schlag        Fuß außen, dann Linke.     1, 2
  10.01.
 
- 11.01.–31.01.   Konter-Linke über seinen Jab              Sein Jab ist mein          2, 3
-                                                           Startsignal.
+ 11.01.–31.01.   Konter-Linke über seinen Jab            Sein Jab ist mein          2, 3
+                                                         Startsignal.
 
- 01.02.–         Verteidigung und Konter:                  Deckung zuerst, dann       3, 4, 5
- 21.02.          Abtauchen, Pendeln, raus                  bewegen.
+ 01.02.–         Verteidigung und Konter:                Deckung zuerst, dann       3, 4, 5
+ 21.02.          Abtauchen, Pendeln, raus                bewegen.
 
-=== Seite 12 von 18 ===
+
+
+
 Kampftaktik und Kampfplan
 Ein Amateurkampf läuft über 3 × 3 Minuten. Fünf Punktrichter werten jede Runde einzeln
 nach dem 10-Punkte-System. Du musst also Runden gewinnen, nicht den Gegner
 zerstören.
 
-
+=== Seite 16 von 21 ===
 Runde für Runde
 
  Runde     Aufgabe                                  Warum
@@ -544,33 +729,31 @@ Runde für Runde
 
 
 Kampfplan
-     Plan A gegen Rechtsausleger: Rechter Fuß außen, Führhandkampf mit der rechten
+ • Plan A gegen Rechtsausleger: Rechter Fuß außen, Führhandkampf mit der rechten
      Hand gewinnen (fintieren, seine Linke wegdrücken). Linke gerade durch die Mitte,
      Ausstieg nach rechts.
-     Plan B gegen Linksausleger: Spiegelbild. Deine Linke trifft jetzt auf seine Hinterhand,
+ • Plan B gegen Linksausleger: Spiegelbild. Deine Linke trifft jetzt auf seine Hinterhand,
      deshalb werden Jab und rechter Haken wichtiger.
-     Plan C gegen einen Drücker: Nicht zurückweichen, sondern seitlich bewegen und
+ • Plan C gegen einen Drücker: Nicht zurückweichen, sondern seitlich bewegen und
      kontern. Danach den Druck mit Aufwärtshaken zum Körper stoppen (Chalokov in
      Paris).
-     Plan D gegen einen deutlich Größeren: Nach innen arbeiten, Kopf weg von der
+ • Plan D gegen einen deutlich Größeren: Nach innen arbeiten, Kopf weg von der
      Mittellinie, außen am vorderen Fuß vorbei (Gaibnazarov in Rio).
 
 In der Pause nimmst du von der Ecke nur zwei Dinge auf, nicht zehn.
 
 
 Häufige Fehler beim ersten Kampf
-     Runde 1 zu schnell angehen
-     Nach der Serie stehen bleiben
-     Gerade zurückweichen statt seitlich raus
-     Den Jab vergessen
+ • Runde 1 zu schnell angehen
+ • Nach der Serie stehen bleiben
+ • Gerade zurückweichen statt seitlich raus
+ • Den Jab vergessen
+ • Nur Kopftreffer suchen, statt mit Körpertreffern den Kopf freizumachen
+ • Luft anhalten statt bei jedem Schlag auszuatmen
+ • Kurz vor dem Kampf zu hart sparren
+ • Gewicht machen per Sauna oder Entwässerung
 
-=== Seite 13 von 18 ===
-    Nur Kopftreffer suchen, statt mit Körpertreffern den Kopf freizumachen
-    Luft anhalten statt bei jedem Schlag auszuatmen
-    Kurz vor dem Kampf zu hart sparren
-    Gewicht machen per Sauna oder Entwässerung
-
-
+=== Seite 17 von 21 ===
 Video-Studium
 In Phase 1 schaust du einen Kampf pro Woche, passend zum Technikblock. Ab 22.02.
 kommen ein Sparring-Protokoll nach jedem Sparring und ein eigenes Video vom
@@ -612,19 +795,14 @@ YouTube nach Boxername, Gegner und Turnier, z. B. „Zoirov Aloian Rio 2016 fina
             Olympia-Finale Rio 2016                    an einem langen Gegner vorbei nach
                                                        innen?
 
-=== Seite 14 von 18 ===
- Woche      Kampf                                   Darauf achten
- ab
-
- 08.02.     Gaibnazarov vs. Gary Antuanne           Kopfposition außerhalb der Mittellinie
+ 08.02.     Gaibnazarov vs. Gary Antuanne              Kopfposition außerhalb der Mittellinie
             Russell, Olympia-Viertelfinale Rio
             2016
 
- 15.02.     Mullajonov vs. Loren Alfonso,           Deine Gewichtsregion: Wie gewinnt er
-            Olympia-Finale Paris 2024 (92 kg)       jede Runde bei allen fünf Richtern?
+ 15.02.     Mullajonov vs. Loren Alfonso,              Deine Gewichtsregion: Wie gewinnt er
+            Olympia-Finale Paris 2024 (92 kg)          jede Runde bei allen fünf Richtern?
 
-
-
+=== Seite 18 von 21 ===
 Sparring-Protokoll und eigene Videos ab 22.02.
 Sparring lässt sich nicht filmen. Deshalb schätzt du direkt nach jedem Sparring in einer
 Minute vier Werte pro Runde:
@@ -647,32 +825,28 @@ stehen in den Wochentabellen.
 
 Sparringsleiter
 
- Zeitraum     Freitagssparring              Mittwoch                    Ausrüstung
+ Zeitraum     Freitagssparring             Mittwoch                    Ausrüstung
 
- 14.12.–      Technisch, 3 × 2–3 min bei    Bedingungskampf             Kopfschutz, 14–16-
- 10.01.       50 %                                                      oz-Handschuhe
+ 14.12.–      Technisch, 3 × 2–3 min bei   Bedingungskampf             Kopfschutz, 14–16-
+ 10.01.       50 %                                                     oz-Handschuhe
 
- 11.01.–      3 × 3 min bei 60 %            Bedingungskampf: A nur      wie oben
- 31.01.                                     Jab, B nur Konter
+ 11.01.–      3 × 3 min bei 60 %           Bedingungskampf: A nur      wie oben
+ 31.01.                                    Jab, B nur Konter
 
- 01.02.–      3 × 3 min bei 70 %, am        technisch 50–60 %           wie oben
+ 01.02.–      3 × 3 min bei 70 %, am       technisch 50–60 %           wie oben
  21.02.       19.02. Kampftempo
 
-=== Seite 15 von 18 ===
- Zeitraum    Freitagssparring             Mittwoch                     Ausrüstung
+ 22.02.–      3 × 3 min bei 70 %, am       Bedingungskampf 60 %        wie oben
+ 11.04.       26.03. und 09.04. hart
 
- 22.02.–     3 × 3 min bei 70 %, am       Bedingungskampf 60 %         wie oben
- 11.04.      26.03. und 09.04. hart
+ 12.04.–      1 × pro Woche hart, 3 × 3    Bedingungskampf 60 %        wie oben
+ 28.05.       min mit 1 min Pause,
+              möglichst frische Partner
 
- 12.04.–     1 × pro Woche hart, 3 × 3    Bedingungskampf 60 %         wie oben
- 28.05.      min mit 1 min Pause,
-             möglichst frische Partner
+ 29.05.–      Kein hartes Sparring, nur    Schatten und Pratzen        –
+ 12.06.       Pratzen
 
- 29.05.–     Kein hartes Sparring, nur    Schatten und Pratzen         –
- 12.06.      Pratzen
-
-
-
+=== Seite 19 von 21 ===
 Meilensteine
    Bis 21.02.: Zwischenziel: 3 Runden kontrolliertes Sparring im Kampftempo ohne
    Einbruch
@@ -695,13 +869,11 @@ Meilensteine
 
 
 Sicherheitsregeln
-   Kopfschmerz, Schwindel oder Benommenheit nach dem Sparring: kein Kopfkontakt
+ • Kopfschmerz, Schwindel oder Benommenheit nach dem Sparring: kein Kopfkontakt
    bis zur ärztlichen Freigabe.
-   Nach K.o. oder RSC: Schutzsperre von mindestens 35 Tagen plus Arzt.
-   Höchstens 1 harte Sparringseinheit und höchstens 6 harte Runden pro Woche.
-
-=== Seite 16 von 18 ===
-   Gewicht höchstens 1,5 % pro Woche abnehmen, bei 88 kg also maximal 1,3 kg. Besser
+ • Nach K.o. oder RSC: Schutzsperre von mindestens 35 Tagen plus Arzt.
+ • Höchstens 1 harte Sparringseinheit und höchstens 6 harte Runden pro Woche.
+ • Gewicht höchstens 1,5 % pro Woche abnehmen, bei 88 kg also maximal 1,3 kg. Besser
    gar nicht.
 
 
@@ -710,10 +882,13 @@ Mit Vollzeitjob ist Erholung der Engpass. Deshalb haben Schlaf und ein paar einf
 Regeln Vorrang vor zusätzlichen Einheiten.
 
 
- Bereich          Regel                                 Konkret für dich
+ Bereich          Regel                                Konkret für dich
 
- Schlaf           Feste Aufstehzeit ±30 min, auch am    Z. B. 6:30 aufstehen, 22:30 ins Bett
+ Schlaf           Feste Aufstehzeit ±30 min, auch am   Z. B. 6:30 aufstehen, 22:30 ins Bett
                   Wochenende, 7–9 h im Bett
+
+=== Seite 20 von 21 ===
+ Bereich          Regel                                 Konkret für dich
 
  Handy            Im usbekischen Kader werden die       Ab 22:00 Handy weg, im Camp
                   Handys ab 23 Uhr eingesammelt,        konsequent
@@ -744,23 +919,23 @@ Regeln Vorrang vor zusätzlichen Einheiten.
                   dem Ring. Oft wird am Kampftag        Simulation testen
                   gewogen.
 
-=== Seite 17 von 18 ===
+
+
 Steuerung mit der Garmin Forerunner 265
-    Belastung: Nach jeder Einheit RPE (1–10) × Minuten notieren. Springt die
+ • Belastung: Nach jeder Einheit RPE (1–10) × Minuten notieren. Springt die
     Wochensumme stark, steigerst du in der nächsten Woche nicht weiter. Keine ACWR-
     Ampel, weil das Maß methodisch fehlerhaft ist.
-    Tauschregel: Liegt der HRV-Status deutlich unter deiner Baseline, war der Schlaf
+ • Tauschregel: Liegt der HRV-Status deutlich unter deiner Baseline, war der Schlaf
     schlecht und die Wochenlast hoch, tauschst du die harte Einheit des Tages gegen
     eine lockere. Du streichst sie nicht. Ein Signal allein löst keinen Tausch aus.
-    Verpasste Einheit: Nie zweimal hintereinander verpassen. Die nächste Einheit zählt
+ • Verpasste Einheit: Nie zweimal hintereinander verpassen. Die nächste Einheit zählt
     als Comeback, So 11:00 ist der Ersatztermin.
 
 Für die App: Arc 1 läuft 66 Tage vom 14.12. bis 17.02. Ein Camp-Arc ab 08.04. endet nach 66
 Tagen genau am Fight-Night-Tag, dem 12.06.2027. Phase 2 liegt als eigener Abschnitt
 dazwischen.
 
-
-
+=== Seite 21 von 21 ===
 Offene Punkte und Quellen
 Fünf Fragen entscheiden, ob der 12.06. hält. Kläre sie bis 20.12. mit dem Trainer:
 
@@ -779,16 +954,14 @@ Wort.
 
 
 Quellen
-    Rechercheberichte: „Hobbyboxer erreichen in drei bis neun Monaten Kampfreife“,
+ • Rechercheberichte: „Hobbyboxer erreichen in drei bis neun Monaten Kampfreife“,
     „Elf Minuten Gehen schlagen jede Morgenroutine“, „Vorfreude belohnen, Fortschritt
     sichtbar machen, Rückfälle verzeihen“, mit den dort verlinkten Studien und DBV-
     Dokumenten
-    „Der usbekische Boxstil – Analyse und 8-Wochen-Plan (Southpaw)“, PDF vom
+ • „Der usbekische Boxstil – Analyse und 8-Wochen-Plan (Southpaw)“, PDF vom
     10.12.2026, mit den dort genannten russischsprachigen Quellen (u. a. Interview mit
     Nationaltrainer Rusiochunow, Pratzen-Studie aus dem TSUE-Journal)
-    Usbekischer Boxstil – Analyse und Trainingsplan
-
-=== Seite 18 von 18 ===
-ISSN Position Stand: Protein and Exercise (2017)
-World Boxing Championships 2025, Gewichtsklassen (USA Boxing Media Guide)
-DBV WKB 2026
+ • Usbekischer Boxstil – Analyse und Trainingsplan
+ • ISSN Position Stand: Protein and Exercise (2017)
+ • World Boxing Championships 2025, Gewichtsklassen (USA Boxing Media Guide)
+ • DBV WKB 2026
