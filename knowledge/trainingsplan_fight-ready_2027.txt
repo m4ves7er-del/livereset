@@ -334,42 +334,52 @@ Kraft A (Di, Phase 1 und 2, 45 min): Beine, Hüfte & Rumpf
 
  Übung                            Sätze × Wdh.          Hinweis
 
+ Weitsprünge aus dem Stand        4×3                   Zuerst, frisch. Volle Pause.
+                                                        Zu wenig Platz: Strecksprünge
+
+ Kettlebell-Swing 24 kg           4 × 10                Explosiv aus der Hüfte
+
  Kreuzheben Langhantel            4×5                   Hauptübung. Schwer, saubere Technik
 
- Goblet-Squat 20 kg               4×8                   Hauptübung. Kettlebell oder Kurzhantel,
-                                                        tief und kontrolliert
+ Bulgarische Split-Kniebeuge      4 × 8 je Bein         Hauptübung. Hinterer Fuß auf der
+                                                        Bank, Kettlebell vor der Brust
 
- Swing 20 kg                      5 × 10                Kettlebell oder Kurzhantel, explosiv
-                                                        aus der Hüfte
+ Suitcase Carry 24 kg             3 × 30 m je Seite     Kettlebell einseitig, nicht kippen
 
- Farmer's Carry                   4 × 30 m              Schwere Kurzhanteln
-
- Battle Rope                      6 × 20 s, 40 s        Vollgas
-                                  Pause
+ Pallof-Press mit Band            3 × 10 je Seite       Rumpf dreht nicht mit
 
 
 Kraft B (Do, Phase 1 und 2, 40 min): Oberkörper & Rotation
 
  Übung                            Sätze × Wdh.          Hinweis
 
- Klimmzüge                        4×5                   Hauptübung. Zu schwer: langsame
-                                                        Negative. Ab 8 sauberen
-                                                        Wiederholungen mit Zusatzgewicht
-
- Dips                             4×6                   Hauptübung. Ab 10 sauberen
-                                                        Wiederholungen mit Zusatzgewicht
-
- Rotationswürfe an die Wand       4 × 6 je Seite        Bounce Ball oder Medizinball, volle
-                                                        Pause, maximal explosiv
+ Rotationswürfe an die Wand       4 × 6 je Seite        Zuerst, frisch. Bounce Ball oder
+                                                        Medizinball, volle Pause
 
  Explosive Liegestütze            4×5                   Schnell vom Boden weg
+
+ Klimmzüge                        4×5                   Hauptübung. Zu schwer: Band als
+                                                        Hilfe. Ab 8 sauberen Wiederholungen
+                                                        Kettlebell als Zusatzgewicht
+
+ Dips                             4×6                   Hauptübung. Ab 10 sauberen
+                                                        Wiederholungen Kettlebell als
+                                                        Zusatzgewicht
+
+ Einarmiges Rudern 24 kg          3 × 8 je Seite        Hand und Knie auf der Bank
 
  Handgelenk-Curls und             2 × 15                Leichte Kurzhantel, schützt das
  Reverse-Curls                                          Handgelenk
 
+ Nacken: Halten gegen die Hand    2 × 20 s je Richtung  Isometrisch, vorne, hinten, Seiten
+
+Heim-Equipment: Boxsack, Battle Rope, Bounce Ball, Kurz- und Langhantel, Kettlebell
+24 kg, Bank (keine Box), Widerstandsbänder, Klimmzugstange, Dip-Gerät.
+
 Stand 17.12.2026: Aufteilung in der App umgestellt (A = Beine/Hüfte/Rumpf, B =
-Oberkörper/Rotation). Grund: Keine schwere Beinarbeit am Tag vor dem Sparring, und
-die Namen der Einheiten passen jetzt zum Inhalt. Das PDF zeigt noch die alte
+Oberkörper/Rotation). Grund: Keine schwere Beinarbeit am Tag vor dem Sparring, die
+Namen der Einheiten passen zum Inhalt, Explosives kommt vor Schwerem, Rudern gleicht
+die Druckarbeit aus, Nacken und Handgelenk werden geschützt. Das PDF zeigt noch die alte
 Aufteilung; dieser Text gilt. Der Wochenwert aus „Phase 1 Woche für Woche“ gilt für
 die beiden Hauptübungen, die übrigen Übungen bleiben wie angegeben. In
 Entlastungswochen überall 2 Sätze weniger.
@@ -380,9 +390,9 @@ Woche“.
 
 
 Camp-Kraft (Di, 30 min)
-Kreuzheben 3 × 3, Klimmzüge 3 × 3 schwer, Rotationswürfe seitlich 3 × 6 je Seite, Swing
-(Kettlebell oder Kurzhantel) 3 × 8, explosive Liegestütze 3 × 5. Schwer und explosiv, nie bis zum
-Muskelversagen. Ab 24.05. nur noch Medizinball, Swing und Liegestütze mit halbem
+Rotationswürfe seitlich 3 × 6 je Seite, explosive Liegestütze 3 × 5, Kettlebell-Swing
+24 kg 3 × 8, danach Kreuzheben 3 × 3 und Klimmzüge 3 × 3 schwer. Schwer und explosiv, nie bis zum
+Muskelversagen. Ab 24.05. nur noch Rotationswürfe, Swing und Liegestütze mit halbem
 Volumen.
 
 
