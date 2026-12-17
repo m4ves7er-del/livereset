@@ -330,39 +330,59 @@ usbekischen Schema aus allgemeiner (ОФП) und spezieller Athletik (СФП) und
 komplett ohne Squat Rack.
 
 
-Kraft A (Di, Phase 1 und 2, 45 min)
+Kraft A (Di, Phase 1 und 2, 45 min): Beine, Hüfte & Rumpf
 
  Übung                            Sätze × Wdh.          Hinweis
 
- Klimmzüge                        4×5                   Ab 8 sauberen Wiederholungen mit
+ Weitsprünge aus dem Stand        4×3                   Zuerst, frisch. Volle Pause.
+                                                        Zu wenig Platz: Strecksprünge
+
+ Kettlebell-Swing 24 kg           4 × 10                Explosiv aus der Hüfte
+
+ Kreuzheben Langhantel            4×5                   Hauptübung. Schwer, saubere Technik
+
+ Bulgarische Split-Kniebeuge      4 × 8 je Bein         Hauptübung. Hinterer Fuß auf der
+                                                        Bank, Kettlebell vor der Brust
+
+ Suitcase Carry 24 kg             3 × 30 m je Seite     Kettlebell einseitig, nicht kippen
+
+ Pallof-Press mit Band            3 × 10 je Seite       Rumpf dreht nicht mit
+
+
+Kraft B (Do, Phase 1 und 2, 40 min): Oberkörper & Rotation
+
+ Übung                            Sätze × Wdh.          Hinweis
+
+ Rotationswürfe an die Wand       4 × 6 je Seite        Zuerst, frisch. Bounce Ball oder
+                                                        Medizinball, volle Pause
+
+ Explosive Liegestütze            4×5                   Schnell vom Boden weg
+
+ Klimmzüge                        4×5                   Hauptübung. Zu schwer: Band als
+                                                        Hilfe. Ab 8 sauberen Wiederholungen
+                                                        Kettlebell als Zusatzgewicht
+
+ Dips                             4×6                   Hauptübung. Ab 10 sauberen
+                                                        Wiederholungen Kettlebell als
                                                         Zusatzgewicht
 
- Kreuzheben Langhantel            4×5                   Schwer, saubere Technik
+ Einarmiges Rudern 24 kg          3 × 8 je Seite        Hand und Knie auf der Bank
 
- Medizinball 4 kg seitlich an     4 × 6 je Seite        Volle Pause, maximal explosiv
- die Wand
+ Handgelenk-Curls und             2 × 15                Leichte Kurzhantel, schützt das
+ Reverse-Curls                                          Handgelenk
 
- Battle Rope                      6 × 20 s, 40 s        Vollgas
-                                  Pause
+ Nacken: Halten gegen die Hand    2 × 20 s je Richtung  Isometrisch, vorne, hinten, Seiten
 
+Heim-Equipment: Boxsack, Battle Rope, Bounce Ball, Kurz- und Langhantel, Kettlebell
+24 kg, Bank (keine Box), Widerstandsbänder, Klimmzugstange, Dip-Gerät.
 
-
-Kraft B (Do, Phase 1 und 2, 40 min)
-
- Übung                          Sätze ×            Hinweis
-                                Wdh.
-
- Dips                           4×6                Ab 10 sauberen Wiederholungen mit
-                                                   Zusatzgewicht
-
- Kettlebell-Goblet-Squat 20     4×8                Tief und kontrolliert
- kg
-
- Kettlebell-Swing 20 kg         5 × 10             Explosiv aus der Hüfte
-
- Farmer's Carry                 4 × 30 m           Kurzhanteln oder Kettlebell
-
- Explosive Liegestütze          4×5                Schnell vom Boden weg
+Stand 17.12.2026: Aufteilung in der App umgestellt (A = Beine/Hüfte/Rumpf, B =
+Oberkörper/Rotation). Grund: Keine schwere Beinarbeit am Tag vor dem Sparring, die
+Namen der Einheiten passen zum Inhalt, Explosives kommt vor Schwerem, Rudern gleicht
+die Druckarbeit aus, Nacken und Handgelenk werden geschützt. Das PDF zeigt noch die alte
+Aufteilung; dieser Text gilt. Der Wochenwert aus „Phase 1 Woche für Woche“ gilt für
+die beiden Hauptübungen, die übrigen Übungen bleiben wie angegeben. In
+Entlastungswochen überall 2 Sätze weniger.
 
 === Seite 9 von 18 ===
 Die Sätze und Wiederholungen pro Woche stehen in der Tabelle „Phase 1 Woche für
@@ -370,9 +390,9 @@ Woche“.
 
 
 Camp-Kraft (Di, 30 min)
-Kreuzheben 3 × 3, Klimmzüge 3 × 3 schwer, Medizinball seitlich 3 × 6 je Seite, Kettlebell-
-Swing 3 × 8, explosive Liegestütze 3 × 5. Schwer und explosiv, nie bis zum
-Muskelversagen. Ab 24.05. nur noch Medizinball, Swing und Liegestütze mit halbem
+Rotationswürfe seitlich 3 × 6 je Seite, explosive Liegestütze 3 × 5, Kettlebell-Swing
+24 kg 3 × 8, danach Kreuzheben 3 × 3 und Klimmzüge 3 × 3 schwer. Schwer und explosiv, nie bis zum
+Muskelversagen. Ab 24.05. nur noch Rotationswürfe, Swing und Liegestütze mit halbem
 Volumen.
 
 
