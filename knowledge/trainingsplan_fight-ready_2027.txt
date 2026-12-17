@@ -330,39 +330,49 @@ usbekischen Schema aus allgemeiner (ОФП) und spezieller Athletik (СФП) und
 komplett ohne Squat Rack.
 
 
-Kraft A (Di, Phase 1 und 2, 45 min)
+Kraft A (Di, Phase 1 und 2, 45 min): Beine, Hüfte & Rumpf
 
  Übung                            Sätze × Wdh.          Hinweis
 
- Klimmzüge                        4×5                   Ab 8 sauberen Wiederholungen mit
-                                                        Zusatzgewicht
+ Kreuzheben Langhantel            4×5                   Hauptübung. Schwer, saubere Technik
 
- Kreuzheben Langhantel            4×5                   Schwer, saubere Technik
+ Goblet-Squat 20 kg               4×8                   Hauptübung. Kettlebell oder Kurzhantel,
+                                                        tief und kontrolliert
 
- Medizinball 4 kg seitlich an     4 × 6 je Seite        Volle Pause, maximal explosiv
- die Wand
+ Swing 20 kg                      5 × 10                Kettlebell oder Kurzhantel, explosiv
+                                                        aus der Hüfte
+
+ Farmer's Carry                   4 × 30 m              Schwere Kurzhanteln
 
  Battle Rope                      6 × 20 s, 40 s        Vollgas
                                   Pause
 
 
+Kraft B (Do, Phase 1 und 2, 40 min): Oberkörper & Rotation
 
-Kraft B (Do, Phase 1 und 2, 40 min)
+ Übung                            Sätze × Wdh.          Hinweis
 
- Übung                          Sätze ×            Hinweis
-                                Wdh.
+ Klimmzüge                        4×5                   Hauptübung. Zu schwer: langsame
+                                                        Negative. Ab 8 sauberen
+                                                        Wiederholungen mit Zusatzgewicht
 
- Dips                           4×6                Ab 10 sauberen Wiederholungen mit
-                                                   Zusatzgewicht
+ Dips                             4×6                   Hauptübung. Ab 10 sauberen
+                                                        Wiederholungen mit Zusatzgewicht
 
- Kettlebell-Goblet-Squat 20     4×8                Tief und kontrolliert
- kg
+ Rotationswürfe an die Wand       4 × 6 je Seite        Bounce Ball oder Medizinball, volle
+                                                        Pause, maximal explosiv
 
- Kettlebell-Swing 20 kg         5 × 10             Explosiv aus der Hüfte
+ Explosive Liegestütze            4×5                   Schnell vom Boden weg
 
- Farmer's Carry                 4 × 30 m           Kurzhanteln oder Kettlebell
+ Handgelenk-Curls und             2 × 15                Leichte Kurzhantel, schützt das
+ Reverse-Curls                                          Handgelenk
 
- Explosive Liegestütze          4×5                Schnell vom Boden weg
+Stand 17.12.2026: Aufteilung in der App umgestellt (A = Beine/Hüfte/Rumpf, B =
+Oberkörper/Rotation). Grund: Keine schwere Beinarbeit am Tag vor dem Sparring, und
+die Namen der Einheiten passen jetzt zum Inhalt. Das PDF zeigt noch die alte
+Aufteilung; dieser Text gilt. Der Wochenwert aus „Phase 1 Woche für Woche“ gilt für
+die beiden Hauptübungen, die übrigen Übungen bleiben wie angegeben. In
+Entlastungswochen überall 2 Sätze weniger.
 
 === Seite 9 von 18 ===
 Die Sätze und Wiederholungen pro Woche stehen in der Tabelle „Phase 1 Woche für
@@ -370,8 +380,8 @@ Woche“.
 
 
 Camp-Kraft (Di, 30 min)
-Kreuzheben 3 × 3, Klimmzüge 3 × 3 schwer, Medizinball seitlich 3 × 6 je Seite, Kettlebell-
-Swing 3 × 8, explosive Liegestütze 3 × 5. Schwer und explosiv, nie bis zum
+Kreuzheben 3 × 3, Klimmzüge 3 × 3 schwer, Rotationswürfe seitlich 3 × 6 je Seite, Swing
+(Kettlebell oder Kurzhantel) 3 × 8, explosive Liegestütze 3 × 5. Schwer und explosiv, nie bis zum
 Muskelversagen. Ab 24.05. nur noch Medizinball, Swing und Liegestütze mit halbem
 Volumen.
 
