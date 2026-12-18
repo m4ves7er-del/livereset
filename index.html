@@ -491,6 +491,34 @@ button.r-card{display:block;width:100%;border:0;text-align:left;color:var(--r-tx
 .r-tgrid .r-in{margin-top:6px}
 .r-chap .r-hero{margin-top:var(--r-sp4)}
 .r-newt b{color:var(--r-ok)}
+/* ---------- Etappe 5: Protokoll, Sprachnotiz, Sperren ---------- */
+button.r-lockc{font:inherit;font-size:var(--r-f-label);min-height:var(--r-hit-min);cursor:pointer;text-align:left}
+.r-lockc .r-chev{margin-left:2px}
+.r-lockline{display:flex;gap:8px;align-items:flex-start;margin:var(--r-sp2) 0;color:var(--r-lock);font-size:var(--r-f-label);font-weight:600}
+.r-lockline .r-lk{flex:none;margin-top:2px}
+.r-vwrap{margin:var(--r-sp2) 0}
+.r-voice{display:flex;align-items:center;gap:var(--r-sp1);padding:var(--r-sp1) var(--r-sp2);border-radius:var(--r-rad-btn);background:var(--r-s2)}
+.r-voice .r-rowt{flex:1}
+.r-voice .r-pb{min-width:84px;padding:0 12px}
+.r-recdot{width:12px;height:12px;border-radius:50%;background:var(--r-lock);flex:none}
+@media (prefers-reduced-motion:no-preference){.r-recdot{animation:rRec 1s ease-in-out infinite alternate}}
+@keyframes rRec{to{opacity:.3}}
+.r-lockcard{border:1px solid color-mix(in srgb,var(--r-lock) 45%,transparent)}
+.r-lockcard .r-lockline{margin-top:0;font-size:var(--r-f-text)}
+.r-tll{list-style:none;margin:var(--r-sp2) 0;padding:0}
+.r-tl{display:flex;gap:var(--r-sp2);align-items:flex-start;padding:6px 0;position:relative}
+.r-tl:not(:last-child)::after{content:"";position:absolute;left:11px;top:30px;bottom:-6px;width:2px;background:var(--r-s2)}
+.r-tld{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;border:2px solid var(--r-tx3,var(--r-tx2));color:var(--r-bg)}
+.r-tl.done .r-tld{background:var(--r-tx2);border-color:var(--r-tx2)}
+.r-tl.now .r-tld{border-color:var(--r-lock);background:color-mix(in srgb,var(--r-lock) 25%,transparent)}
+.r-tl.next{opacity:.6}
+.r-center{text-align:center;margin-top:var(--r-sp1)}
+.r-chk{display:flex;align-items:center;gap:var(--r-sp2);width:100%;text-align:left;padding:var(--r-sp2);margin:var(--r-sp2) 0;font-weight:500}
+.r-box{width:24px;height:24px;border-radius:6px;border:2px solid var(--r-tx2);display:grid;place-items:center;flex:none;font-weight:700}
+.r-chk.on .r-box{background:var(--r-tx);color:var(--r-bg);border-color:var(--r-tx)}
+.r-lockb{background:var(--r-lock);color:#fff}
+.r-vplay{min-width:var(--r-hit-min);min-height:var(--r-hit-min);padding:0}
+.r-sheet .r-link{display:block;margin:var(--r-sp1) auto 0}
 
 </style>
 </head>
@@ -2590,6 +2618,7 @@ const RPG = (() => {
     'Kopfsymptome nach Treffern (Kopfschmerz, Schwindel, Übelkeit, Benommenheit): heute und morgen nur Erholung, danach kein Sparring bis zur ärztlichen Freigabe.',
     'Nach K.o. oder RSC: Sperre von mindestens 35 Tagen plus Arzt.',
     'Höchstens 1 hartes Sparring pro Woche (Mo–So).',
+    'Vor dem Kampf kein hartes Sparring: ab 29.05. nur noch Pratzen.',
     'Kein Freeze, keine Comeback-Quest und kein XP-Bonus hebt eine Sperre auf.',
     'Kein Bonus-XP für Intensität oder hartes Sparring.',
     'Krank: kein Training, der Tag zählt als erfüllt.'
@@ -2650,7 +2679,7 @@ const RPG = (() => {
       }
     }
     if (acute) spar = true;
-    const reason = acute ? 'Kopfsymptome am ' + fmt(since) + ': heute zählt Erholung.'
+    const reason = acute ? (ko ? 'K.o. oder RSC am ' : 'Kopfsymptome am ') + fmt(since) + ': heute zählt Erholung.'
       : spar ? (ko ? 'K.o. oder RSC am ' + fmt(since) + ': kein Sparring, frühestens ab ' + fmt(minUntil) + ' mit ärztlicher Freigabe.'
         : 'Kopfsymptome am ' + fmt(since) + ': kein Sparring bis zur ärztlichen Freigabe.') : '';
     return { acute, spar, ko, since, minUntil, reason };
@@ -2940,6 +2969,19 @@ const RPG = (() => {
   const hardInWeek = (st, d) => st.prot.filter(p => mon(p.d) === mon(d) && p.int === 'hart').length;
   const taper = (st, d) => !!(st.noHardFrom && d >= st.noHardFrom);   // laut Plan ab 29.05. kein hartes Sparring
   const hardAllowed = (st, d) => hardInWeek(st, d) === 0 && !taper(st, d);
+  /* Warum "hart" gerade nicht geht – für den Knopf im Protokoll */
+  function hardStatus(st, d) {
+    if (taper(st, d)) return { ok: false, why: 'taper', label: 'ab ' + fmt(st.noHardFrom) + ' nur Pratzen' };
+    if (hardInWeek(st, d)) return { ok: false, why: 'woche', next: add(mon(d), 7), label: 'nächstes ab Mo' };
+    return { ok: true, why: null, label: '' };
+  }
+  /* Sperren-Verlauf für die Sperr-Seite, neueste zuerst */
+  function lockList(st, d) {
+    return st.locks.filter(l => l.from <= d).slice().sort((a, b) => b.from.localeCompare(a.from)).map(l => ({
+      from: l.from, ko: !!l.ko, cleared: l.cleared || null, acuteUntil: add(l.from, ACUTE_DAYS - 1), minUntil: l.ko ? add(l.from, KO_DAYS) : null,
+      open: !l.cleared || d < l.cleared || (l.ko && days(l.from, d) < KO_DAYS)
+    }));
+  }
   function saveProtocol(st, d, o) {
     if (!INTENS.includes(o.int)) return { ok: false, err: 'intensitaet_fehlt' };
     if (typeof o.head !== 'boolean') return { ok: false, err: 'kopfsymptome_pflicht' };
@@ -2959,7 +3001,7 @@ const RPG = (() => {
     isSick, setSick, lockState, clearLock,
     dayBase, dayPlan, complete, undo, entries, xpSum,
     initSeason, skills, bossWeek, streak, comebackOpen, rivalFactor, rivalDay, rival, form,
-    hardAllowed, saveProtocol, taper,
+    hardAllowed, hardStatus, lockList, saveProtocol, taper,
     rivalSeries, branchWeeks, formDays, TESTS, testSeries, TITLES, titles, chapter
   };
 })();
@@ -3097,7 +3139,7 @@ const RPG_ICON = {
   coach: '<path d="M4 5h16v11H9l-5 4z"/>'
 };
 const RPG_LEGACY = { fight: 'Fight-Infos und Kampfplan', fortschritt: 'Fortschritt (alt)', tools: 'Tools: Timer, Uhr-Daten, Health', essen: 'Essen', journal: 'Tagebuch', profil: 'Profil, Sicherung, KI-Schlüssel' };
-let RPGX = { q: null, prot: null, busy: false, fx: null, br: null, wk: null, test: false };
+let RPGX = { q: null, prot: null, busy: false, fx: null, br: null, wk: null, test: false, clr: null };
 const RPG_LOCK = '<svg class="r-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const rpgSave0 = save; save = function () { RPQC = {}; RPDC = {}; if (typeof RPSC !== 'undefined') RPSC = {}; return rpgSave0.apply(this, arguments); };
 
@@ -3135,13 +3177,13 @@ const rpgDay = d => RPDC[d] || (RPDC[d] = RPG.dayPlan(S.rpg, rpgP, d, today()));
 /* ---------- Spielstand anlegen und alte Daten übernehmen ---------- */
 function rpgSyncSafety() {
   const st = S.rpg, f = S.fn || {};
-  for (const x of f.sick || []) if (!st.sick.some(y => y.from === x.from)) st.sick.push({ from: x.from, to: x.to || null });
+  for (const x of f.sick || []) { const y = st.sick.find(z => z.from === x.from); if (!y) st.sick.push({ from: x.from, to: x.to || null }); else if (x.to && !y.to) y.to = x.to; }
   const L0 = f.lock || {}, H = (f.lockH || []).slice();
   if (L0.sym) H.push({ k: 'sym', from: L0.sym.from, ok: L0.sym.ok });
   if (L0.ko) H.push({ k: 'ko', from: L0.ko.from, ok: L0.ko.ok });
   for (const d of Object.keys(S.log)) { const sp = ((S.log[d] || {}).fn || {}).spar; if (sp && sp.hard && !st.prot.some(p => p.d === d && p.int === 'hart')) st.prot.push({ d, int: 'hart', head: false, ko: false, chips: [], imp: 1 }); }
   try { st.noHardFrom = fnBan(); } catch (e) { }
-  for (const h of H) if (h.from && !st.locks.some(l => l.from === h.from)) st.locks.push({ from: h.from, ko: h.k === 'ko', cleared: h.ok || null });
+  for (const h of H) { if (!h.from) continue; const l = st.locks.find(z => z.from === h.from && z.ko === (h.k === 'ko')); if (!l) st.locks.push({ from: h.from, ko: h.k === 'ko', cleared: h.ok || null }); else if (h.ok && !l.cleared) l.cleared = h.ok; }
 }
 function rpgImport() {
   const st = S.rpg, t = today();
@@ -3208,7 +3250,7 @@ function rpgTopline() {
 function rpgLockChip(p) {
   const ls = RPG.lockState(S.rpg, p.d);
   const txt = p.kind === 'lock' ? p.reason : ls.spar ? ls.reason : p.locked.length ? p.locked[0].why : '';
-  return txt ? `<p class="r-chip r-lockc">${RPG_LOCK}<span>${esc(txt)}</span></p>` : '';
+  return txt ? `<button class="r-chip r-lockc r-press" data-tab="sperre" aria-label="${esc(txt)} Details zur Sperre">${RPG_LOCK}<span>${esc(txt)}</span><span class="r-chev" aria-hidden="true">›</span></button>` : '';
 }
 function rpgMainCard(p) {
   const q = p.main, dn = (S.rpg.log[p.d] || {})[q.id], rec = q.type === 'erholung';
@@ -3286,6 +3328,8 @@ function rpgMe() {
   const tt = RPG.titles(S.rpg, rpgP, today()).filter(x => x.got).pop();
   return `<main class="wrap r-view"><div class="r-top"><h1 class="r-title">${esc(S.name || 'Profil')}</h1></div>${tt ? `<p class="r-label">Titel: ${esc(tt.name)}</p>` : ''}
    <h2 class="r-h">Bereiche</h2><div class="r-list">${Object.entries(RPG_LEGACY).map(([k, v]) => `<button class="r-row r-press" data-tab="${k}"><span class="r-rowt"><b>${esc(v)}</b></span><span class="r-chev" aria-hidden="true">›</span></button>`).join('')}</div>
+   <h2 class="r-h">Gesundheit</h2><div class="r-list"><button class="r-row r-press" data-tab="sperre"><span class="r-rowt"><b>Sperren und Sicherheit</b><small>${esc(RPG.lockState(S.rpg, today()).spar ? 'Sperre aktiv' : 'Keine Sperre aktiv')}</small></span><span class="r-chev" aria-hidden="true">›</span></button>${rpgSick(today()) ? `<button class="r-row r-press" data-ract="sick|off"><span class="r-rowt"><b>Wieder gesund</b><small>Du bist krank gemeldet.</small></span></button>` : `<button class="r-row r-press" data-ract="sick|on"><span class="r-rowt"><b>Krank melden</b><small>Kein Training, Serie und Rivale pausieren.</small></span></button>`}</div>
+   ${rpgProtList()}
    <h2 class="r-h">Sicherheitsregeln</h2><section class="r-card"><p class="r-label" style="margin:0 0 8px">Lesbar, nicht änderbar. Sie gehen jeder Spielregel vor.</p>${RPG.SAFETY.map(x => `<p class="r-goal" style="margin:0 0 8px">${esc(x)}</p>`).join('')}</section>
    <h2 class="r-h">Oberfläche</h2><div class="r-list"><button class="r-row r-press" data-ract="off"><span class="r-rowt"><b>Zur bisherigen Oberfläche</b><small>Dein Fortschritt bleibt in beiden erhalten.</small></span></button></div></main>`;
 }
@@ -3666,24 +3710,163 @@ function rpgChapterSheet() {
 /* Tap auf eine Woche der Rivalen-Kurve zeigt deren Werte */
 document.addEventListener('click', e => { const h = e.target.closest && e.target.closest('[data-rwk]'); if (h && rpgOn()) { RPGX.wk = +h.dataset.rwk; rpgRerender(true); } });
 
-/* ---------- Sparring-Protokoll (Pflichtteil; Chips und Sprachnotiz folgen in Etappe 5) ---------- */
+/* ---------- Sparring-Protokoll (Etappe 5) ----------
+   Leitfaden: 1) Intensität als 3 große Knöpfe, „hart“ gesperrt mit Grund; 2) Kopfsymptome Pflicht, „ja“ sperrt sofort;
+   3) 1–2 Chips; 4) optionale Sprachnotiz. Höchstens 5 Taps, kein Freitext. */
+const RPV = { rec: null, stream: null, chunks: [], t0: 0, blob: null, url: null, tick: null, audio: null };
+const RPV_MAX = 60;
+function rpgIdb() {
+  return new Promise((ok, no) => {
+    if (!window.indexedDB) { no(new Error('kein IndexedDB')); return; }
+    const r = indexedDB.open('fightready-media', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('voice');
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+}
+async function rpgVoicePut(key, blob) { const db = await rpgIdb(); return new Promise((ok, no) => { const tx = db.transaction('voice', 'readwrite'); tx.objectStore('voice').put(blob, key); tx.oncomplete = () => ok(true); tx.onerror = () => no(tx.error); }); }
+async function rpgVoiceGet(key) { const db = await rpgIdb(); return new Promise((ok, no) => { const q = db.transaction('voice').objectStore('voice').get(key); q.onsuccess = () => ok(q.result || null); q.onerror = () => no(q.error); }); }
+function rpgVoiceStopAll() {
+  if (RPV.tick) { clearInterval(RPV.tick); RPV.tick = null; }
+  if (RPV.stream) { RPV.stream.getTracks().forEach(t => t.stop()); RPV.stream = null; }
+  if (RPV.audio) { try { RPV.audio.pause(); } catch (e) { } RPV.audio = null; }
+}
+function rpgVoiceReset() {
+  rpgVoiceStopAll();
+  if (RPV.rec && RPV.rec.state === 'recording') { RPV.rec.onstop = null; try { RPV.rec.stop(); } catch (e) { } }
+  if (RPV.url) URL.revokeObjectURL(RPV.url);
+  Object.assign(RPV, { rec: null, chunks: [], t0: 0, blob: null, url: null });
+}
+async function rpgVoiceStart() {
+  if (!navigator.mediaDevices || !window.MediaRecorder) { toast('Sprachnotizen gehen in diesem Browser nicht.'); return; }
+  try { RPV.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { toast('Kein Zugriff aufs Mikrofon. Du kannst es in den Einstellungen erlauben.'); return; }
+  const mt = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m));
+  RPV.rec = new MediaRecorder(RPV.stream, mt ? { mimeType: mt } : undefined);
+  RPV.chunks = [];
+  RPV.rec.ondataavailable = e => { if (e.data && e.data.size) RPV.chunks.push(e.data); };
+  RPV.rec.onstop = () => {
+    rpgVoiceStopAll();
+    RPV.blob = new Blob(RPV.chunks, { type: (RPV.rec && RPV.rec.mimeType) || mt || 'audio/webm' });
+    RPV.url = URL.createObjectURL(RPV.blob); RPV.rec = null;
+    rpgRerender(true);
+  };
+  RPV.rec.start(); RPV.t0 = Date.now();
+  RPV.tick = setInterval(() => {
+    const s = Math.min(RPV_MAX, Math.floor((Date.now() - RPV.t0) / 1000)), el = document.getElementById('r_vt');
+    if (el) el.textContent = RPGTimer.clock(s) + ' von 1:00';
+    if (s >= RPV_MAX) rpgVoiceStop();
+  }, 250);
+  rpgRerender(true);
+}
+function rpgVoiceStop() { if (RPV.rec && RPV.rec.state === 'recording') RPV.rec.stop(); }
+function rpgVoicePlay(src) {
+  if (RPV.audio) { try { RPV.audio.pause(); } catch (e) { } }
+  RPV.audio = new Audio(src); RPV.audio.play().catch(() => toast('Abspielen ging nicht.'));
+}
+function rpgVoiceBlock() {
+  if (RPV.rec) return `<div class="r-voice on"><span class="r-recdot" aria-hidden="true"></span><span class="r-rowt"><b>Aufnahme läuft</b><small id="r_vt">0:00 von 1:00</small></span><button class="r-pb r-press" data-rv="stop">Stopp</button></div>`;
+  if (RPV.blob) return `<div class="r-voice"><span class="r-rowt"><b>Sprachnotiz</b><small>Wird mit dem Protokoll gespeichert.</small></span><button class="r-pb r-press" data-rv="play">Anhören</button><button class="r-pb r-press" data-rv="del">Löschen</button></div>`;
+  return `<button class="r-link r-press" data-rv="rec">Sprachnotiz aufnehmen (optional, bis 1 min)</button>`;
+}
 function rpgProtSheet() {
-  if (!RPGX.prot && S.rpg.pend) RPGX.prot = { d: S.rpg.pend.d, id: S.rpg.pend.id };
+  if (!RPGX.prot && S.rpg.pend) RPGX.prot = { d: S.rpg.pend.d, id: S.rpg.pend.id, chips: [] };
   const x = RPGX.prot; if (!x) return '';
-  const hard = RPG.hardAllowed(S.rpg, x.d);
-  const b = (k, v, txt, dis) => `<button class="r-pb r-press${x[k] === v ? ' on' : ''}" data-rp="${k}|${v}" ${dis ? 'disabled' : ''}>${txt}</button>`;
+  x.chips = x.chips || [];
+  const hs = RPG.hardStatus(S.rpg, x.d);
+  const b = (k, v, txt, dis) => `<button class="r-pb r-press${x[k] === v ? ' on' : ''}" data-rp="${k}|${v}" aria-pressed="${x[k] === v}" ${dis ? 'disabled' : ''}>${txt}</button>`;
+  const chip = c => { const on = x.chips.includes(c); return `<button class="r-pb r-chipb r-press${on ? ' on' : ''}" data-rpc="${esc(c)}" aria-pressed="${on}">${esc(c)}</button>`; };
+  const warn = x.head === 'ja' ? `<p class="r-lockline" role="alert">${RPG_LOCK}<span>${x.ko === 'ja' ? 'Sperre: heute und morgen nur Erholung, mindestens 35 Tage kein Sparring, danach nur mit ärztlicher Freigabe.' : 'Sperre: heute und morgen nur Erholung, danach kein Sparring bis zur ärztlichen Freigabe.'}</span></p>` : '';
   return `<div class="r-sheetbg"><section class="r-sheet" role="dialog" aria-modal="true" aria-label="Sparring-Protokoll">
    <h2 class="r-h" style="margin-top:0">Sparring-Protokoll</h2>
-   <p class="r-label">Wie hart war es?</p><div class="r-pbs">${b('int', 'leicht', 'leicht')}${b('int', 'technisch', 'technisch')}${b('int', 'hart', hard ? 'hart' : 'hart · nächstes ab Mo', !hard)}</div>
+   <p class="r-label">Wie hart war es?</p><div class="r-pbs">${b('int', 'leicht', 'leicht')}${b('int', 'technisch', 'technisch')}${b('int', 'hart', hs.ok ? 'hart' : 'hart · ' + esc(hs.label), !hs.ok)}</div>
    <p class="r-label">Kopfschmerz, Schwindel, Übelkeit oder Benommenheit nach Treffern?</p><div class="r-pbs">${b('head', 'nein', 'Nein')}${b('head', 'ja', 'Ja')}</div>
    ${x.head === 'ja' ? `<p class="r-label">K.o. oder RSC?</p><div class="r-pbs">${b('ko', 'nein', 'Nein')}${b('ko', 'ja', 'Ja')}</div>` : ''}
-   <button class="r-btn r-hlb r-press" data-ract="psave" ${x.int && x.head && (x.head === 'nein' || x.ko) ? '' : 'disabled'}>Speichern</button></section></div>`;
+   ${warn}
+   <p class="r-label">Wie lief's? (optional)</p><div class="r-pbs">${RPG.CHIPS.map(chip).join('')}</div>
+   <div class="r-vwrap">${rpgVoiceBlock()}</div>
+   <button class="r-btn r-hlb r-press" data-ract="psave" ${x.int && x.head && (x.head === 'nein' || x.ko) && !RPV.rec ? '' : 'disabled'}>Speichern</button></section></div>`;
+}
+
+/* ---------- Sperren und Sicherheit (Etappe 5) ----------
+   Eine Sperre ist eine Spielregel: Grund in einem Satz, Zeitleiste, was erlaubt ist.
+   Aufheben nur durch ärztliche Freigabe, frühestens nach der Akutphase und der K.o.-Mindestsperre. */
+const rpgD = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) : '';
+function rpgSick(d) { return RPG.isSick(S.rpg, d); }
+function rpgClearWhy(ls, t) {
+  if (!ls.spar) return '';
+  const end = x => /\.$/.test(x) ? x : x + '.';
+  if (ls.acute) return end('Erst nach der Akutphase möglich, frühestens ab ' + rpgD(RPG.add(ls.since, RPG.ACUTE_DAYS)));
+  if (ls.minUntil && t < ls.minUntil) return end('Nach K.o. oder RSC frühestens ab ' + rpgD(ls.minUntil));
+  return '';
+}
+function rpgStep(st, title, sub) { return `<li class="r-tl ${st}"><span class="r-tld" aria-hidden="true">${st === 'done' ? '✓' : ''}</span><span class="r-rowt"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></li>`; }
+function rpgSperre() {
+  const t = today(), ls = RPG.lockState(S.rpg, t), sick = rpgSick(t), hs = RPG.hardStatus(S.rpg, t);
+  const list = RPG.lockList(S.rpg, t), cur = list.find(l => l.open);
+  let body = '';
+  if (ls.spar && cur) {
+    const acuteOver = t > cur.acuteUntil, koOver = !cur.minUntil || t >= cur.minUntil, why = rpgClearWhy(ls, t);
+    const steps = [rpgStep(acuteOver ? 'done' : 'now', 'Akutphase: nur Erholung', rpgD(cur.from) + ' bis ' + rpgD(cur.acuteUntil))];
+    if (cur.minUntil) steps.push(rpgStep(koOver ? 'done' : acuteOver ? 'now' : 'next', 'K.o.-Mindestsperre: kein Sparring', 'bis ' + rpgD(RPG.add(cur.minUntil, -1)) + ' · ' + (koOver ? 'abgelaufen' : 'noch ' + RPG.days(t, cur.minUntil) + ' Tage')));
+    steps.push(rpgStep(acuteOver && koOver ? 'now' : 'next', 'Ärztliche Freigabe', 'Erst danach wieder Sparring.'));
+    body = `<section class="r-card r-lockcard"><p class="r-lockline">${RPG_LOCK}<span>${esc(ls.reason)}</span></p>
+     <ol class="r-tll">${steps.join('')}</ol>
+     <button class="r-btn r-press" data-ract="copen" ${why ? 'disabled' : ''}>Ärztliche Freigabe eintragen</button>${why ? `<p class="r-label r-center">${esc(why)}</p>` : ''}</section>
+     <h2 class="r-h">Was du tun kannst</h2><section class="r-card">${ls.acute
+      ? '<p class="r-goal">Heute zählt Erholung: spazieren, Mobility, viel schlafen. Das zählt voll für den Wochenboss, die Serie bleibt.</p><p class="r-goal">Werden die Beschwerden stärker, geh zum Arzt.</p>'
+      : '<p class="r-goal">Training ohne Kopfkontakt ist erlaubt: Sack, Schatten, Kraft, Lauf, Nacken.</p><p class="r-goal">Im Verein nur Technik und Pratzen, kein Sparring.</p><p class="r-goal">Sperrtage zählen für den Wochenboss als erfüllt, der Rivale pausiert.</p>'}</section>`;
+  } else {
+    body = `<section class="r-card"><p class="r-title" style="font-size:var(--r-f-h)">Keine Sperre aktiv</p><p class="r-goal">${sick ? 'Du bist krank gemeldet: kein Training, Serie und Rivale pausieren.' : 'Sparring ist erlaubt.'} ${hs.ok ? 'Hartes Sparring ist diese Woche noch frei.' : hs.why === 'taper' ? 'Kein hartes Sparring mehr vor dem Kampf, nur Pratzen.' : 'Hartes Sparring hattest du diese Woche schon, das nächste ab Montag.'}</p></section>
+     <div class="r-list" style="margin-top:var(--r-gap)"><button class="r-row r-press" data-ract="rep|sym"><span class="r-rowt"><b>Kopfsymptome melden</b><small>Kopfschmerz, Schwindel, Übelkeit oder Benommenheit</small></span><span class="r-chev" aria-hidden="true">›</span></button><button class="r-row r-press" data-ract="rep|ko"><span class="r-rowt"><b>K.o. oder RSC melden</b><small>Mindestens 35 Tage Sparring-Sperre</small></span><span class="r-chev" aria-hidden="true">›</span></button></div>`;
+  }
+  const sickRow = `<h2 class="r-h">Krank</h2><div class="r-list">${sick
+    ? `<button class="r-row r-press" data-ract="sick|off"><span class="r-rowt"><b>Wieder gesund</b><small>Krank seit ${esc(rpgD((S.rpg.sick.find(x => x.from <= t && (!x.to || t <= x.to)) || {}).from))}. Steig locker wieder ein.</small></span></button>`
+    : `<button class="r-row r-press" data-ract="sick|on"><span class="r-rowt"><b>Krank melden</b><small>Fieber oder Gliederschmerzen: kein Training, Serie und Rivale pausieren, keine Strafe.</small></span></button>`}</div>`;
+  const rules = RPG.SAFETY.filter(r => /Kopf|K\.o|Sparring/.test(r)).map(r => `<p class="r-goal">${esc(r)}</p>`).join('');
+  const hist = list.map(l => `<div class="r-row"><span class="r-rowt"><b>${esc(rpgD(l.from))} · ${l.ko ? 'K.o. oder RSC' : 'Kopfsymptome'}</b><small>${l.cleared && !l.open ? 'Freigabe am ' + esc(rpgD(l.cleared)) : 'offen'}</small></span></div>`).join('')
+    + (S.rpg.sick || []).filter(x => x.from <= t).slice().reverse().map(x => `<div class="r-row"><span class="r-rowt"><b>${esc(rpgD(x.from))} · krank</b><small>${x.to ? 'bis ' + esc(rpgD(x.to)) : 'läuft'}</small></span></div>`).join('');
+  return `<main class="wrap r-view"><div class="r-top"><button class="r-back r-press" data-tab="heute">‹ Heute</button>${rpgAvatar()}</div>
+   <h1 class="r-title">Sperren und Sicherheit</h1>${body}${sickRow}
+   <h2 class="r-h">Regeln dazu</h2><section class="r-card"><p class="r-label" style="margin:0 0 8px">Gehen jeder Spielregel vor. Nicht änderbar.</p>${rules}</section>
+   ${hist ? `<h2 class="r-h">Verlauf</h2><div class="r-list">${hist}</div>` : ''}</main>`;
+}
+/* Bestätigung: ärztliche Freigabe oder Meldung */
+function rpgSafeSheet() {
+  const c = RPGX.clr; if (!c) return '';
+  if (c.k === 'ok') return `<div class="r-sheetbg"><section class="r-sheet" role="dialog" aria-modal="true" aria-label="Ärztliche Freigabe">
+   <h2 class="r-h" style="margin-top:0">Ärztliche Freigabe</h2>
+   <p class="r-goal">Trag sie nur ein, wenn ein Arzt dich nach den Beschwerden untersucht hat. Die App vertraut dir hier.</p>
+   <button class="r-pb r-chk r-press${c.yes ? ' on' : ''}" data-ract="cyes" aria-pressed="${!!c.yes}"><span class="r-box" aria-hidden="true">${c.yes ? '✓' : ''}</span>Ein Arzt hat mich untersucht und Sparring erlaubt</button>
+   <button class="r-btn r-hlb r-press" data-ract="csave" ${c.yes ? '' : 'disabled'}>Freigabe speichern</button>
+   <button class="r-link r-press" data-ract="cclose">Abbrechen</button></section></div>`;
+  const ko = c.k === 'ko';
+  return `<div class="r-sheetbg"><section class="r-sheet" role="dialog" aria-modal="true" aria-label="${ko ? 'K.o. melden' : 'Symptome melden'}">
+   <h2 class="r-h" style="margin-top:0">${ko ? 'K.o. oder RSC melden' : 'Kopfsymptome melden'}</h2>
+   <p class="r-goal">${ko ? 'Heute und morgen nur Erholung. Mindestens 35 Tage kein Sparring, danach nur mit ärztlicher Freigabe.' : 'Heute und morgen nur Erholung. Danach Training ohne Kopfkontakt, Sparring erst nach ärztlicher Freigabe.'} Serie und Wochenboss nehmen keinen Schaden.</p>
+   <button class="r-btn r-press r-lockb" data-ract="rsave">Melden</button>
+   <button class="r-link r-press" data-ract="cclose">Abbrechen</button></section></div>`;
+}
+/* Freigabe auch in der bisherigen Oberfläche eintragen */
+function rpgMirrorClear(t) {
+  const f = S.fn = S.fn || {}, L0 = f.lock || {};
+  for (const k of ['sym', 'ko']) if (L0[k] && !L0[k].ok) L0[k].ok = t;
+  for (const h of f.lockH || []) if (!h.ok) h.ok = t;
+}
+function rpgMirrorSick(t, on) {
+  const f = S.fn = S.fn || {}; f.sick = f.sick || [];
+  if (on) { if (!f.sick.some(z => z.from <= t && (!z.to || t <= z.to))) f.sick.push({ from: t, to: null }); return; }
+  const x = f.sick.find(z => !z.to); if (x) { if (x.from >= t) f.sick = f.sick.filter(z => z !== x); else x.to = RPG.add(t, -1); }
+}
+function rpgProtList() {
+  const P = (S.rpg.prot || []).filter(p => !p.imp).slice(-8).reverse();
+  if (!P.length) return '';
+  return `<h2 class="r-h">Sparring-Protokolle</h2><div class="r-list">${P.map(p => `<div class="r-row"><span class="r-rowt"><b>${esc(rpgD(p.d))} · ${esc(p.int)}</b><small>${[p.head ? (p.ko ? 'K.o. oder RSC' : 'Kopfsymptome') : 'keine Kopfsymptome', ...(p.chips || [])].map(esc).join(' · ')}</small></span>${p.voice ? `<button class="r-pb r-vplay r-press" data-rvp="${esc(p.voice)}" aria-label="Sprachnotiz anhören">▶</button>` : ''}</div>`).join('')}</div>`;
 }
 
 /* ---------- Tabs und Rahmen ---------- */
 function rpgTabs() {
   const n = document.getElementById('tabs'); n.hidden = (!!S.rpg && !S.rpg.ifThen) || view === 'rq'; n.classList.add('r-tabs');
-  const cur = { rq: 'heute', boss: 'heute', ast: 'weg' }[view] || view;
+  const cur = { rq: 'heute', boss: 'heute', ast: 'weg', sperre: 'heute' }[view] || view;
   n.innerHTML = Object.keys(RPG_TABS).map(k => `<button data-tab="${k}" class="${cur === k ? 'on' : ''}" aria-current="${cur === k ? 'page' : 'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RPG_ICON[k]}</svg>${RPG_TABS[k]}</button>`).join('');
 }
 function rpgFrame(html) {
@@ -3691,11 +3874,11 @@ function rpgFrame(html) {
   if (!document.getElementById('rpgt')) { const s = document.createElement('style'); s.id = 'rpgt'; s.textContent = rpgTokenCSS(); document.head.append(s); }
   const back = RPG_LEGACY[view] ? `<div class="wrap r-legacy"><button class="r-back r-press" data-tab="me">‹ Profil</button></div>` : '';
   setTimeout(rpgTimerLoop);
-  const sheet = RPGX.fx ? rpgFxSheet() : (rpgProtSheet() || (RPGX.test ? rpgTestSheet() : rpgChapterDue() ? rpgChapterSheet() : ''));
+  const sheet = RPGX.fx ? rpgFxSheet() : (rpgProtSheet() || rpgSafeSheet() || (RPGX.test ? rpgTestSheet() : rpgChapterDue() ? rpgChapterSheet() : ''));
   return back + html + sheet;
 }
 function rpgView(k, c) {
-  const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest, boss: rpgBoss, ast: rpgAst }[k];
+  const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest, boss: rpgBoss, ast: rpgAst, sperre: rpgSperre }[k];
   const old = { fight: fnOn() ? vFightFN : vFight, fortschritt: fnOn() ? vFortFN : vFortschritt, tools: vTools, essen: vEssen, journal: vJournal, profil: vProfil }[k];
   if (!own && !old) view = 'heute';
   return rpgFrame(own ? own() : old ? old(c) : rpgHeute());
@@ -3757,13 +3940,55 @@ function rpgClick(b, ds) {
     x.rpe = +ds.rrpe; document.querySelectorAll('[data-rrpe]').forEach(n => { const on = +n.dataset.rrpe === x.rpe; n.classList.toggle('on', on); n.setAttribute('aria-pressed', on); });
     return true;
   }
+  if (ds.rpc) {
+    const x = RPGX.prot; if (!x) return true; x.chips = x.chips || [];
+    x.chips = x.chips.includes(ds.rpc) ? x.chips.filter(c => c !== ds.rpc) : [...x.chips, ds.rpc].slice(-2);
+    rpgHaptic(RPGT.haptic.tap); rpgRerender(true); return true;
+  }
+  if (ds.rv) {
+    if (ds.rv === 'rec') rpgVoiceStart();
+    else if (ds.rv === 'stop') rpgVoiceStop();
+    else if (ds.rv === 'play' && RPV.url) rpgVoicePlay(RPV.url);
+    else if (ds.rv === 'del') { rpgVoiceReset(); rpgRerender(true); }
+    return true;
+  }
+  if (ds.rvp) {
+    rpgVoiceGet(ds.rvp).then(bl => { if (!bl) { toast('Sprachnotiz nicht gefunden.'); return; } const u = URL.createObjectURL(bl); rpgVoicePlay(u); }).catch(() => toast('Sprachnotiz nicht gefunden.'));
+    return true;
+  }
+  if (ds.ract === 'copen') { RPGX.clr = { k: 'ok', yes: false }; rpgRerender(true); return true; }
+  if (ds.ract === 'cyes') { if (RPGX.clr) RPGX.clr.yes = !RPGX.clr.yes; rpgHaptic(RPGT.haptic.tap); rpgRerender(true); return true; }
+  if (ds.ract === 'cclose') { RPGX.clr = null; rpgRerender(true); return true; }
+  if (ds.ract === 'csave') {
+    const t = today(), r = RPG.clearLock(S.rpg, t);
+    if (!r.ok) { toast(r.err === 'akutphase' ? 'In der Akutphase geht das noch nicht.' : r.err === 'ko_mindestsperre' ? 'Nach K.o. frühestens ab ' + rpgD(r.until) + '.' : 'Keine Sperre aktiv.'); RPGX.clr = null; rpgRerender(true); return true; }
+    rpgMirrorClear(t); RPGX.clr = null; save(); rpgHaptic(RPGT.haptic.success);
+    toast('Freigabe gespeichert. Sparring ist wieder erlaubt, steig locker ein.'); rpgRerender(); return true;
+  }
+  if (ds.ract && ds.ract.startsWith('rep|')) { RPGX.clr = { k: ds.ract.slice(4) }; rpgRerender(true); return true; }
+  if (ds.ract === 'rsave') {
+    const t = today(), ko = RPGX.clr && RPGX.clr.k === 'ko';
+    S.rpg.locks.push({ from: t, ko, cleared: null });
+    try { fnLockSet(ko ? 'ko' : 'sym', t); } catch (e) { }
+    RPGX.clr = null; save(); toast('Gemeldet. Heute und morgen zählt Erholung.'); rpgRerender(); return true;
+  }
+  if (ds.ract === 'sick|on' || ds.ract === 'sick|off') {
+    const t = today(), on = ds.ract === 'sick|on', r = RPG.setSick(S.rpg, t, on);
+    if (!r.ok && !on) { toast('Du bist nicht krank gemeldet.'); return true; }
+    rpgMirrorSick(t, on); save();
+    toast(on ? 'Krank gemeldet. Kein Training, keine Strafe. Gute Besserung.' : 'Schön, dass du wieder fit bist. Steig locker ein.');
+    rpgRerender(true); return true;
+  }
   if (ds.rp) {
     const [k, v] = ds.rp.split('|'); RPGX.prot[k] = v; if (k === 'head' && v === 'nein') delete RPGX.prot.ko;
     rpgHaptic(RPGT.haptic.tap); rpgRerender(true); return true;
   }
   if (ds.ract === 'psave') {
-    const x = RPGX.prot, tp = rpgTitlesGot(), r = RPG.saveProtocol(S.rpg, x.d, { int: x.int, head: x.head === 'ja', ko: x.ko === 'ja' });
-    if (!r.ok) { toast(r.err === 'hart_gesperrt' ? 'Diese Woche gab es schon ein hartes Sparring. Nächstes ab Montag.' : 'Bitte alles beantworten.'); return true; }
+    const x = RPGX.prot, tp = rpgTitlesGot(), vk = RPV.blob ? x.d + '|' + (S.rpg.prot || []).length : null;
+    const r = RPG.saveProtocol(S.rpg, x.d, { int: x.int, head: x.head === 'ja', ko: x.ko === 'ja', chips: x.chips || [], voice: vk });
+    if (!r.ok) { toast(r.err === 'hart_gesperrt' ? 'Hartes Sparring geht gerade nicht: ' + RPG.hardStatus(S.rpg, x.d).label + '.' : 'Bitte alles beantworten.'); return true; }
+    if (vk) { const bl = RPV.blob; rpgVoicePut(vk, bl).catch(() => toast('Sprachnotiz konnte nicht gespeichert werden.')); }
+    rpgVoiceReset();
     if (x.head === 'ja') { try { fnLockSet(x.ko === 'ja' ? 'ko' : 'sym', x.d); } catch (e) { } }   // bisherige Oberfläche kennt die Sperre auch
     RPGX.prot = null; S.rpg.pend = null; save();
     const nt = RPG.titles(S.rpg, rpgP, today()).filter(z => z.got && !tp.includes(z.id)).map(z => z.name);
