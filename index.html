@@ -519,6 +519,12 @@ button.r-lockc{font:inherit;font-size:var(--r-f-label);min-height:var(--r-hit-mi
 .r-lockb{background:var(--r-lock);color:#fff}
 .r-vplay{min-width:var(--r-hit-min);min-height:var(--r-hit-min);padding:0}
 .r-sheet .r-link{display:block;margin:var(--r-sp1) auto 0}
+/* ---------- Etappe 6: Einstellungen Erinnerung ---------- */
+.r-sw{width:51px;height:31px;border-radius:16px;background:var(--r-s2);position:relative;flex:none;transition:background .2s}
+.r-sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .2s}
+.r-sw.on{background:var(--r-rec,#34c759)}
+.r-sw.on::after{transform:translateX(20px)}
+@media (prefers-reduced-motion:reduce){.r-sw,.r-sw::after{transition:none}}
 
 </style>
 </head>
@@ -3329,6 +3335,7 @@ function rpgMe() {
   return `<main class="wrap r-view"><div class="r-top"><h1 class="r-title">${esc(S.name || 'Profil')}</h1></div>${tt ? `<p class="r-label">Titel: ${esc(tt.name)}</p>` : ''}
    <h2 class="r-h">Bereiche</h2><div class="r-list">${Object.entries(RPG_LEGACY).map(([k, v]) => `<button class="r-row r-press" data-tab="${k}"><span class="r-rowt"><b>${esc(v)}</b></span><span class="r-chev" aria-hidden="true">›</span></button>`).join('')}</div>
    <h2 class="r-h">Gesundheit</h2><div class="r-list"><button class="r-row r-press" data-tab="sperre"><span class="r-rowt"><b>Sperren und Sicherheit</b><small>${esc(RPG.lockState(S.rpg, today()).spar ? 'Sperre aktiv' : 'Keine Sperre aktiv')}</small></span><span class="r-chev" aria-hidden="true">›</span></button>${rpgSick(today()) ? `<button class="r-row r-press" data-ract="sick|off"><span class="r-rowt"><b>Wieder gesund</b><small>Du bist krank gemeldet.</small></span></button>` : `<button class="r-row r-press" data-ract="sick|on"><span class="r-rowt"><b>Krank melden</b><small>Kein Training, Serie und Rivale pausieren.</small></span></button>`}</div>
+   <h2 class="r-h">Erinnerung</h2><div class="r-list"><button class="r-row r-press" data-tab="notify"><span class="r-rowt"><b>Erinnerung und Sperrbildschirm</b><small>${esc(S.rpg.remUntil && S.rpg.remUntil >= today() ? 'Im Kalender bis ' + rpgD(S.rpg.remUntil) : 'Noch nicht eingerichtet')} · ${esc((S.rpg.ifThen || {}).time || '')} Uhr</small></span><span class="r-chev" aria-hidden="true">›</span></button></div>
    ${rpgProtList()}
    <h2 class="r-h">Sicherheitsregeln</h2><section class="r-card"><p class="r-label" style="margin:0 0 8px">Lesbar, nicht änderbar. Sie gehen jeder Spielregel vor.</p>${RPG.SAFETY.map(x => `<p class="r-goal" style="margin:0 0 8px">${esc(x)}</p>`).join('')}</section>
    <h2 class="r-h">Oberfläche</h2><div class="r-list"><button class="r-row r-press" data-ract="off"><span class="r-rowt"><b>Zur bisherigen Oberfläche</b><small>Dein Fortschritt bleibt in beiden erhalten.</small></span></button></div></main>`;
@@ -3399,6 +3406,7 @@ function rpgTimerLoop() {
   if (on && !RPTI) RPTI = setInterval(rpgTick, 250);
   if (!on && RPTI) { clearInterval(RPTI); RPTI = null; }
   rpgWake(on);
+  rpgNP();
 }
 function rpgTick() {
   const run = rpgRun(); if (!run || !run.on) return rpgTimerLoop();
@@ -3459,7 +3467,7 @@ function rpgTimerAct(a) {
     const reps = RPGTimer.reps(q, run, steps); S.rpg.run = null; rpgTimerLoop();
     rpgFinish(t, q.id, { reps }); return;
   }
-  save(); rpgRerender(true); rpgTimerLoop();
+  save(); rpgNP(); rpgRerender(true); rpgTimerLoop();
 }
 
 /* ---------- Abschluss: eine Sequenz (Leitfaden „Quest abgeschlossen“) ----------
@@ -3878,7 +3886,7 @@ function rpgFrame(html) {
   return back + html + sheet;
 }
 function rpgView(k, c) {
-  const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest, boss: rpgBoss, ast: rpgAst, sperre: rpgSperre }[k];
+  const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest, boss: rpgBoss, ast: rpgAst, sperre: rpgSperre, notify: rpgNotify }[k];
   const old = { fight: fnOn() ? vFightFN : vFight, fortschritt: fnOn() ? vFortFN : vFortschritt, tools: vTools, essen: vEssen, journal: vJournal, profil: vProfil }[k];
   if (!own && !old) view = 'heute';
   return rpgFrame(own ? own() : old ? old(c) : rpgHeute());
@@ -3896,6 +3904,7 @@ function rpgComplete(d, id, o) {
 function rpgClick(b, ds) {
   if (ds.ract === 'on') { rpgEnable(); rpgRerender(); return true; }
   if (!rpgOn()) return false;
+  if (rpgNotifyClick(ds)) return true;
   if (ds.ract === 'off') { rpgDisable(); rpgOffFrame(); rpgRerender(); return true; }
   if (ds.ract === 'onb') {
     const time = (document.getElementById('r_time') || {}).value || '16:45', text = ((document.getElementById('r_if') || {}).value || '').trim();
@@ -4006,6 +4015,188 @@ function rpgClick(b, ds) {
     if (n) n.classList.toggle('mini', y > 60 && y > y0);
     y0 = y;
   }, { passive: true });
+})();
+
+/* ---------- Etappe 6: Außerhalb der App ----------
+   Eine Web-App hat auf dem iPhone keine Widgets, keine Live Activity und keine Steuerelemente.
+   Was geht, ist hier gebaut:
+   1) Erinnerung: höchstens eine pro Trainingstag, zur Wenn-Dann-Zeit, mit der Quest des Tages, über den Kalender.
+   2) Sperrbildschirm während der Einheit: „Jetzt läuft“-Anzeige mit Phase, Restzeit-Balken, Start/Pause/Weiter.
+   3) Zahl am App-Symbol: wie viele Felder dem Wochenboss noch fehlen. */
+const RPN = { el: null, url: null, sig: '', wired: false };
+const RPN_LATEST = '20:59';                       // nie nach 21 Uhr
+
+/* ----- 1) Erinnerungen als Kalender-Termine ----- */
+const RPN_TPL = [
+  (q, m) => `${q} wartet: ${m}`,
+  (q, m) => `Heute ${q}, ${m}. Anfangen reicht, der Rest kommt.`,
+  (q, m) => `${q} steht an: ${m}. Der Wochenboss wartet.`,
+  (q, m) => `Jetzt ist dein Zeitpunkt: ${q}, ${m}.`
+];
+function rpgRemText(p, i) {
+  if (p.kind === 'lock') return 'Heute zählt Erholung.';
+  const q = p.main, name = q.title || RPG.NAME[q.type], m = [rpgDur(q.mins), '+' + q.xp + ' XP'].filter(Boolean).join(', ');
+  return RPN_TPL[i % RPN_TPL.length](name, m);
+}
+/* Tage für die nächsten 4 Wochen; eine laufende Krankmeldung gilt dafür als heute beendet */
+function rpgRemDays(from, n) {
+  const t = today(), st = Object.assign({}, S.rpg, { sick: (S.rpg.sick || []).map(x => x.to ? x : { from: x.from, to: t }) });
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const d = RPG.add(from, i);
+    if (d >= S.rpg.fight) break;
+    const p = RPG.dayPlan(st, rpgP, d, t);
+    if (p.kind === 'rest') continue;                 // Ruhetag: keine Meldung
+    out.push({ d, p });
+  }
+  return out;
+}
+function rpgRemFrom() {
+  const t = today(), time = (S.rpg.ifThen || {}).time || '16:45', now = new Date();
+  const hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  const doneToday = !!(S.rpg.log[t] || {})[rpgDay(t).main.id];
+  let d = hm < time && !doneToday ? t : RPG.add(t, 1);
+  if (S.rpg.remUntil && S.rpg.remUntil >= d) d = RPG.add(S.rpg.remUntil, 1);   // keine doppelten Termine
+  return d;
+}
+function rpgIcs(days) {
+  const time = (S.rpg.ifThen || {}).time || '16:45', it = (S.rpg.ifThen || {}).text || '';
+  const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const esc2 = s => String(s).replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const ev = days.flatMap(({ d, p }, i) => {
+    const ds = d.replace(/-/g, ''), sum = rpgRemText(p, i);
+    return ['BEGIN:VEVENT', 'UID:fightready-quest-' + ds + '@fightready', 'DTSTAMP:' + now, 'DTSTART:' + ds + 'T' + time.replace(':', '') + '00', 'DURATION:PT10M',
+      'SUMMARY:' + esc2(sum), 'DESCRIPTION:' + esc2((it ? it + '\n' : '') + 'Öffne FIGHT READY und tippe auf Start.'), 'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc2(sum), 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'];
+  });
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FIGHT READY//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:FIGHT READY', ...ev, 'END:VCALENDAR'].join('\r\n') + '\r\n';
+}
+function rpgRemExport() {
+  const days = rpgRemDays(rpgRemFrom(), 28);
+  if (!days.length) { toast('Keine Trainingstage mehr bis zur Fight Night.'); return; }
+  const data = rpgIcs(days), last = days[days.length - 1].d;
+  const fin = () => { S.rpg.remUntil = last; save(); rpgRerender(true); toast('Datei erstellt. Öffne sie und tippe auf „Alle hinzufügen“.'); };
+  try {
+    if (dl && dl.save) { dl.save({ filename: 'fightready-erinnerungen.ics', data }).then(fin).catch(e => { if (!e || e.code !== 'declined') toast('Speichern ging nicht.'); }); return; }
+  } catch (e) { }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'text/calendar' })); a.download = 'fightready-erinnerungen.ics';
+  document.body.append(a); a.click(); a.style.display = 'none'; fin();
+}
+
+/* ----- 2) Sperrbildschirm während der Einheit (statt Live Activity) -----
+   Eine stille Tonspur hält die „Jetzt läuft“-Anzeige wach; Phase, Restzeit und Knöpfe kommen über die Media Session. */
+function rpgSilent() {
+  if (RPN.url) return RPN.url;
+  const rate = 8000, n = rate * 10, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44);
+  return (RPN.url = URL.createObjectURL(new Blob([b], { type: 'audio/wav' })));
+}
+const rpgNpOk = () => S.rpg && S.rpg.np !== false && 'mediaSession' in navigator;
+function rpgNpWire() {
+  if (RPN.wired || !rpgNpOk()) return; RPN.wired = true;
+  const act = a => () => { const r = rpgRun(); if (!r) return; RPGX.q = r.id; rpgTimerAct(a); };
+  const H = { play: act('go'), pause: act('pause'), nexttrack: () => { const r = rpgRun(); if (!r) return; const q = rpgQ(r.id), s = q && rpgSteps(q, r.d)[r.i]; RPGX.q = r.id; rpgTimerAct(s && s.sec == null && s.k === 'work' ? 'set' : 'skip'); } };
+  for (const [k, f] of Object.entries(H)) { try { navigator.mediaSession.setActionHandler(k, f); } catch (e) { } }
+}
+function rpgNpStop() {
+  if (RPN.el) { try { RPN.el.pause(); } catch (e) { } }
+  if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; } catch (e) { } }
+  RPN.sig = '';
+}
+function rpgNP() {
+  const run = rpgRun();
+  if (!rpgNpOk() || !run || run.fin || (!run.on && !run.acc && !run.i && !run.work)) { rpgNpStop(); return; }
+  const q = rpgQ(run.id); if (!q) { rpgNpStop(); return; }
+  rpgNpWire();
+  const steps = rpgSteps(q, run.d), now = Date.now(), s = steps[run.i]; if (!s) return;
+  if (!RPN.el) { RPN.el = new Audio(rpgSilent()); RPN.el.loop = true; RPN.el.setAttribute('playsinline', ''); }
+  if (run.on && RPN.el.paused) RPN.el.play().catch(() => { });
+  if (!run.on && !RPN.el.paused) RPN.el.pause();
+  const ms = navigator.mediaSession, l = RPGTimer.left(run, steps, now), nx = steps[run.i + 1];
+  const sig = run.i + '|' + run.on;
+  if (sig !== RPN.sig) {
+    RPN.sig = sig;
+    try {
+      ms.metadata = new MediaMetadata({
+        title: rpgPhase(s, run) + (s.sec == null ? ' · ' + s.say : ''),
+        artist: (q.title || RPG.NAME[q.type]) + (nx ? ' · danach ' + rpgPhase(nx) : ' · letzte Phase'),
+        album: 'FIGHT READY',
+        artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }]
+      });
+    } catch (e) { }
+  }
+  try { ms.playbackState = run.on ? 'playing' : 'paused'; } catch (e) { }
+  try { if (s.sec != null && l != null) ms.setPositionState({ duration: s.sec, playbackRate: 1, position: Math.max(0, Math.min(s.sec, s.sec - l)) }); else ms.setPositionState(); } catch (e) { }
+}
+
+/* ----- 3) Zahl am App-Symbol ----- */
+const rpgBadgeOk = () => 'setAppBadge' in navigator && 'Notification' in window;
+function rpgBadgeN() {
+  const t = today(); if (t < S.rpg.start || t >= S.rpg.fight) return 0;
+  const b = RPG.bossWeek(S.rpg, rpgP, RPG.mon(t), t);
+  return b.defeated || b.lost ? 0 : b.need;
+}
+/* ersetzt die bisherige Fassung: in der neuen Oberfläche zählt der Wochenboss */
+function updateBadge() {
+  if (!S || !rpgBadgeOk() || Notification.permission !== 'granted') return;
+  let n = 0;
+  try { n = rpgOn() ? rpgBadgeN() : openCount(S.log[today()] || { done: {} }); } catch (e) { n = 0; }
+  (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => { });
+}
+
+/* ----- Einstellungsseite ----- */
+function rpgNotify() {
+  const it = S.rpg.ifThen || { time: '16:45', text: '' }, t = today(), until = S.rpg.remUntil;
+  const next = rpgRemDays(rpgRemFrom(), 28), wd = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  const sample = next[0] ? rpgD(next[0].d) + ': „' + rpgRemText(next[0].p, 0) + '“' : '';
+  const status = until && until >= t ? `Im Kalender bis ${rpgD(until).replace(/\.$/, '')}.${RPG.days(t, until) <= 3 ? ' Bald ablaufend: neue Termine erstellen.' : ''}` : 'Noch keine Erinnerungen im Kalender.';
+  const perm = rpgBadgeOk() ? Notification.permission : 'na';
+  const badge = perm === 'na' ? '<p class="r-goal">Geht nur, wenn FIGHT READY als App auf dem Home-Bildschirm liegt (Teilen → „Zum Home-Bildschirm“).</p>'
+    : perm === 'granted' ? `<p class="r-goal">Aktiv. Gerade: ${rpgBadgeN() ? rpgBadgeN() + ' ' + (rpgBadgeN() === 1 ? 'Feld fehlt' : 'Felder fehlen') + ' dem Wochenboss.' : 'Wochenboss erledigt, keine Zahl.'}</p>`
+    : perm === 'denied' ? '<p class="r-goal">Blockiert. Erlauben kannst du es in den iPhone-Einstellungen → Mitteilungen → FIGHT READY.</p>'
+    : '<button class="r-btn r-press" data-ract="nbadge">Zahl am App-Symbol einschalten</button>';
+  return `<main class="wrap r-view"><div class="r-top"><button class="r-back r-press" data-tab="me">‹ Profil</button></div>
+   <h1 class="r-title">Erinnerung und Sperrbildschirm</h1>
+   <h2 class="r-h">Erinnerung</h2><section class="r-card">
+    <p class="r-goal">Höchstens eine Meldung pro Trainingstag, zu deiner Wenn-Dann-Zeit, mit der Quest des Tages. Ruhetage bleiben still.</p>
+    <label class="r-lab" for="r_ntime">Uhrzeit</label><input class="r-in" id="r_ntime" type="time" max="${RPN_LATEST}" value="${esc(it.time)}">
+    <label class="r-lab" for="r_nif">Dein Wenn-Dann-Satz</label><textarea class="r-in" id="r_nif" rows="3" maxlength="160">${esc(it.text)}</textarea>
+    <button class="r-btn r-btn2 r-press" data-ract="nsave" style="margin-top:var(--r-sp2)">Uhrzeit und Satz speichern</button>
+    <p class="r-label" style="margin-top:var(--r-gap)">${esc(status)}</p>
+    ${sample ? `<p class="r-goal">Erste Meldung: ${esc(sample)}</p>` : ''}
+    <button class="r-btn r-hlb r-press" data-ract="nics" style="margin-top:var(--r-sp2)">Erinnerungen für 4 Wochen in den Kalender</button>
+    <details class="r-plan"><summary>So geht's und was der Kalender nicht weiß</summary>
+     <p class="r-goal">Datei öffnen, „Alle hinzufügen“ tippen. Nach 4 Wochen hier neue Termine erstellen; schon vorhandene Tage werden nicht doppelt angelegt.</p>
+     <p class="r-goal">Der Kalender weiß nicht, ob du schon trainiert hast, und kennt keine Sperre, die erst später dazukommt. Neue Uhrzeit? Alte Termine im Kalender „FIGHT READY“ löschen und neu erstellen.</p>
+     <p class="r-goal">Ohne Kalender: App „Kurzbefehle“ → Automation → „+“ → Tageszeit ${esc(it.time)}, Wochentage ${[...new Set(next.slice(0, 7).map(x => wd[new Date(x.d + 'T12:00:00').getDay()]))].join(', ')} → „Sofort ausführen“ → Aktion „Mitteilung anzeigen“.</p></details>
+   </section>
+   <h2 class="r-h">Sperrbildschirm während der Einheit</h2><div class="r-list">
+    <button class="r-row r-press" data-ract="nnp" role="switch" aria-checked="${S.rpg.np !== false}"><span class="r-rowt"><b>Phase und Restzeit anzeigen</b><small>Wie bei Musik: Runde, Restzeit-Balken, Start/Pause und Weiter direkt auf dem Sperrbildschirm. Spielt eine stille Tonspur ab, Musik aus anderen Apps kann dabei pausieren.</small></span><span class="r-sw${S.rpg.np !== false ? ' on' : ''}" aria-hidden="true"></span></button></div>
+   <h2 class="r-h">Zahl am App-Symbol</h2><section class="r-card"><p class="r-goal">Zeigt, wie viele Felder dem Wochenboss noch fehlen. Aktualisiert sich, sobald du die App öffnest.</p>${badge}</section>
+   <h2 class="r-h">Widget und Seitentaste</h2><section class="r-card"><p class="r-goal">Widgets, Live Activity und die Aktionstaste gibt es auf dem iPhone nur für echte Apps aus dem App Store. Als Ersatz: FIGHT READY ins Dock legen, die Zahl am App-Symbol und die Sperrbildschirm-Anzeige oben.</p></section></main>`;
+}
+function rpgNotifyClick(ds) {
+  if (ds.ract === 'nsave') {
+    let time = (document.getElementById('r_ntime') || {}).value || '16:45';
+    const text = ((document.getElementById('r_nif') || {}).value || '').trim();
+    if (time > RPN_LATEST) { time = RPN_LATEST; toast('Erinnerungen kommen nie nach 21 Uhr. Uhrzeit auf 20:59 gesetzt.'); }
+    else toast('Gespeichert.' + (S.rpg.remUntil && S.rpg.remUntil >= today() ? ' Für die neue Uhrzeit die Termine neu erstellen.' : ''));
+    S.rpg.ifThen = { time, text: text || 'Wenn ich nach der Arbeit heimkomme, dann starte ich die Quest.' };
+    save(); rpgRerender(true); return true;
+  }
+  if (ds.ract === 'nics') { rpgRemExport(); return true; }
+  if (ds.ract === 'nnp') { S.rpg.np = S.rpg.np === false; if (!S.rpg.np) rpgNpStop(); else rpgNP(); save(); rpgRerender(true); return true; }
+  if (ds.ract === 'nbadge') {
+    try { Notification.requestPermission().then(() => { updateBadge(); rpgRerender(true); }).catch(() => { }); } catch (e) { }
+    return true;
+  }
+  return false;
+}
+/* App-Start: läuft heute eine Einheit, direkt zurück in die Quest */
+(function rpgResume() {
+  try { if (S && S.ui === 'rpg' && S.rpg) { const r = rpgRun(); if (r && !r.fin && rpgQ(r.id) && !(S.rpg.log[r.d] || {})[r.id]) { RPGX.q = r.id; view = 'rq'; } } } catch (e) { }
 })();
 
 /* ---------- Ereignisse ---------- */
