@@ -2625,14 +2625,14 @@ const RPG = (() => {
 
   /* ---------- Konstanten (Spielregeln) ---------- */
   const BRANCHES = ['sack', 'schatten', 'kraft', 'lauf', 'nacken'];
-  const TYPES = [...BRANCHES, 'verein', 'erholung'];
+  const TYPES = [...BRANCHES, 'verein', 'rumpf', 'erholung'];          // rumpf: tägliche 10 min Rumpf/Rücken/Hüfte, ohne Skillast
   const UNIT = { sack: 'Runden', schatten: 'Runden', kraft: 'Sätze', lauf: 'km', nacken: 'Sätze' };
   const UNIT1 = { sack: 'Runde', schatten: 'Runde', kraft: 'Satz', lauf: 'km', nacken: 'Satz' };
-  const NAME = { sack: 'Sack', schatten: 'Schatten', kraft: 'Kraft', lauf: 'Lauf', nacken: 'Nacken', verein: 'Verein', erholung: 'Erholung' };
+  const NAME = { sack: 'Sack', schatten: 'Schatten', kraft: 'Kraft', lauf: 'Lauf', nacken: 'Nacken', verein: 'Verein', rumpf: 'Rumpf', erholung: 'Erholung' };
   const XP = Object.freeze({ main: 120, side: 30, comeback: 30 });
   const MAX_SIDE = 2;            // Regel 1: 1 Hauptquest + höchstens 2 Nebenquests
   const BOSS_NEED = 4;           // Regel 4: 4 von 7 Tagen
-  const PRIO = { verein: 0, kraft: 1, sack: 2, lauf: 3, schatten: 4, nacken: 5 };
+  const PRIO = { verein: 0, kraft: 1, sack: 2, lauf: 3, schatten: 4, nacken: 5, rumpf: 6 };
   const LEVEL_FR = [0.15, 0.35, 0.60, 1];   // Regel 3: Anteil der Schwelle für Stufe 5
   const PLAN_SHARE = 0.85;       // Stufe 5 bei ca. 85 % Planerfüllung bis zur Fight Night
   const START_BONUS = 0.15;      // Balken starten bei 15 % (Leitfaden: 10–20 %)
@@ -3042,7 +3042,7 @@ if (typeof module !== 'undefined') module.exports = RPG;
    Keine DOM-Zugriffe, damit alles mit node getestet werden kann. Zeiten in Millisekunden (now = Date.now()). */
 const RPGTimer = (() => {
   'use strict';
-  const REST = Object.freeze({ round: 60, main: 150, set: 75, neck: 45, run: 60 });
+  const REST = Object.freeze({ round: 60, main: 150, set: 75, neck: 45, run: 60, core: 20 });
 
   /* ---------- Texte ---------- */
   const clean = s => String(s || '').replace(/^Schatten:\s*/, '').split(' · ')[0].trim();
@@ -3085,6 +3085,16 @@ const RPGTimer = (() => {
         for (let s = 1; s <= p.n; s++) {
           if (steps.length && steps[steps.length - 1].k === 'work') rest(REST.neck, p.t + ', Satz ' + s + '/' + p.n + '.');
           work({ sec: null, title: p.t, n: s, of: p.n, say: sentence(p.rep.split(/[,(]/)[0]) });
+        }
+      });
+    } else if (q.type === 'rumpf') {
+      /* „10 min: Dead Bug 2 × 10, Side-Plank 2 × 30 s, …“ -> Sätze zum Abhaken, Halteübungen mit Zeit */
+      const items = lines.join(', ').replace(/^\s*\d+\s*min:\s*/, '').split(/,\s*/).map(x => x.match(/^(.*?)\s+(\d+)\s*×\s*(.+)$/)).filter(Boolean);
+      items.forEach(m => {
+        const t = m[1].trim(), n = +m[2], rep = m[3].trim(), sec = (rep.match(/^(\d+)\s*s\b/) || [])[1];
+        for (let s = 1; s <= n; s++) {
+          if (steps.length && steps[steps.length - 1].k === 'work') rest(REST.core, t + ', Satz ' + s + '/' + n + '.');
+          work({ sec: sec ? +sec : null, title: t, n: s, of: n, say: sec ? sec + ' s halten, ruhig atmen.' : sentence(rep.replace(/^(\d+)/, '$1 Wdh.')) });
         }
       });
     } else if (q.type === 'lauf') {
@@ -3183,7 +3193,10 @@ function rpgP(d) {
   RPGRAW = 1;
   try { raw = fnQx(d) || []; } catch (e) { raw = []; } finally { RPGRAW = 0; }
   const out = [];
+  const units = raw.filter(q => !q.off && q.sec === 'unit').length;
   for (const q of raw) {
+    /* Rumpf/Rücken/Hüfte (10 min, im Plan „täglich“) nur an Trainingstagen, damit Ruhetage Ruhetage bleiben */
+    if (q.id === 'rumpf' && units) { out.push({ id: 'rumpf', type: 'rumpf', vol: 0, mins: 10, title: 'Rumpf, Rücken, Hüfte', goal: 'Locker, 10 min. Schützt den unteren Rücken.', ref: q }); continue; }
     if (q.off || q.sec !== 'unit') continue;
     const base = { id: q.id, mins: q.mins || 0, title: q.t, goal: q.kr || '', ref: q };
     if (q.id === 'mo') {
