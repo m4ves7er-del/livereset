@@ -550,6 +550,107 @@ button.r-lockc{font:inherit;font-size:var(--r-f-label);min-height:var(--r-hit-mi
 .r-wdays .r-pb{padding:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .r-wdays small{font-size:10px;font-weight:500}
 .r-file{display:flex;align-items:center;justify-content:center;cursor:pointer}
+/* ---------- Modernes Erscheinungsbild (Redesign) ---------- */
+:root[data-ui=rpg] .pt,:root[data-ui=rpg] .float,:root[data-ui=rpg] .loot,:root[data-ui=rpg] .cele{display:none!important}
+:root[data-ui=rpg] .r-title,:root[data-ui=rpg] .r-num,.r-bname,.r-mel b{font-family:"Archivo",ui-rounded,-apple-system,system-ui,sans-serif;font-stretch:112%}
+:root[data-ui=rpg] .r-title{font-weight:800;letter-spacing:-.01em}
+.r-num{font-weight:850}
+.r-card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%),var(--r-s1);border:1px solid rgba(255,255,255,.06);border-radius:28px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.25)}
+.r-ic{width:1.1em;height:1.1em;vertical-align:-.18em}
+/* Ringe */
+.r-ring{position:relative;display:inline-grid;place-items:center;flex:none}
+.r-ring svg{position:absolute;inset:0;width:100%;height:100%}
+.r-ring circle{fill:none}
+.r-rbg{stroke:rgba(255,255,255,.08)}
+.r-rfg{stroke:var(--r-tx2);stroke-linecap:round;transition:stroke-dashoffset var(--r-t-bar) cubic-bezier(.2,.8,.2,1)}
+.r-lvr .r-rfg,.r-dayr .r-rfg,.r-seas .r-rfg,.r-skr.hl .r-rfg{stroke:var(--r-hl)}
+.r-rin{position:relative;display:grid;place-items:center;text-align:center;line-height:1.05}
+.r-rin small{font-size:var(--r-f-label);color:var(--r-tx2);font-weight:600}
+/* Kopfzeile: Profil mit Level-Ring, Serie */
+.r-top2{gap:var(--r-sp3)}
+.r-me{display:flex;align-items:center;gap:var(--r-sp2);border:0;background:none;color:var(--r-tx);padding:0;text-align:left;min-width:0}
+.r-me .r-rin b{font-size:18px;font-weight:800}
+.r-me .r-rin{width:40px;height:40px;border-radius:50%;background:var(--r-s2)}
+.r-mel{display:grid;gap:1px;min-width:0}
+.r-mel b{font-size:var(--r-f-text);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-mel small{font-size:var(--r-f-label);color:var(--r-tx2)}
+.r-flame{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:var(--r-s2);color:var(--r-tx2);font-weight:800;font-size:var(--r-f-text)}
+.r-flame .r-ic{width:20px;height:20px}
+.r-flame.on{color:var(--r-tx);border:1px solid rgba(212,255,58,.35)}
+.r-flame.on .r-ic{color:var(--r-hl);fill:rgba(212,255,58,.18)}
+.r-date{margin-top:var(--r-sp2)}
+/* Hero-Quest */
+.r-hero2{position:relative;overflow:hidden;padding:22px 22px 20px;min-height:200px;background:radial-gradient(120% 90% at 100% 0%,rgba(212,255,58,.10),rgba(212,255,58,0) 55%),linear-gradient(180deg,#1C1F25,#15171B)}
+.r-hero2.r-rec{background:radial-gradient(120% 90% at 100% 0%,rgba(90,176,255,.14),rgba(90,176,255,0) 55%),linear-gradient(180deg,#1A1E25,#15171B)}
+.r-hero2.r-done{background:radial-gradient(120% 90% at 100% 0%,rgba(61,220,132,.13),rgba(61,220,132,0) 55%),linear-gradient(180deg,#1A201D,#15171B)}
+.r-glyph{position:absolute;right:-26px;bottom:-30px;width:190px;height:190px;color:rgba(255,255,255,.055);stroke-width:1.3;pointer-events:none}
+.r-hrow{display:flex;justify-content:space-between;align-items:center;gap:var(--r-sp2);position:relative}
+.r-hero2 .r-title{font-size:calc(var(--r-f-title) * 1.15);position:relative;max-width:85%}
+.r-sub{position:relative;margin:6px 0 0;color:var(--r-tx2);font-size:var(--r-f-text);max-width:90%}
+.r-tags{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--r-sp3)}
+.r-tags span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);font-size:var(--r-f-label);font-weight:600}
+.r-hero2 .r-goal{position:relative;color:#C9CDD3}
+.r-dayr .r-rin small{color:var(--r-tx);font-size:12px}
+.r-h2{margin-top:var(--r-sp3)}
+/* Wochenboss als Charakter */
+.r-boss{display:block;width:100%;text-align:left;color:var(--r-tx)}
+.r-bname{margin:2px 0 0;font-size:22px;font-weight:850;line-height:1.1}
+.r-taunt{margin:var(--r-sp2) 0 0;color:#C9CDD3;font-style:italic;font-size:15px}
+.r-hp4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:var(--r-sp3)}
+.r-hp4 i{height:10px;border-radius:5px;background:rgba(255,255,255,.08)}
+.r-hp4 i.on{background:linear-gradient(90deg,#F2F3F5,#C9CDD3)}
+.r-bmsg{margin-top:6px}
+.r-boss.ko .r-bname{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--r-ok)}
+.r-boss.ko .r-bmsg{color:var(--r-ok);font-weight:700}
+/* Kacheln */
+.r-bento{display:grid;grid-template-columns:1fr 1fr;gap:var(--r-gap)}
+.r-tile{margin-top:var(--r-gap);padding:16px;display:grid;gap:2px;align-content:start}
+.r-tnum{font-size:40px;margin:6px 0 0}
+.r-tsub{font-size:12px;color:var(--r-tx2);margin-top:6px}
+.r-flc{color:var(--r-hl)}
+/* Weg */
+.r-wegh{display:flex;align-items:center;gap:var(--r-sp3)}
+.r-seas .r-rin b{font-size:40px}
+.r-skgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--r-gap);margin-top:var(--r-gap)}
+.r-skt{display:grid;justify-items:start;gap:var(--r-sp2);padding:16px;border-radius:24px;border:1px solid rgba(255,255,255,.06);background:var(--r-s1);color:var(--r-tx);text-align:left;font-size:var(--r-f-text)}
+.r-skt.top{outline:none;border-color:rgba(212,255,58,.45)}
+.r-skr .r-rin b{font-family:"Archivo",ui-rounded,system-ui,sans-serif;font-size:22px;font-weight:850}
+.r-map{list-style:none;margin:0;padding:0;position:relative}
+.r-node{position:relative;display:flex;gap:var(--r-sp3);padding:0 0 18px}
+.r-node:last-child{padding-bottom:0}
+.r-node:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:rgba(255,255,255,.08)}
+.r-node.done:not(:last-child)::before{background:var(--r-ok)}
+.r-dot{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--r-s2);color:var(--r-tx2)}
+.r-node.done .r-dot{background:var(--r-ok);color:var(--r-bg)}
+.r-node.now .r-dot{background:var(--r-tx);color:var(--r-bg);box-shadow:0 0 0 5px rgba(212,255,58,.22)}
+.r-node.next .r-rowt b{color:var(--r-tx2)}
+.r-here{color:var(--r-hl)!important;font-weight:700}
+.r-ms{font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.07);justify-self:start;margin-top:4px}
+.r-ms.fight{background:var(--r-tx);color:var(--r-bg)}
+.r-ms.taper{color:var(--r-rec);background:rgba(90,176,255,.12)}
+.r-medals{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--r-sp2);margin-top:var(--r-gap)}
+.r-medal{display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 8px;border-radius:20px;background:var(--r-s1);border:1px solid rgba(255,255,255,.06)}
+.r-medal b{font-size:14px}
+.r-medal small{font-size:11px;color:var(--r-tx2);line-height:1.25}
+.r-mic{width:34px;height:34px;color:rgba(255,255,255,.2)}
+.r-medal.got{border-color:rgba(61,220,132,.4);background:linear-gradient(180deg,rgba(61,220,132,.10),rgba(61,220,132,0)),var(--r-s1)}
+.r-medal.got .r-mic{color:var(--r-ok)}
+/* Timer mit Ring */
+.r-tw{position:relative;width:min(54vw,212px);aspect-ratio:1;margin:var(--r-sp2) auto;display:grid;place-items:center}
+.r-tring{position:absolute;inset:0;width:100%;height:100%}
+.r-tring circle{fill:none}
+.r-tring .r-rfg{stroke:var(--r-tx);transition:stroke-dashoffset .25s linear}
+.r-work .r-tring .r-rfg{stroke:var(--r-hl)}
+.r-rest .r-tring .r-rfg{stroke:var(--r-rec)}
+.r-fin .r-tring .r-rfg{stroke:var(--r-ok)}
+.r-tw .r-timer{font-size:calc(var(--r-f-timer) * .64);margin:0}
+.r-qv .r-title{font-size:calc(var(--r-f-title) * .92)}
+.r-qv .r-tmr{margin-top:var(--r-sp2)}
+/* Spielerlevel im Abschluss */
+.r-plv{display:flex;align-items:center;gap:var(--r-sp2);margin-top:var(--r-sp2);padding:10px 12px;border-radius:18px;background:var(--r-s2)}
+.r-plv .r-rin b{font-family:"Archivo",ui-rounded,system-ui,sans-serif;font-size:16px;font-weight:850}
+.r-plv.up{border:1px solid rgba(212,255,58,.45)}
+@media (prefers-reduced-motion:reduce){.r-rfg,.r-tring .r-rfg{transition:none}}
 
 </style>
 </head>
@@ -3283,27 +3384,10 @@ function rpgAvatar() {
   const n = (S.name || 'H').trim()[0].toUpperCase();
   return `<button class="r-av r-press" data-tab="me" aria-label="Profil und Einstellungen">${esc(n)}</button>`;
 }
-function rpgTopline() {
-  const t = today(), st = RPG.streak(S.rpg, rpgP, t), dd = RPG.days(t, S.rpg.fight), fd = rpgFightDay();
-  const date = new Date(t + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
-  const parts = [date];
-  if (!fd) parts.push(st.n === 1 ? '1 Woche in Folge' : st.n + ' Wochen in Folge');
-  parts.push(fd ? 'Heute ist Fight Night' : dd > 0 ? 'Fight Night in ' + dd + ' Tagen' : dd === 0 ? 'Fight Night' : 'Neue Saison planen');
-  return `<div class="r-top"><p class="r-label">${parts.map(esc).join(' · ')}</p>${rpgAvatar()}</div>`;
-}
 function rpgLockChip(p) {
   const ls = RPG.lockState(S.rpg, p.d);
   const txt = p.kind === 'lock' ? p.reason : ls.spar ? ls.reason : p.locked.length ? p.locked[0].why : '';
   return txt ? `<button class="r-chip r-lockc r-press" data-tab="sperre" aria-label="${esc(txt)} Details zur Sperre">${RPG_LOCK}<span>${esc(txt)}</span><span class="r-chev" aria-hidden="true">›</span></button>` : '';
-}
-function rpgMainCard(p) {
-  const q = p.main, dn = (S.rpg.log[p.d] || {})[q.id], rec = q.type === 'erholung';
-  const goal = rec ? (p.kind === 'rest' ? 'Ruhetag zählt für den Wochenboss. Spazieren, Mobility, früh schlafen.' : 'Heute zählt Erholung: spazieren, Mobility, viel schlafen. Zählt voll für den Wochenboss.') : (q.goal || '');
-  return `<section class="r-card r-main${rec ? ' r-rec' : ''}${dn ? ' r-done' : ''}" aria-label="Hauptquest">
-   <p class="r-label">${dn ? '✓ Erledigt' : rec ? 'Heute' : 'Hauptquest'}</p>
-   <h1 class="r-title">${esc(q.title || RPG.NAME[q.type])}</h1>
-   <p class="r-meta">${[rpgDur(q.mins), rpgFightDay() ? '' : '+' + q.xp + ' XP'].filter(Boolean).map(esc).join(' · ')}</p>
-   ${goal ? `<p class="r-goal">${esc(goal)}</p>` : ''}</section>`;
 }
 function rpgLockedRows(p) {
   return p.locked.map(q => `<div class="r-row r-lockrow"><span class="r-ico">${RPG_LOCK}</span><span class="r-rowt"><b>${esc(q.title || RPG.NAME[q.type])}</b><small>${esc(q.why)}</small></span></div>`).join('');
@@ -3318,17 +3402,6 @@ function rpgSideRows(p) {
      <span class="r-box" aria-hidden="true">${dn ? '✓' : ''}</span>
      <span class="r-rowt"><b>${esc(q.comeback ? q.title : (q.title || RPG.NAME[q.type]))}</b><small>${[live ? 'Timer läuft' : '', rpgDur(q.mins), rpgFightDay() ? '' : '+' + q.xp + ' XP', q.comeback ? 'rettet deine Serie' : ''].filter(Boolean).map(esc).join(' · ')}</small></span></button>${tm ? `<button class="r-sq r-press" data-rq="${esc(q.id)}" aria-label="Timer für ${esc(q.title || RPG.NAME[q.type])}">›</button>` : ''}</div>`;
   }).join('');
-}
-function rpgBossBar() {
-  const t = today(), b = RPG.bossWeek(S.rpg, rpgP, RPG.mon(t), t), fd = rpgFightDay();
-  const WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-  const cell = (f, i) => {
-    const cls = { done: 'ok', rest: 'rec', lock: 'lck', pre: 'ok', miss: 'miss', open: 'open' }[f.s];
-    const lab = { done: 'erfüllt', rest: 'Ruhetag', lock: 'Sperrtag', pre: 'vor dem Start', miss: 'verpasst', open: 'offen' }[f.s];
-    return `<span class="r-bf ${cls}${f.d === t ? ' now' : ''}" aria-label="${WD[i]} ${lab}"><i>${f.s === 'lock' ? RPG_LOCK : f.s === 'rest' ? '☾' : f.ok ? '✓' : ''}</i><small>${WD[i]}</small></span>`;
-  };
-  const head = fd ? 'Wochenboss' : b.defeated ? 'Wochenboss besiegt' : 'Wochenboss · ' + Math.min(b.n, 4) + ' von 4';
-  return `<button class="r-card r-boss r-press" data-tab="boss" aria-label="Wochenboss und Rivale: Details"><div class="r-bossh"><p class="r-label">${esc(head)}</p>${rpgRivalLine()}</div><div class="r-bfs">${b.fields.map(cell).join('')}</div></button>`;
 }
 function rpgRivalLine() {
   if (rpgFightDay()) return '';
@@ -3356,14 +3429,6 @@ function rpgOnb() {
 }
 
 /* ---------- Screens ---------- */
-function rpgHeute() {
-  if (!S.rpg.ifThen) return rpgOnb();
-  const p = rpgDay(today());
-  return `<main class="wrap r-view r-heute">${rpgTopline()}${rpgLockChip(p)}${rpgMainCard(p)}
-   ${p.locked.length ? `<div class="r-list">${rpgLockedRows(p)}</div>` : ''}
-   ${p.sides.length ? `<div class="r-list">${rpgSideRows(p)}</div>` : ''}
-   ${rpgBossBar()}</main>${rpgMainButton(p)}`;
-}
 function rpgMe() {
   const tt = RPG.titles(S.rpg, rpgP, today()).filter(x => x.got).pop();
   return `<main class="wrap r-view"><div class="r-top"><h1 class="r-title">${esc(S.name || 'Profil')}</h1></div>${tt ? `<p class="r-label">Titel: ${esc(tt.name)}</p>` : ''}
@@ -3429,7 +3494,7 @@ function rpgQuest() {
   return `<main class="wrap r-view r-qv">${head}
    <section class="r-tmr r-${fin ? 'fin' : s.k}" aria-live="polite">
     <p class="r-label r-ph">${esc(rpgPhase(s, run))}${on ? '' : fresh ? '' : fin ? '' : ' · pausiert'}</p>
-    <p class="r-num r-timer" id="r_tm" role="timer">${esc(big)}</p>
+    <div class="r-tw">${rpgTimerRing(fin ? 1 : rpgTimerFrac(run, steps, s, l, done, total))}<p class="r-num r-timer" id="r_tm" role="timer">${esc(big)}</p></div>
     <p class="r-say">${esc(say)}</p></section>${plan}</main>
    <div class="r-padw">${pad}</div>`;
 }
@@ -3450,6 +3515,17 @@ function rpgTick() {
   const s = steps[run.i], l = RPGTimer.left(run, steps, now);
   if (s && s.k === 'work' && s.sec >= 30 && l === 10 && run.warn !== run.i) { run.warn = run.i; rpgBeep('warn'); }
   const el = document.getElementById('r_tm'); if (el && l != null) el.textContent = RPGTimer.clock(l);
+  const rg = document.getElementById('r_ring'); if (rg && s && s.sec) rg.style.strokeDashoffset = (RPG_TR_C * (1 - rpgTimerFrac(run, steps, s, l))).toFixed(1);
+}
+/* Fortschrittsring um die Uhr: bei Zeit-Schritten die Zeit des Schritts, bei Tipp-Schritten die geschafften Sätze */
+const RPG_TR_C = 2 * Math.PI * 115;
+function rpgTimerFrac(run, steps, s, l, done, total) {
+  if (s && s.sec && l != null) return Math.max(0, Math.min(1, (s.sec - l) / s.sec));
+  const tt = total != null ? total : RPGTimer.workCount(steps), dn = done != null ? done : (run && run.work) || 0;
+  return tt ? dn / tt : 0;
+}
+function rpgTimerRing(f) {
+  return `<svg class="r-tring" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="115" class="r-rbg" stroke-width="8"/><circle id="r_ring" cx="120" cy="120" r="115" class="r-rfg" stroke-width="8" stroke-dasharray="${RPG_TR_C.toFixed(1)}" stroke-dashoffset="${(RPG_TR_C * (1 - f)).toFixed(1)}" transform="rotate(-90 120 120)"/></svg>`;
 }
 /* Signale: Rundenstart lang + kräftige Haptik (mit Handschuhen oft das einzige spürbare Signal), Rundenende 3 kurze Töne */
 function rpgCue(e, steps) {
@@ -3530,7 +3606,8 @@ function rpgFxSheet() {
     const flip = f.ok && !x.b0.fields[i].ok;
     return `<span class="r-bf ${flip ? 'ok r-flip' : cls[f.s]}${f.d === t ? ' now' : ''}"><i>${f.s === 'lock' ? RPG_LOCK : f.s === 'rest' ? '☾' : f.ok ? '✓' : ''}</i><small>${WD[i]}</small></span>`;
   }).join('');
-  const bossTxt = x.b1.defeated && !x.b0.defeated ? 'Wochenboss besiegt' : x.b1.defeated ? 'Wochenboss besiegt' : fd ? 'Wochenboss' : 'Wochenboss · ' + Math.min(x.b1.n, 4) + ' von 4';
+  const foe = rpgFoe(RPG.mon(t)).name;
+  const bossTxt = x.b1.defeated && !x.b0.defeated ? 'K.o.! ' + foe + ' besiegt' : x.b1.defeated ? foe + ' besiegt' : fd ? 'Wochenboss' : 'Wochenboss ' + foe + ' · ' + Math.min(x.b1.n, 4) + ' von 4 Treffern';
   let skill = '';
   if (x.sk1) {
     const a = Math.round((x.sk0.pct || 0) * 100), b = x.up || x.sk1.max ? 100 : Math.round(x.sk1.pct * 100);
@@ -3543,11 +3620,17 @@ function rpgFxSheet() {
   return `<div class="r-sheetbg"><section class="r-sheet r-fx${x.played ? ' end' : ''}" role="dialog" aria-modal="true" aria-label="Quest geschafft">
    <p class="r-label">Quest geschafft</p>
    <p class="r-num r-hero" id="r_fxn">${fd ? 'Geschafft' : x.played ? '+' + x.xp + ' XP' : '+0 XP'}</p>
-   ${skill}
+   ${fd ? '' : rpgFxLevel(x)}${skill}
    <p class="r-label" style="margin-top:16px">${esc(bossTxt)}</p><div class="r-bfs">${cells}</div>
    ${x.newT && x.newT.length ? `<p class="r-goal r-newt">Neuer Titel: <b>${esc(x.newT.join(', '))}</b></p>` : ''}
    ${rpe}
    <button class="r-btn r-btn2 r-press" data-rfx="ok">${x.prot ? 'Protokoll' : 'Weiter'}</button></section></div>`;
+}
+/* Spielerlevel im Abschluss: XP relativ zum nächsten Level, beim Aufstieg mit Rang */
+function rpgFxLevel(x) {
+  const now = rpgXpNow(), L1 = rpgLvl(now), L0 = rpgLvl(Math.max(0, now - (x.xp || 0))), up = L1.lv > L0.lv;
+  const R1 = rpgRank(L1.lv), newRank = up && R1 !== rpgRank(L0.lv);
+  return `<div class="r-plv${up ? ' up' : ''}">${rpgRing(L1.into / L1.need, 44, 5, 'r-lvr', `<b>${L1.lv}</b>`)}<span class="r-rowt">${up ? `<b>Level ${L1.lv} erreicht${newRank ? ' · neuer Rang: ' + esc(R1) : ''}</b>` : `<b>Level ${L1.lv} · ${esc(R1)}</b>`}<small>noch ${L1.left} XP bis Level ${L1.lv + 1}</small></span></div>`;
 }
 function rpgFxPlay() {
   const x = RPGX.fx; if (!x || x.played) return;
@@ -3621,21 +3704,6 @@ function rpgTestsBlock(br) {
 function rpgFormStrip(days) {
   const cls = { done: 'ok', rest: 'rec', lock: 'lck', pre: 'pre', miss: 'miss', open: 'open' }, lab = { done: 'erfüllt', rest: 'Ruhetag', lock: 'Sperrtag', pre: 'vor dem Start', miss: 'verpasst', open: 'offen' };
   return `<div class="r-fstrip">${days.map(x => `<i class="${cls[x.s]}" title="${esc(rpgDM(x.d) + ': ' + lab[x.s])}"></i>`).join('')}</div>`;
-}
-function rpgWeg() {
-  const t = today(), st = S.rpg, dd = RPG.days(t, st.fight), sk = RPG.skills(st), f = RPG.form(st, rpgP, t), fd = rpgFightDay(), c = RPG.chapter(st, t);
-  const w = (fnWk(t) || {}), ti = RPG.titles(st, rpgP, t), got = ti.filter(x => x.got).length;
-  const rows = sk.map(s => `<button class="r-row r-sk r-press${s.top ? ' top' : ''}" data-rast="${s.b}">
-     <span class="r-rowt">${s.top ? '<small class="r-next">Nächstes Level-up</small>' : ''}<b>${esc(s.name)} · Stufe ${s.level}</b>${rpgDots(s.level)}
-     <span class="r-bar" aria-hidden="true"><i style="width:${Math.round(s.pct * 100)}%"></i></span><small>${fd ? '' : esc(s.text.replace(/^[^:]+: /, ''))}</small></span><span class="r-chev" aria-hidden="true">›</span></button>`).join('');
-  return `<main class="wrap r-view"><div class="r-top"><h1 class="r-title">Weg</h1>${rpgAvatar()}</div>
-   <section class="r-card"><p class="r-label">Fight Night · ${esc(new Date(st.fight + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }))}</p>
-    <p class="r-num r-hero">${fd ? 'Heute' : dd > 0 ? esc(String(dd)) : '–'}</p><p class="r-label">${fd ? 'Viel Erfolg.' : (dd > 0 ? 'Tage · ' : '') + 'Kapitel ' + c.n + ' von ' + c.total + (w.lab ? ' · ' + esc(w.lab) : '')}</p></section>
-   <h2 class="r-h">Skilltree</h2><div class="r-list">${rows}</div>
-   <h2 class="r-h">Form</h2><section class="r-card"><p class="r-num r-big">${f.pct == null || fd ? '–' : f.pct + ' %'}</p>${rpgFormStrip(RPG.formDays(st, rpgP, t))}
-    <p class="r-label" style="margin-top:8px">Erfüllte Trainingstage der letzten 14 Tage. Ruhe- und Sperrtage zählen nicht.</p></section>
-   ${fd ? '' : rpgTestsBlock()}
-   <h2 class="r-h">Titel · ${got} von ${ti.length}</h2><div class="r-list">${ti.map(x => `<div class="r-row r-ti${x.got ? ' got' : ''}"><span class="r-box" aria-hidden="true">${x.got ? '✓' : ''}</span><span class="r-rowt"><b>${esc(x.name)}</b><small>${esc(x.cond)}</small></span></div>`).join('')}</div></main>`;
 }
 /* Ast-Detail: Stufen, Verlauf, passende Testwerte */
 function rpgBars(weeks, unit1, unit) {
@@ -4481,6 +4549,165 @@ function rpgCoachClick(ds) {
 /* Enter im Fragefeld sendet */
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'r_cq' && rpgOn()) { e.preventDefault(); rpgCoachSend(e.target.value); } });
 document.addEventListener('input', e => { if (e.target && e.target.id === 'r_cq') RPCH.draft = e.target.value; });
+
+/* ---------- Modernes Erscheinungsbild + Bindung (nach Etappe 7) ----------
+   Heute: Spielerlevel mit Ring („noch X XP“), Serie mit Flamme und nächstem Ziel, Hero-Quest mit Symbol und Tagesring,
+   Wochenboss mit Charakter und Lebensbalken, Kacheln für Serie und Fight Night.
+   Weg: Reise-Karte durch die Kapitel mit den Meilensteinen aus dem Trainingsplan, Skill-Ringe, Titel als Medaillen.
+   Leitfaden bleibt: XP immer relativ zum nächsten Ziel, eine Highlight-Fläche, Rot nur für Sperren, am Fight Day keine Zahlen. */
+const RPG_IC = {
+  sack: 'M9 2h6M12 2v3M8 5h8a1 1 0 0 1 1 1v12a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V6a1 1 0 0 1 1-1zM7 10h10',
+  schatten: 'M7 12V7a4 4 0 0 1 8 0v1h1a3 3 0 0 1 3 3v3a6 6 0 0 1-6 6h-2a5 5 0 0 1-5-5v-2a1.5 1.5 0 0 1 3 0M15 8v4',
+  kraft: 'M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12',
+  lauf: 'M14 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 21l3-6 3 2v5M10 15l1.5-6 3.5 3h3M5 10l3-2.5 4.5.5',
+  nacken: 'M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M9 11v3l-4 2v5M15 11v3l4 2v5',
+  verein: 'M3 6h18M3 11h18M3 16h18M4 4v16M20 4v16',
+  rumpf: 'M12 3v18M7 6c0 4 2 6 5 6s5-2 5-6M7 19c0-3 2-5 5-5s5 2 5 5',
+  erholung: 'M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z',
+  flame: 'M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 1-3 0-6 0-8z',
+  medal: 'M8 2l4 6 4-6M12 22a7 7 0 1 0 0-14a7 7 0 1 0 0 14zM12 12l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5'
+};
+const rpgIc = (k, cls) => `<svg class="${cls || 'r-ic'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${RPG_IC[k] || RPG_IC.flag}"/></svg>`;
+function rpgRing(frac, size, sw, cls, inner) {
+  const r = (size - sw) / 2, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, frac || 0));
+  return `<span class="r-ring ${cls || ''}" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${sw}" class="r-rbg"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${sw}" class="r-rfg" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - f)).toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/></svg>${inner ? `<span class="r-rin">${inner}</span>` : ''}</span>`;
+}
+/* Spielerlevel: jedes Level braucht 80 XP mehr als das vorige (400, 480, 560 …) */
+function rpgLvl(xp) { let lv = 1, need = 400, into = xp; while (into >= need) { into -= need; lv++; need += 80; } return { lv, into, need, left: need - into }; }
+const RPG_RANKS = [[1, 'Rekrut'], [3, 'Anwärter'], [5, 'Krieger'], [8, 'Veteran'], [11, 'Champion'], [15, 'Meister'], [20, 'Legende']];
+const rpgRank = lv => RPG_RANKS.filter(r => lv >= r[0]).pop()[1];
+const rpgXpNow = () => RPG.xpSum(S.rpg, S.rpg.start, today());
+/* Wochenboss als Charakter: deine Gewohnheiten als Gegner, in der Kampfwoche „Dein altes Ich“ */
+const RPG_FOES = [
+  ['Prokrastinor', 'Fang doch morgen an. Morgen ist auch noch ein Tag.', 'Okay … vielleicht war heute doch ein guter Tag.'],
+  ['Der Doomscroller', 'Nur noch ein Video. Versprochen.', 'Akku leer. Und ich auch.'],
+  ['Baron von Sofa', 'Setz dich. Nur kurz. Für immer.', 'Dieses Kissen war mein letzter Verbündeter.'],
+  ['Snooze der Ewige', 'Noch neun Minuten. Und dann noch neun.', 'Du bist einfach … aufgestanden?'],
+  ['Die Ausrede', 'Heute ist halt echt kein guter Tag.', 'Mir fällt keine mehr ein.'],
+  ['Der Zweifler', 'Wer glaubst du eigentlich, wer du bist?', 'Hm. Anscheinend genau der.'],
+  ['Komfortzone', 'Hier drin ist es doch schön warm.', 'Du hast eine Tür gebaut. Frechheit.'],
+  ['Lord Chaos', 'Alles gleichzeitig, nichts davon fertig.', 'Du hast … aufgeräumt.'],
+  ['Perfektionist Prime', 'Wenn nicht perfekt, dann lieber gar nicht.', 'Erledigt ist besser als perfekt. Verdammt.']
+];
+function rpgFoe(m) {
+  const st = S.rpg;
+  if (RPG.mon(st.fight) === m) return { name: 'Dein altes Ich', taunt: 'Ich kenne all deine Ausreden. Ich habe sie erfunden.', ko: 'Ich glaube, ich bin jetzt Geschichte.' };
+  const i = Math.max(0, Math.round(RPG.days(RPG.mon(st.start), m) / 7)) % RPG_FOES.length, f = RPG_FOES[i];
+  return { name: f[0], taunt: f[1], ko: f[2] };
+}
+/* Meilensteine aus dem Trainingsplan */
+function rpgMilestones() {
+  const st = S.rpg, out = [];
+  try { (typeof TESTW !== 'undefined' ? TESTW : []).forEach(d => out.push({ d, t: 'Testwoche', k: 'test' })); } catch (e) { }
+  try { out.push({ d: fnCS(), t: 'Camp startet', k: 'camp' }); } catch (e) { }
+  if (st.noHardFrom) out.push({ d: st.noHardFrom, t: 'Nur noch Pratzen', k: 'taper' });
+  out.push({ d: st.fight, t: 'Fight Night', k: 'fight' });
+  return out.filter(x => x.d >= st.start).sort((a, b) => a.d.localeCompare(b.d));
+}
+const rpgNextMs = t => rpgMilestones().find(x => x.d >= t && x.k !== 'fight') || null;
+const RPG_STREAK_GOALS = [2, 4, 6, 8, 12, 16, 20, 26];
+function rpgSplitTitle(t) { const i = String(t || '').indexOf(': '); return i > 0 ? [t.slice(0, i), t.slice(i + 2)] : [t, '']; }
+
+/* ---------- Heute ---------- */
+function rpgTopline() {
+  const t = today(), fd = rpgFightDay(), st = RPG.streak(S.rpg, rpgP, t), L = rpgLvl(rpgXpNow());
+  const date = new Date(t + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
+  const w = (() => { try { return fnWk(t) || {}; } catch (e) { return {}; } })();
+  const n = (S.name || 'H').trim()[0].toUpperCase();
+  const me = `<button class="r-me r-press" data-tab="me" aria-label="Profil · Level ${L.lv}">${rpgRing(fd ? 1 : L.into / L.need, 52, 4, 'r-lvr', `<b>${esc(n)}</b>`)}
+    <span class="r-mel"><b>${fd ? esc(S.name || 'Fight Night') : 'Level ' + L.lv + ' · ' + esc(rpgRank(L.lv))}</b><small>${fd ? 'Heute ist Fight Night' : 'noch ' + L.left + ' XP bis Level ' + (L.lv + 1)}</small></span></button>`;
+  const fl = fd ? '' : `<span class="r-flame${st.n ? ' on' : ''}" aria-label="${st.n} ${st.n === 1 ? 'Woche' : 'Wochen'} in Folge">${rpgIc('flame')}<b>${st.n}</b></span>`;
+  return `<div class="r-top r-top2">${me}${fl}</div><p class="r-label r-date">${esc([date, w.lab].filter(Boolean).join(' · '))}</p>`;
+}
+function rpgMainCard(p) {
+  const q = p.main, L = S.rpg.log[p.d] || {}, dn = L[q.id], rec = q.type === 'erholung', fd = rpgFightDay();
+  const goal = rec ? (p.kind === 'rest' ? 'Ruhetag zählt für den Wochenboss. Spazieren, Mobility, früh schlafen.' : 'Heute zählt Erholung: spazieren, Mobility, viel schlafen. Zählt voll für den Wochenboss.') : (q.goal || '');
+  const all = [q, ...p.sides], done = all.filter(x => L[x.id]).length;
+  const [t1, t2] = rpgSplitTitle(q.title || RPG.NAME[q.type]);
+  const b = RPG.bossWeek(S.rpg, rpgP, RPG.mon(p.d), p.d);
+  const tags = [rpgDur(q.mins), fd ? '' : '+' + q.xp + ' XP', !fd && !dn && !b.defeated && b.need ? 'Boss −1 Leben' : ''].filter(Boolean);
+  return `<section class="r-card r-main r-hero2 t-${esc(q.type)}${rec ? ' r-rec' : ''}${dn ? ' r-done' : ''}" aria-label="Hauptquest">
+   ${rpgIc(q.type, 'r-glyph')}
+   <div class="r-hrow"><p class="r-label">${dn ? '✓ Erledigt' : rec ? 'Heute' : 'Hauptquest'}</p>${all.length > 1 ? rpgRing(done / all.length, 46, 5, 'r-dayr', `<small>${done}/${all.length}</small>`) : ''}</div>
+   <h1 class="r-title">${esc(t1)}</h1>${t2 ? `<p class="r-sub">${esc(t2)}</p>` : ''}
+   <div class="r-tags">${tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+   ${goal ? `<p class="r-goal">${esc(goal)}</p>` : ''}</section>`;
+}
+function rpgBossBar() {
+  const t = today(), m = RPG.mon(t), b = RPG.bossWeek(S.rpg, rpgP, m, t), fd = rpgFightDay(), foe = rpgFoe(m);
+  const WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], need = RPG.BOSS_NEED, hits = Math.min(b.n, need);
+  const cell = (f, i) => {
+    const cls = { done: 'ok', rest: 'rec', lock: 'lck', pre: 'ok', miss: 'miss', open: 'open' }[f.s];
+    const lab = { done: 'erfüllt', rest: 'Ruhetag', lock: 'Sperrtag', pre: 'vor dem Start', miss: 'verpasst', open: 'offen' }[f.s];
+    return `<span class="r-bf ${cls}${f.d === t ? ' now' : ''}" aria-label="${WD[i]} ${lab}"><i>${f.s === 'lock' ? RPG_LOCK : f.s === 'rest' ? '☾' : f.ok ? '✓' : ''}</i><small>${WD[i]}</small></span>`;
+  };
+  const hp = Array.from({ length: need }, (_, i) => `<i class="${i < need - hits ? 'on' : ''}"></i>`).join('');
+  const msg = fd ? 'Heute zählt nur der Kampf.' : b.defeated ? 'K.o.! Wochenboss besiegt.' : b.lost ? 'Diese Woche entkommt er. Montag geht es neu los.' : b.need === 1 ? 'Noch 1 Treffer bis zum K.o.' : 'Noch ' + b.need + ' Treffer bis zum K.o.';
+  return `<button class="r-card r-boss r-press${b.defeated ? ' ko' : ''}" data-tab="boss" aria-label="Wochenboss ${esc(foe.name)}: Details">
+   <div class="r-bossh"><div><p class="r-label">Wochenboss · KW ${rpgKW(m)}</p><p class="r-bname">${esc(foe.name)}</p></div>${rpgRivalLine()}</div>
+   <p class="r-taunt">„${esc(b.defeated ? foe.ko : foe.taunt)}“</p>
+   ${fd ? '' : `<div class="r-hp4" aria-hidden="true">${hp}</div>`}<p class="r-label r-bmsg">${esc(msg)}</p>
+   <div class="r-bfs">${b.fields.map(cell).join('')}</div></button>`;
+}
+function rpgBento() {
+  if (rpgFightDay()) return '';
+  const t = today(), st = RPG.streak(S.rpg, rpgP, t), dd = RPG.days(t, S.rpg.fight), goal = RPG_STREAK_GOALS.find(g => g > st.n) || st.n + 4;
+  const ms = rpgNextMs(t), tot = Math.max(1, RPG.days(S.rpg.start, S.rpg.fight)), gone = Math.max(0, Math.min(tot, RPG.days(S.rpg.start, t)));
+  return `<div class="r-bento">
+   <div class="r-card r-tile"><p class="r-label">${rpgIc('flame', 'r-ic r-flc')} Serie</p><p class="r-num r-tnum">${st.n}</p><p class="r-label">${st.n === 1 ? 'Woche' : 'Wochen'} in Folge</p>
+    <span class="r-bar" aria-hidden="true"><i style="width:${Math.round(st.n / goal * 100)}%"></i></span><small class="r-tsub">noch ${goal - st.n} bis ${goal}</small></div>
+   <div class="r-card r-tile"><p class="r-label">${rpgIc('flag', 'r-ic')} Fight Night</p><p class="r-num r-tnum">${Math.max(0, dd)}</p><p class="r-label">Tage</p>
+    <span class="r-bar" aria-hidden="true"><i style="width:${Math.round(gone / tot * 100)}%"></i></span><small class="r-tsub">${ms ? esc(ms.t + ' ab ' + rpgD(ms.d)) : '12.06.2027'}</small></div></div>`;
+}
+function rpgHeute() {
+  if (!S.rpg.ifThen) return rpgOnb();
+  const p = rpgDay(today());
+  return `<main class="wrap r-view r-heute">${rpgTopline()}${rpgLockChip(p)}${rpgMainCard(p)}
+   ${p.locked.length ? `<div class="r-list">${rpgLockedRows(p)}</div>` : ''}
+   ${p.sides.length ? `<h2 class="r-h r-h2">Nebenquests</h2><div class="r-list">${rpgSideRows(p)}</div>` : ''}
+   ${rpgBossBar()}${rpgBento()}</main>${rpgMainButton(p)}`;
+}
+
+/* ---------- Weg ---------- */
+function rpgJourney() {
+  const st = S.rpg, t = today(), c = RPG.chapter(st, t), ms = rpgMilestones();
+  const months = Array.from({ length: c.total }, (_, i) => { const d = new Date(+st.start.slice(0, 4), +st.start.slice(5, 7) - 1 + i, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); });
+  const W = ym => { const d = ym + '-15'; try { const w = fnWk(d >= st.start ? d : st.start); return (w && w.W && w.W.f) || ''; } catch (e) { return ''; } };
+  return `<ol class="r-map">${months.map((ym, i) => {
+    const n = i + 1, s = n < c.n ? 'done' : n === c.n ? 'now' : 'next';
+    const name = new Date(ym + '-15T12:00:00').toLocaleDateString('de-DE', { month: 'long' });
+    const mm = ms.filter(x => x.d.slice(0, 7) === ym);
+    return `<li class="r-node ${s}"><span class="r-dot" aria-hidden="true">${s === 'done' ? '✓' : n}</span><span class="r-rowt"><b>Kapitel ${n} · ${esc(name)}</b>${s === 'now' ? '<small class="r-here">Du bist hier</small>' : ''}<small>${esc(W(ym))}</small>${mm.map(x => `<em class="r-ms ${x.k}">${esc(x.t)} · ${esc(rpgD(x.d))}</em>`).join('')}</span></li>`;
+  }).join('')}</ol>`;
+}
+function rpgWeg() {
+  const t = today(), st = S.rpg, dd = RPG.days(t, st.fight), sk = RPG.skills(st), f = RPG.form(st, rpgP, t), fd = rpgFightDay(), c = RPG.chapter(st, t);
+  const w = (fnWk(t) || {}), ti = RPG.titles(st, rpgP, t), got = ti.filter(x => x.got).length;
+  const tot = Math.max(1, RPG.days(st.start, st.fight)), gone = Math.max(0, Math.min(tot, RPG.days(st.start, t)));
+  const tiles = sk.map(s => `<button class="r-sk r-skt r-press${s.top ? ' top' : ''}" data-rast="${s.b}" aria-label="${esc(s.name)} Stufe ${s.level}">
+     ${rpgRing(s.pct, 64, 6, s.top ? 'r-skr hl' : 'r-skr', `<b>${s.level}</b>`)}<span class="r-rowt">${s.top ? '<small class="r-next">Nächstes Level-up</small>' : ''}<b>${esc(s.name)}</b><small>${fd ? 'Stufe ' + s.level : esc(s.text.replace(/^[^:]+: /, ''))}</small></span></button>`).join('');
+  const medals = ti.map(x => `<div class="r-ti r-medal${x.got ? ' got' : ''}" title="${esc(x.cond)}">${rpgIc('medal', 'r-mic')}<b>${esc(x.name)}</b><small>${esc(x.got ? 'freigeschaltet' : x.cond)}</small></div>`).join('');
+  return `<main class="wrap r-view r-weg"><div class="r-top"><h1 class="r-title">Weg</h1>${rpgAvatar()}</div>
+   <section class="r-card r-wegh">${rpgRing(gone / tot, 132, 10, 'r-seas', `<b class="r-num">${fd ? 'Heute' : dd > 0 ? esc(String(dd)) : '–'}</b><small>${fd ? 'Fight Night' : 'Tage'}</small>`)}
+    <div class="r-rowt"><p class="r-label">Fight Night · ${esc(new Date(st.fight + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }))}</p>
+    <p class="r-h" style="margin:4px 0">Kapitel ${c.n} von ${c.total}</p><p class="r-label">${esc(w.lab || '')}</p></div></section>
+   <h2 class="r-h">Skilltree</h2><div class="r-skgrid">${tiles}</div>
+   <h2 class="r-h">Dein Weg zur Fight Night</h2><section class="r-card">${rpgJourney()}</section>
+   <h2 class="r-h">Form</h2><section class="r-card"><p class="r-num r-big">${f.pct == null || fd ? '–' : f.pct + ' %'}</p>${rpgFormStrip(RPG.formDays(st, rpgP, t))}
+    <p class="r-label" style="margin-top:8px">Erfüllte Trainingstage der letzten 14 Tage. Ruhe- und Sperrtage zählen nicht.</p></section>
+   ${fd ? '' : rpgTestsBlock()}
+   <h2 class="r-h">Titel · ${got} von ${ti.length}</h2><div class="r-medals">${medals}</div></main>`;
+}
+/* Schrift für Titel und Zahlen (mit Offline-Ersatz durch die Systemschrift) */
+(function rpgFont() {
+  try {
+    if (document.getElementById('rpgfont')) return;
+    const l = document.createElement('link'); l.id = 'rpgfont'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&display=swap';
+    document.head.append(l);
+  } catch (e) { }
+})();
 
 /* ---------- Ereignisse ---------- */
 let noteT=null;
