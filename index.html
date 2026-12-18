@@ -452,6 +452,45 @@ details.lib{padding:0;margin-bottom:10px}details.lib>summary{padding:14px 16px;m
 /* Rückmeldungen unten statt über der Kopfzeile */
 :root[data-ui=rpg] .toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 170px);background:var(--r-s2);color:var(--r-tx);border-radius:var(--r-rad-btn);padding:12px 18px;font-weight:600;max-width:min(90vw,420px)}
 @media (prefers-reduced-motion:reduce){.r-fx *,.r-fx *::after{animation:none!important}:root[data-ui=rpg] .r-fx .r-lvl{animation:rFade 200ms linear!important}}
+/* ---------- Etappe 4: Weg, Ast, Wochenboss/Rivale, Testwerte, Kapitel ---------- */
+button.r-card{display:block;width:100%;border:0;text-align:left;color:var(--r-tx);font:inherit}
+.r-dots5{display:flex;gap:6px;margin:6px 0 2px}
+.r-dots5 i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--r-tx2)}
+.r-dots5 i.on{background:var(--r-tx);border-color:var(--r-tx)}
+.r-card>.r-dots5{margin-top:0}
+.r-next{color:var(--r-tx)!important;font-weight:600}
+.r-sk .r-rowt{gap:3px}
+.r-fstrip{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:var(--r-sp2)}
+.r-fstrip i{height:20px;border-radius:5px;background:var(--r-s2)}
+.r-fstrip i.ok{background:var(--r-ok)}
+.r-fstrip i.rec{background:transparent;box-shadow:inset 0 0 0 2px var(--r-rec)}
+.r-fstrip i.lck{background:transparent;box-shadow:inset 0 0 0 2px var(--r-lock)}
+.r-fstrip i.miss{opacity:.45}
+.r-fstrip i.open{background:transparent;box-shadow:inset 0 0 0 1.5px #3A3F49}
+.r-fstrip i.pre{background:transparent}
+.r-test{gap:var(--r-sp2)}
+.r-tv{display:grid;justify-items:end;text-align:right;line-height:1.15}
+.r-tv .r-num{font-size:var(--r-f-title)}
+.r-tv small{font-size:var(--r-f-label);color:var(--r-tx2)}
+.r-spark{flex:none}
+.r-ti:not(.got){opacity:.6}
+.r-ti.got .r-box,.r-stufe.got .r-box{background:var(--r-ok);border-color:var(--r-ok);color:var(--r-bg)}
+.r-chart{display:block;width:100%;height:auto;margin-top:var(--r-sp2);overflow:visible}
+.r-svgl{font-size:12px;fill:var(--r-tx2)}
+.r-svgv{font-size:12px;font-weight:700;fill:var(--r-tx)}
+.r-legend{display:flex;gap:var(--r-sp3);margin-top:var(--r-sp2);font-size:var(--r-f-label);color:var(--r-tx2)}
+.r-legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.r-rivh{color:var(--r-riv)}
+.r-hp{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:var(--r-sp2) 0 var(--r-sp1)}
+.r-hp i{height:12px;border-radius:6px;background:var(--r-s2)}
+.r-hp i.on{background:var(--r-tx)}
+.r-tab table{width:100%;border-collapse:collapse;font-size:15px;margin-top:var(--r-sp2);font-variant-numeric:tabular-nums}
+.r-tab th,.r-tab td{padding:6px 4px;text-align:left;border-bottom:1px solid #2A2E36}
+.r-tab th{color:var(--r-tx2);font-weight:600}
+.r-tgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--r-sp2)}
+.r-tgrid .r-in{margin-top:6px}
+.r-chap .r-hero{margin-top:var(--r-sp4)}
+.r-newt b{color:var(--r-ok)}
 
 </style>
 </head>
@@ -2825,6 +2864,78 @@ const RPG = (() => {
     return { pct: n ? Math.round(done / n * 100) : null, done, miss };
   }
 
+
+  /* ---------- Etappe 4: Verläufe, Testwerte, Titel, Kapitel ---------- */
+  /* Rivale als Wochen-XP-Kurve: je Woche deine XP und die des Rivalen (laufende Woche nur bis heute) */
+  function rivalSeries(st, P, today) {
+    const out = [];
+    for (let m = mon(st.start); m <= mon(today) && m <= st.fight; m = add(m, 7)) {
+      let riv = 0;
+      for (let i = 0; i < 7; i++) { const d = add(m, i); if (d <= today) riv += rivalDay(st, P, d); }
+      out.push({ m, me: xpSum(st, m, add(m, 6) < today ? add(m, 6) : today), riv });
+    }
+    return out;
+  }
+  /* Ast-Verlauf: Einheiten pro Woche, die letzten n Wochen ab Saisonstart */
+  function branchWeeks(st, b, today, n = 8) {
+    const out = [], m0 = mon(today);
+    for (let k = n - 1; k >= 0; k--) {
+      const m = add(m0, -7 * k);
+      if (add(m, 6) < st.start) continue;
+      out.push({ m, reps: entries(st, m, add(m, 6)).filter(e => e.type === b).reduce((a, e) => a + (e.reps || 0), 0) });
+    }
+    return out;
+  }
+  /* Form-Leiste: die letzten 14 Tage mit Status */
+  function formDays(st, P, today) {
+    const out = [];
+    for (let i = FORM_DAYS - 1; i >= 0; i--) {
+      const d = add(today, -i);
+      if (d < st.start) { out.push({ d, s: 'pre' }); continue; }
+      const b = dayBase(st, P, d);
+      out.push({ d, s: b.kind === 'lock' ? 'lock' : b.kind === 'rest' ? 'rest' : mainDone(st, d) ? 'done' : d < today ? 'miss' : 'open' });
+    }
+    return out;
+  }
+  /* Testwerte laut Trainingsplan Seite 11; "better" = Richtung, in die der Wert besser wird */
+  const TESTS = Object.freeze([
+    Object.freeze({ k: 'cmj', name: 'Sprung', unit: 'cm', better: 'up', goal: 45, goalTxt: 'Richtwert ab 45 cm', br: 'kraft' }),
+    Object.freeze({ k: 'pu', name: 'Klimmzug', unit: 'kg Zusatz', better: 'up', goal: null, goalTxt: 'Richtwert +25 % Körpergewicht', br: 'kraft' }),
+    Object.freeze({ k: 'rhr', name: 'Ruhepuls', unit: 'pro Minute', better: 'down', goal: 55, goalTxt: 'Richtwert unter 55', br: 'lauf' }),
+    Object.freeze({ k: 'hrr', name: 'Pulsabfall', unit: 'in 60 s', better: 'up', goal: 18, goalTxt: 'Richtwert 18–20 und mehr', br: 'lauf' })
+  ]);
+  function testSeries(tests, k) {
+    const def = TESTS.find(t => t.k === k);
+    const s = Object.keys(tests || {}).sort().filter(d => tests[d] && tests[d][k] != null && tests[d][k] !== '').map(d => ({ d, v: +tests[d][k] }));
+    const last = s[s.length - 1] || null, prev = s[s.length - 2] || null;
+    let trend = null, good = null;
+    if (last && prev) { trend = last.v > prev.v ? 'up' : last.v < prev.v ? 'down' : 'flat'; good = trend === 'flat' ? null : trend === def.better; }
+    return { def, s, last, prev, trend, good };
+  }
+  /* 6 Titel für echte Meilensteine (Leitfaden: 5–8, keine Badge-Wand) */
+  const TITLES = Object.freeze([
+    Object.freeze({ id: 'boss1', name: 'Bossbezwinger', cond: 'Den ersten Wochenboss besiegen' }),
+    Object.freeze({ id: 'serie4', name: 'Dranbleiber', cond: '4 Wochen in Folge' }),
+    Object.freeze({ id: 'stufe3', name: 'Handwerker', cond: 'Einen Ast auf Stufe 3 bringen' }),
+    Object.freeze({ id: 'prot10', name: 'Klarer Kopf', cond: '10 Sparring-Protokolle ausfüllen' }),
+    Object.freeze({ id: 'allround', name: 'Allrounder', cond: 'Alle fünf Äste auf Stufe 3' }),
+    Object.freeze({ id: 'fight', name: 'Fight Ready', cond: 'Bis zur Fight Night dabeibleiben' })
+  ]);
+  function titles(st, P, today) {
+    const s = streak(st, P, today), sk = skills(st);
+    let run = 0, best = 0, boss = false;
+    for (const h of s.hist) { if (h.r === 'besiegt') { run++; boss = true; } else if (h.r === 'neu') run = 0; best = Math.max(best, run); }
+    if (bossWeek(st, P, mon(today), today).defeated) { boss = true; best = Math.max(best, run + 1); }
+    const got = { boss1: boss, serie4: best >= 4, stufe3: sk.some(x => x.level >= 3), prot10: st.prot.length >= 10, allround: sk.every(x => x.level >= 3), fight: today >= st.fight };
+    return TITLES.map(t => ({ ...t, got: !!got[t.id] }));
+  }
+  /* Monatskapitel bis zur Fight Night */
+  function chapter(st, d) {
+    const ym = x => +x.slice(0, 4) * 12 + +x.slice(5, 7) - 1;
+    const total = ym(st.fight) - ym(st.start) + 1, n = ym(d) - ym(st.start) + 1;
+    return { n: Math.max(1, Math.min(n, total)), total, month: d.slice(0, 7), after: d > st.fight };
+  }
+
   /* ---------- Regel 9: Sparring-Protokoll ---------- */
   const hardInWeek = (st, d) => st.prot.filter(p => mon(p.d) === mon(d) && p.int === 'hart').length;
   const taper = (st, d) => !!(st.noHardFrom && d >= st.noHardFrom);   // laut Plan ab 29.05. kein hartes Sparring
@@ -2848,7 +2959,8 @@ const RPG = (() => {
     isSick, setSick, lockState, clearLock,
     dayBase, dayPlan, complete, undo, entries, xpSum,
     initSeason, skills, bossWeek, streak, comebackOpen, rivalFactor, rivalDay, rival, form,
-    hardAllowed, saveProtocol, taper
+    hardAllowed, saveProtocol, taper,
+    rivalSeries, branchWeeks, formDays, TESTS, testSeries, TITLES, titles, chapter
   };
 })();
 if (typeof module !== 'undefined') module.exports = RPG;
@@ -2985,7 +3097,7 @@ const RPG_ICON = {
   coach: '<path d="M4 5h16v11H9l-5 4z"/>'
 };
 const RPG_LEGACY = { fight: 'Fight-Infos und Kampfplan', fortschritt: 'Fortschritt (alt)', tools: 'Tools: Timer, Uhr-Daten, Health', essen: 'Essen', journal: 'Tagebuch', profil: 'Profil, Sicherung, KI-Schlüssel' };
-let RPGX = { q: null, prot: null, busy: false, fx: null };
+let RPGX = { q: null, prot: null, busy: false, fx: null, br: null, wk: null, test: false };
 const RPG_LOCK = '<svg class="r-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const rpgSave0 = save; save = function () { RPQC = {}; RPDC = {}; if (typeof RPSC !== 'undefined') RPSC = {}; return rpgSave0.apply(this, arguments); };
 
@@ -3052,7 +3164,7 @@ function rpgEnable() {
   const f = S.fn || {}, t = today();
   if (!S.rpg || !S.rpg.start) {
     const start = f.since && f.since <= t ? f.since : t;
-    S.rpg = Object.assign(RPG.create({ start, fight: f.fight || '2027-06-12' }), { ifThen: null, made: t });
+    S.rpg = Object.assign(RPG.create({ start, fight: f.fight || '2027-06-12' }), { ifThen: null, made: t, chap: t.slice(0, 7) });
     rpgSyncSafety();
     RPQC = {}; RPDC = {};
     RPG.initSeason(S.rpg, rpgP);
@@ -3130,7 +3242,7 @@ function rpgBossBar() {
     return `<span class="r-bf ${cls}${f.d === t ? ' now' : ''}" aria-label="${WD[i]} ${lab}"><i>${f.s === 'lock' ? RPG_LOCK : f.s === 'rest' ? '☾' : f.ok ? '✓' : ''}</i><small>${WD[i]}</small></span>`;
   };
   const head = fd ? 'Wochenboss' : b.defeated ? 'Wochenboss besiegt' : 'Wochenboss · ' + Math.min(b.n, 4) + ' von 4';
-  return `<section class="r-card r-boss" aria-label="Wochenboss und Rivale"><div class="r-bossh"><p class="r-label">${esc(head)}</p>${rpgRivalLine()}</div><div class="r-bfs">${b.fields.map(cell).join('')}</div></section>`;
+  return `<button class="r-card r-boss r-press" data-tab="boss" aria-label="Wochenboss und Rivale: Details"><div class="r-bossh"><p class="r-label">${esc(head)}</p>${rpgRivalLine()}</div><div class="r-bfs">${b.fields.map(cell).join('')}</div></button>`;
 }
 function rpgRivalLine() {
   if (rpgFightDay()) return '';
@@ -3166,20 +3278,13 @@ function rpgHeute() {
    ${p.sides.length ? `<div class="r-list">${rpgSideRows(p)}</div>` : ''}
    ${rpgBossBar()}</main>${rpgMainButton(p)}`;
 }
-function rpgWeg() {   /* Übergang bis Etappe 4: Fight Night, Äste, Form */
-  const t = today(), dd = RPG.days(t, S.rpg.fight), sk = RPG.skills(S.rpg), f = RPG.form(S.rpg, rpgP, t), fd = rpgFightDay();
-  return `<main class="wrap r-view"><div class="r-top"><h1 class="r-title">Weg</h1>${rpgAvatar()}</div>
-   <section class="r-card"><p class="r-label">Fight Night · ${esc(new Date(S.rpg.fight + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }))}</p><p class="r-num r-hero">${fd ? 'Heute' : dd > 0 ? esc(String(dd)) : '–'}</p><p class="r-label">${fd ? '' : 'Tage'}</p></section>
-   <h2 class="r-h">Skilltree</h2><div class="r-list">${sk.map(s => `<div class="r-row r-sk${s.top ? ' top' : ''}"><span class="r-rowt"><b>${esc(s.name)} · Stufe ${s.level}</b><small>${fd ? '' : esc(s.text.replace(/^[^:]+: /, ''))}</small><span class="r-bar" aria-hidden="true"><i style="width:${Math.round(s.pct * 100)}%"></i></span></span></div>`).join('')}</div>
-   <h2 class="r-h">Form</h2><section class="r-card"><p class="r-num r-big">${f.pct == null || fd ? '–' : f.pct + ' %'}</p><p class="r-label">erfüllte Trainingstage der letzten 14 Tage</p></section>
-   <p class="r-label" style="margin-top:16px">Skilltree, Wochenboss, Rivale und Testwerte bekommen in Etappe 4 ihre eigenen Seiten.</p></main>`;
-}
 function rpgCoach() {
   return `<main class="wrap r-view"><div class="r-top"><h1 class="r-title">Coach</h1>${rpgAvatar()}</div>${coachCard(today())}
    <p class="r-label" style="margin-top:16px">Der neue Coach mit Mikrofon-Button und 3 Vorschlags-Chips kommt in Etappe 7.</p></main>`;
 }
 function rpgMe() {
-  return `<main class="wrap r-view"><div class="r-top"><h1 class="r-title">${esc(S.name || 'Profil')}</h1></div>
+  const tt = RPG.titles(S.rpg, rpgP, today()).filter(x => x.got).pop();
+  return `<main class="wrap r-view"><div class="r-top"><h1 class="r-title">${esc(S.name || 'Profil')}</h1></div>${tt ? `<p class="r-label">Titel: ${esc(tt.name)}</p>` : ''}
    <h2 class="r-h">Bereiche</h2><div class="r-list">${Object.entries(RPG_LEGACY).map(([k, v]) => `<button class="r-row r-press" data-tab="${k}"><span class="r-rowt"><b>${esc(v)}</b></span><span class="r-chev" aria-hidden="true">›</span></button>`).join('')}</div>
    <h2 class="r-h">Sicherheitsregeln</h2><section class="r-card"><p class="r-label" style="margin:0 0 8px">Lesbar, nicht änderbar. Sie gehen jeder Spielregel vor.</p>${RPG.SAFETY.map(x => `<p class="r-goal" style="margin:0 0 8px">${esc(x)}</p>`).join('')}</section>
    <h2 class="r-h">Oberfläche</h2><div class="r-list"><button class="r-row r-press" data-ract="off"><span class="r-rowt"><b>Zur bisherigen Oberfläche</b><small>Dein Fortschritt bleibt in beiden erhalten.</small></span></button></div></main>`;
@@ -3321,7 +3426,7 @@ function rpgFinish(d, id, o) {
   if (!q) { view = 'heute'; rpgRerender(); return; }
   const type = o.variant === 'verein' && q.alt === 'verein' ? 'verein' : q.type, br = RPG.BRANCHES.includes(type) ? type : null;
   const sk0 = br ? RPG.skills(S.rpg).find(s => s.b === br) : null, t = today();
-  const b0 = RPG.bossWeek(S.rpg, rpgP, RPG.mon(t), t);
+  const b0 = RPG.bossWeek(S.rpg, rpgP, RPG.mon(t), t), t0 = rpgTitlesGot();
   const r = rpgComplete(d, id, o);
   if (!r.ok) { rpgRerender(); return; }
   if (S.rpg.run && S.rpg.run.id === id) S.rpg.run = null;
@@ -3329,7 +3434,7 @@ function rpgFinish(d, id, o) {
   save(); view = 'heute';
   if (q.role !== 'main') { rpgRerender(); return; }        // Nebenquest: ruhig
   const sk1 = br ? RPG.skills(S.rpg).find(s => s.b === br) : null;
-  RPGX.fx = { d, id, xp: r.xp, sk0, sk1, up: !!(sk0 && sk1 && sk1.level > sk0.level), b0, b1: RPG.bossWeek(S.rpg, rpgP, RPG.mon(t), t), prot: !!r.needsProtocol };
+  RPGX.fx = { d, id, xp: r.xp, sk0, sk1, up: !!(sk0 && sk1 && sk1.level > sk0.level), b0, b1: RPG.bossWeek(S.rpg, rpgP, RPG.mon(t), t), prot: !!r.needsProtocol, newT: RPG.titles(S.rpg, rpgP, t).filter(x => x.got && !t0.includes(x.id)).map(x => x.name) };
   rpgRerender(); rpgFxPlay();
 }
 function rpgFxSheet() {
@@ -3354,6 +3459,7 @@ function rpgFxSheet() {
    <p class="r-num r-hero" id="r_fxn">${fd ? 'Geschafft' : x.played ? '+' + x.xp + ' XP' : '+0 XP'}</p>
    ${skill}
    <p class="r-label" style="margin-top:16px">${esc(bossTxt)}</p><div class="r-bfs">${cells}</div>
+   ${x.newT && x.newT.length ? `<p class="r-goal r-newt">Neuer Titel: <b>${esc(x.newT.join(', '))}</b></p>` : ''}
    ${rpe}
    <button class="r-btn r-btn2 r-press" data-rfx="ok">${x.prot ? 'Protokoll' : 'Weiter'}</button></section></div>`;
 }
@@ -3388,6 +3494,178 @@ function rpgFxEnd() {
 /* Tap irgendwo in die Sequenz (außer auf Knöpfe) springt ans Ende */
 document.addEventListener('click', e => { if (rpgOn() && e.target.closest && e.target.closest('.r-fx') && !e.target.closest('button')) rpgFxEnd(); });
 
+/* ---------- Etappe 4: Weg, Ast-Detail, Wochenboss/Rivale, Testwerte, Kapitel, Titel ---------- */
+const rpgN = v => String(v).replace('.', ',');
+const rpgDM = d => new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+const rpgKW = d => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + 3 - (t.getUTCDay() + 6) % 7); const w1 = new Date(Date.UTC(t.getUTCFullYear(), 0, 4)); return 1 + Math.round(((t - w1) / 864e5 - 3 + (w1.getUTCDay() + 6) % 7) / 7); };
+const rpgDots = lv => `<span class="r-dots5" role="img" aria-label="Stufe ${lv} von 5">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= lv ? 'on' : ''}"></i>`).join('')}</span>`;
+const rpgTitlesGot = () => RPG.titles(S.rpg, rpgP, today()).filter(t => t.got).map(t => t.id);
+function rpgNextTest() {
+  const t = today(), w = (typeof TESTW !== 'undefined' ? TESTW : []).find(m => RPG.add(m, 6) >= t);
+  return w ? { m: w, now: w <= t } : null;
+}
+/* Kleine Linie: letzter Wert als Punkt, Richtwert gestrichelt (Leitfaden: letzter Wert + Trendpfeil + kleine Linie) */
+function rpgSpark(pts, goal, w = 88, h = 32) {
+  if (!pts.length) return `<svg class="r-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"></svg>`;
+  const vs = pts.map(p => p.v).concat(goal != null ? [goal] : []);
+  let lo = Math.min(...vs), hi = Math.max(...vs); if (hi === lo) { hi += 1; lo -= 1; }
+  const x = i => pts.length === 1 ? w - 6 : 6 + i * (w - 12) / (pts.length - 1), y = v => h - 6 - (v - lo) * (h - 12) / (hi - lo);
+  const g = goal != null ? `<line x1="0" x2="${w}" y1="${y(goal).toFixed(1)}" y2="${y(goal).toFixed(1)}" stroke="var(--r-tx2)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".7"/>` : '';
+  const line = pts.length > 1 ? `<polyline points="${pts.map((p, i) => x(i).toFixed(1) + ',' + y(p.v).toFixed(1)).join(' ')}" fill="none" stroke="var(--r-tx2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` : '';
+  const L = pts.length - 1;
+  return `<svg class="r-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${g}${line}<circle cx="${x(L).toFixed(1)}" cy="${y(pts[L].v).toFixed(1)}" r="4" fill="var(--r-tx)" stroke="var(--r-s2)" stroke-width="2"/></svg>`;
+}
+function rpgTestRow(def) {
+  const f = S.fn || {}, r = RPG.testSeries(f.tests, def.k), kg = (f.kg || []).slice(-1)[0];
+  const goal = def.k === 'pu' ? Math.round((kg ? kg.kg : 88) * 0.25) : def.goal;
+  const arrow = { up: '↑', down: '↓', flat: '→' }[r.trend] || '';
+  const word = r.good === true ? 'besser' : r.good === false ? 'schlechter' : r.trend === 'flat' ? 'gleich' : r.last ? 'erster Wert' : 'noch kein Wert';
+  const sub = [def.goalTxt + (def.k === 'pu' ? ' (ca. ' + goal + ' kg)' : ''), r.last ? 'zuletzt ' + rpgDM(r.last.d) : ''].filter(Boolean).join(' · ');
+  return `<div class="r-row r-test"><span class="r-rowt"><b>${esc(def.name)}</b><small>${esc(sub)}</small></span>
+   <span class="r-tv"><span class="r-num">${r.last ? esc(rpgN(r.last.v)) : '–'}</span><small>${esc(def.unit)}</small><small class="r-tr">${esc((arrow ? arrow + ' ' : '') + word)}</small></span>${rpgSpark(r.s, goal)}</div>`;
+}
+function rpgTestsBlock(br) {
+  const defs = RPG.TESTS.filter(t => !br || t.br === br); if (!defs.length) return '';
+  const nt = rpgNextTest();
+  const foot = nt ? (nt.now ? 'Diese Woche ist Testwoche. An einem frischen Tag testen, nicht vor dem Sparring.' : 'Nächster Test: Woche ab ' + rpgDM(nt.m)) : 'Keine weiteren Testwochen bis zur Fight Night.';
+  return `<h2 class="r-h">Testwerte</h2><div class="r-list">${defs.map(rpgTestRow).join('')}</div>
+   <p class="r-label" style="margin-top:8px">${esc(foot)}</p>
+   <button class="r-btn r-btn2 r-press" data-ract="topen" style="margin-top:8px">Testwerte eintragen</button>`;
+}
+function rpgFormStrip(days) {
+  const cls = { done: 'ok', rest: 'rec', lock: 'lck', pre: 'pre', miss: 'miss', open: 'open' }, lab = { done: 'erfüllt', rest: 'Ruhetag', lock: 'Sperrtag', pre: 'vor dem Start', miss: 'verpasst', open: 'offen' };
+  return `<div class="r-fstrip">${days.map(x => `<i class="${cls[x.s]}" title="${esc(rpgDM(x.d) + ': ' + lab[x.s])}"></i>`).join('')}</div>`;
+}
+function rpgWeg() {
+  const t = today(), st = S.rpg, dd = RPG.days(t, st.fight), sk = RPG.skills(st), f = RPG.form(st, rpgP, t), fd = rpgFightDay(), c = RPG.chapter(st, t);
+  const w = (fnWk(t) || {}), ti = RPG.titles(st, rpgP, t), got = ti.filter(x => x.got).length;
+  const rows = sk.map(s => `<button class="r-row r-sk r-press${s.top ? ' top' : ''}" data-rast="${s.b}">
+     <span class="r-rowt">${s.top ? '<small class="r-next">Nächstes Level-up</small>' : ''}<b>${esc(s.name)} · Stufe ${s.level}</b>${rpgDots(s.level)}
+     <span class="r-bar" aria-hidden="true"><i style="width:${Math.round(s.pct * 100)}%"></i></span><small>${fd ? '' : esc(s.text.replace(/^[^:]+: /, ''))}</small></span><span class="r-chev" aria-hidden="true">›</span></button>`).join('');
+  return `<main class="wrap r-view"><div class="r-top"><h1 class="r-title">Weg</h1>${rpgAvatar()}</div>
+   <section class="r-card"><p class="r-label">Fight Night · ${esc(new Date(st.fight + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }))}</p>
+    <p class="r-num r-hero">${fd ? 'Heute' : dd > 0 ? esc(String(dd)) : '–'}</p><p class="r-label">${fd ? 'Viel Erfolg.' : (dd > 0 ? 'Tage · ' : '') + 'Kapitel ' + c.n + ' von ' + c.total + (w.lab ? ' · ' + esc(w.lab) : '')}</p></section>
+   <h2 class="r-h">Skilltree</h2><div class="r-list">${rows}</div>
+   <h2 class="r-h">Form</h2><section class="r-card"><p class="r-num r-big">${f.pct == null || fd ? '–' : f.pct + ' %'}</p>${rpgFormStrip(RPG.formDays(st, rpgP, t))}
+    <p class="r-label" style="margin-top:8px">Erfüllte Trainingstage der letzten 14 Tage. Ruhe- und Sperrtage zählen nicht.</p></section>
+   ${fd ? '' : rpgTestsBlock()}
+   <h2 class="r-h">Titel · ${got} von ${ti.length}</h2><div class="r-list">${ti.map(x => `<div class="r-row r-ti${x.got ? ' got' : ''}"><span class="r-box" aria-hidden="true">${x.got ? '✓' : ''}</span><span class="r-rowt"><b>${esc(x.name)}</b><small>${esc(x.cond)}</small></span></div>`).join('')}</div></main>`;
+}
+/* Ast-Detail: Stufen, Verlauf, passende Testwerte */
+function rpgBars(weeks, unit1, unit) {
+  const W = 320, H = 120, B = 22, T = 18, n = weeks.length, max = Math.max(1, ...weeks.map(w => w.reps));
+  const slot = (W - 8) / Math.max(n, 1), bw = Math.min(24, slot - 2);
+  const bars = weeks.map((w, i) => {
+    const h = Math.round((H - B - T) * w.reps / max), x = 4 + i * slot + (slot - bw) / 2, y = H - B - h, last = i === n - 1;
+    const r = Math.min(4, h);
+    const path = h ? `M${x.toFixed(1)} ${H - B}V${(y + r).toFixed(1)}Q${x.toFixed(1)} ${y} ${(x + r).toFixed(1)} ${y}H${(x + bw - r).toFixed(1)}Q${(x + bw).toFixed(1)} ${y} ${(x + bw).toFixed(1)} ${(y + r).toFixed(1)}V${H - B}Z` : '';
+    return `<g><title>KW ${rpgKW(w.m)}: ${w.reps} ${w.reps === 1 ? unit1 : unit}</title>${path ? `<path d="${path}" fill="${last ? 'var(--r-tx)' : 'var(--r-tx2)'}"/>` : ''}
+     ${last ? `<text x="${(x + bw / 2).toFixed(1)}" y="${Math.max(12, y - 5)}" text-anchor="middle" class="r-svgv">${w.reps}</text>` : ''}
+     ${i === 0 || last ? `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle" class="r-svgl">KW ${rpgKW(w.m)}</text>` : ''}</g>`;
+  }).join('');
+  return `<svg class="r-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(unit)} pro Woche"><line x1="0" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="#2A2E36" stroke-width="1"/>${bars}</svg>`;
+}
+function rpgAst() {
+  const b = RPGX.br, st = S.rpg, s = RPG.skills(st).find(x => x.b === b), fd = rpgFightDay(), t = today();
+  if (!s) { view = 'weg'; return rpgWeg(); }
+  const U = RPG.UNIT[b], U1 = { sack: 'Runde', schatten: 'Runde', kraft: 'Satz', lauf: 'km', nacken: 'Satz' }[b] || U;
+  const wk = RPG.branchWeeks(st, b, t), cur = wk.length ? wk[wk.length - 1].reps : 0;
+  const thr = st.thr[b], steps = [0, ...thr].map((x, i) => `<div class="r-row r-stufe${s.level > i ? ' got' : ''}"><span class="r-box" aria-hidden="true">${s.level > i ? '✓' : ''}</span><span class="r-rowt"><b>Stufe ${i + 1}</b><small>${i === 0 ? 'Start' : fd ? '' : 'ab ' + x + ' ' + U}</small></span></div>`).join('');
+  return `<main class="wrap r-view"><div class="r-top"><button class="r-back r-press" data-tab="weg">‹ Weg</button></div>
+   <h1 class="r-title">${esc(s.name)}</h1><p class="r-label" style="margin-top:4px">Stufe ${s.level} von 5</p>
+   <section class="r-card">${rpgDots(s.level)}<span class="r-bar" aria-hidden="true"><i style="width:${Math.round(s.pct * 100)}%"></i></span>
+    <p class="r-goal">${fd ? esc(s.name + ' · Stufe ' + s.level) : esc(s.text)}</p><p class="r-label" style="margin-top:8px">Stufe 5 heißt: rund 85 % des Saisonplans bis zur Fight Night geschafft.</p></section>
+   ${fd ? '' : `<h2 class="r-h">Verlauf</h2><section class="r-card"><p class="r-label">${esc(U)} pro Woche · diese Woche ${cur} ${cur === 1 ? U1 : U}</p>${rpgBars(wk, U1, U)}</section>`}
+   ${fd ? '' : rpgTestsBlock(b)}
+   <h2 class="r-h">Stufen</h2><div class="r-list">${steps}</div></main>`;
+}
+/* Wochenboss und Rivale (Leitfaden: Boss-Leben sinkt pro erfülltem Tag; Rivale als Wochen-XP-Linie, eine Differenzzahl, Countdown) */
+function rpgRivalChart(ser, sel) {
+  const W = 320, H = 160, L = 6, R = 58, T = 14, B = 26, n = ser.length;
+  const max = Math.max(1, ...ser.map(s => Math.max(s.me, s.riv)));
+  const x = i => n === 1 ? L + (W - L - R) / 2 : L + i * (W - L - R) / (n - 1), y = v => T + (H - T - B) * (1 - v / max);
+  const path = k => ser.map((s, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(s[k]).toFixed(1)).join(' ');
+  const e = n - 1; let ym = y(ser[e].me), yr = y(ser[e].riv);
+  let lm = ym + 4, lr = yr + 4; if (Math.abs(lm - lr) < 15) { if (ym <= yr) { lm = (ym + yr) / 2 - 4; lr = lm + 15; } else { lr = (ym + yr) / 2 - 4; lm = lr + 15; } }
+  const hits = ser.map((s, i) => { const x0 = i ? (x(i - 1) + x(i)) / 2 : 0, x1 = i < e ? (x(i) + x(i + 1)) / 2 : W - R + 10; return `<rect data-rwk="${i}" x="${x0.toFixed(1)}" y="0" width="${(x1 - x0).toFixed(1)}" height="${H}" fill="transparent"/>`; }).join('');
+  const cross = sel != null && ser[sel] ? `<line x1="${x(sel).toFixed(1)}" x2="${x(sel).toFixed(1)}" y1="${T}" y2="${H - B}" stroke="var(--r-tx2)" stroke-width="1"/>` : '';
+  const dot = (k, col) => `<circle cx="${x(e).toFixed(1)}" cy="${y(ser[e][k]).toFixed(1)}" r="4" fill="${col}" stroke="var(--r-s1)" stroke-width="2"/>`;
+  return `<svg class="r-chart r-rch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wochen-XP: du gegen den Rivalen">
+   <line x1="0" x2="${W - R + 6}" y1="${H - B}" y2="${H - B}" stroke="#2A2E36" stroke-width="1"/>${cross}
+   <path d="${path('riv')}" fill="none" stroke="var(--r-riv)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="${path('me')}" fill="none" stroke="var(--r-tx)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+   ${dot('riv', 'var(--r-riv)')}${dot('me', 'var(--r-tx)')}
+   <text x="${(x(e) + 9).toFixed(1)}" y="${lm.toFixed(1)}" class="r-svgv">Du</text><text x="${(x(e) + 9).toFixed(1)}" y="${lr.toFixed(1)}" class="r-svgl">Rivale</text>
+   <text x="${x(0).toFixed(1)}" y="${H - 7}" class="r-svgl" text-anchor="${n === 1 ? 'middle' : 'start'}">KW ${rpgKW(ser[0].m)}</text>${n > 1 ? `<text x="${x(e).toFixed(1)}" y="${H - 7}" class="r-svgl" text-anchor="end">KW ${rpgKW(ser[e].m)}</text>` : ''}
+   ${hits}</svg>`;
+}
+function rpgBoss() {
+  const t = today(), st = S.rpg, b = RPG.bossWeek(st, rpgP, RPG.mon(t), t), fd = rpgFightDay(), p = rpgDay(t);
+  const WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], cls = { done: 'ok', rest: 'rec', lock: 'lck', pre: 'ok', miss: 'miss', open: 'open' }, lab = { done: 'erfüllt', rest: 'Ruhetag', lock: 'Sperrtag', pre: 'vor dem Start', miss: 'verpasst', open: 'offen' };
+  const cells = b.fields.map((f, i) => `<span class="r-bf ${cls[f.s]}${f.d === t ? ' now' : ''}" aria-label="${WD[i]} ${lab[f.s]}"><i>${f.s === 'lock' ? RPG_LOCK : f.s === 'rest' ? '☾' : f.ok ? '✓' : ''}</i><small>${WD[i]}</small></span>`).join('');
+  const open = b.fields.filter(f => f.s === 'open').length;
+  const msg = b.defeated ? 'Besiegt. Montag kommt ein neuer Boss.' : b.lost ? 'Diese Woche entkommt er. Montag kommt ein neuer Boss, deine Serie bekommt eine Chance über Freeze oder Comeback-Quest.' : fd ? 'Ruhe- und Sperrtage zählen als erfüllt.' : 'Noch ' + b.need + ' erfüllte ' + (b.need === 1 ? 'Tag' : 'Tage') + ' nötig, ' + open + ' ' + (open === 1 ? 'Tag' : 'Tage') + ' offen.';
+  const hp = [0, 1, 2, 3].map(i => `<i class="${i < b.hp ? 'on' : ''}"></i>`).join('');
+  let riv = '';
+  if (!fd) {
+    const r = RPG.rival(st, rpgP, t), ser = RPG.rivalSeries(st, rpgP, t), sel = RPGX.wk != null && ser[RPGX.wk] ? RPGX.wk : ser.length - 1, s = ser[sel];
+    const n = (r.pct > 0 ? '+' : r.pct < 0 ? '−' : '±') + Math.abs(r.pct) + ' %', dd = RPG.days(t, st.fight);
+    riv = `<h2 class="r-h">Rivale</h2><section class="r-card">
+     <p class="r-num r-hero r-rivh">${esc(n)}</p><p class="r-label">${r.pct > 0 ? 'vor dem Rivalen' : r.pct < 0 ? 'hinter dem Rivalen' : 'gleichauf mit dem Rivalen'} · seit Saisonstart</p>
+     <div class="r-legend"><span><i style="background:var(--r-tx)"></i>Du</span><span><i style="background:var(--r-riv)"></i>Rivale</span></div>
+     ${rpgRivalChart(ser, sel)}
+     <p class="r-label" id="r_rwk">KW ${rpgKW(s.m)}: du ${s.me} XP · Rivale ${s.riv} XP</p>
+     <details class="r-plan r-tab"><summary>Als Tabelle</summary><table><thead><tr><th>Woche</th><th>Du</th><th>Rivale</th></tr></thead><tbody>${ser.map(x => `<tr><td>KW ${rpgKW(x.m)}</td><td>${x.me} XP</td><td>${x.riv} XP</td></tr>`).join('')}</tbody></table></details>
+     <p class="r-goal" style="font-size:var(--r-f-label);color:var(--r-tx2)">Der Rivale ist deine Zielkurve: Er startet bei 70 % des Plans und steigt bis zum Camp-Start am 12.04. auf 100 %. An Sperr- und Krankheitstagen pausiert er.</p>
+     <p class="r-label" style="margin-top:8px">${dd > 0 ? 'Fight Night in ' + dd + ' Tagen · 12. Juni 2027' : ''}</p></section>`;
+  }
+  const dn = (st.log[t] || {})[p.main.id];
+  const cta = dn ? `<button class="r-btn r-btn2" disabled>Heute schon erledigt ✓</button>` : `<button class="r-btn r-hlb r-press" data-rstart="${esc(p.main.id)}">Heute Schaden machen</button>`;
+  return `<main class="wrap r-view"><div class="r-top"><button class="r-back r-press" data-tab="heute">‹ Heute</button>${rpgAvatar()}</div>
+   <h1 class="r-title">Wochenboss</h1><p class="r-label" style="margin-top:4px">KW ${rpgKW(b.m)} · ${esc(rpgDM(b.m))} – ${esc(rpgDM(RPG.add(b.m, 6)))}</p>
+   <section class="r-card"><div class="r-bossh"><p class="r-label">Boss-Leben</p><p class="r-label">${b.defeated ? 'besiegt' : fd ? '' : b.hp + ' von 4'}</p></div>
+    <div class="r-hp${b.defeated ? ' dead' : ''}" aria-hidden="true">${hp}</div><div class="r-bfs">${cells}</div>
+    <p class="r-goal">${esc(msg)}</p><p class="r-label" style="margin-top:4px">Ruhe- und Sperrtage zählen als erfüllt. Verpasst heißt nur: Boss entkommt, keine XP weg.</p></section>
+   ${riv}</main><div class="r-cta">${cta}</div>`;
+}
+/* Testwerte eintragen (Sheet, alle Felder optional, mindestens eins) */
+const RPG_TF = [['cmj', 'Sprung (cm)'], ['pu', 'Klimmzug + kg'], ['rhr', 'Ruhepuls'], ['hrr', 'Pulsabfall in 60 s']];
+function rpgTestSheet() {
+  const cur = ((S.fn || {}).tests || {})[today()] || {};
+  return `<div class="r-sheetbg"><section class="r-sheet" role="dialog" aria-modal="true" aria-label="Testwerte eintragen">
+   <h2 class="r-h" style="margin-top:0">Testwerte von heute</h2><p class="r-label">Trag ein, was du gemessen hast. Ein Wert reicht.</p>
+   <div class="r-tgrid">${RPG_TF.map(([k, l]) => `<label class="r-lab" for="r_t_${k}">${esc(l)}<input class="r-in" id="r_t_${k}" type="number" inputmode="decimal" step="0.5" value="${cur[k] != null ? esc(String(cur[k])) : ''}"></label>`).join('')}</div>
+   <button class="r-btn r-hlb r-press" data-ract="tsave">Speichern</button><button class="r-link r-press" data-ract="tclose" style="display:block;margin:8px auto 0">Abbrechen</button></section></div>`;
+}
+/* Kapitel-Bildschirm zum Monatsbeginn (Fresh-Start-Effekt) */
+function rpgChapterDue() {
+  const t = today(), st = S.rpg;
+  return view === 'heute' && !!st.ifThen && t >= st.start && t <= st.fight && st.chap !== t.slice(0, 7);
+}
+function rpgChapterSheet() {
+  const t = today(), st = S.rpg, c = RPG.chapter(st, t), fd = rpgFightDay();
+  let d = t.slice(0, 8) + '01'; while (RPG.dow(d) !== 0) d = RPG.add(d, 1); if (d < st.start) d = st.start; if (d > st.fight) d = t;
+  const w = fnWk(d) || {}, W = w.W || {};
+  const month = new Date(t + 'T12:00:00').toLocaleDateString('de-DE', { month: 'long' });
+  let prev = '';
+  if (c.n > 1) {
+    const pm = RPG.add(t.slice(0, 8) + '01', -1).slice(0, 7); let won = 0, all = 0;
+    for (let m = RPG.mon(st.start); m < RPG.mon(t); m = RPG.add(m, 7)) if (RPG.add(m, 6).slice(0, 7) === pm) { all++; if (RPG.bossWeek(st, rpgP, m, t).defeated) won++; }
+    if (all) prev = 'Letztes Kapitel: ' + won + ' von ' + all + ' Wochenbossen besiegt.';
+  }
+  const dd = RPG.days(t, st.fight);
+  return `<div class="r-sheetbg"><section class="r-sheet r-chap" role="dialog" aria-modal="true" aria-label="Neues Kapitel">
+   <p class="r-label">Kapitel ${c.n} von ${c.total} · ${esc(month)}</p>
+   <h1 class="r-title">${esc(W.f || w.lab || 'Neues Kapitel')}</h1>
+   ${w.lab ? `<p class="r-label" style="margin-top:6px">${esc(w.lab)}</p>` : ''}
+   ${W.m ? `<p class="r-goal">„${esc(W.m)}“</p>` : ''}
+   ${fd ? '' : `<p class="r-num r-hero">${dd}</p><p class="r-label">Tage bis zur Fight Night</p>`}
+   ${prev && !fd ? `<p class="r-goal">${esc(prev)}</p>` : ''}
+   <button class="r-btn r-hlb r-press" data-ract="chap">Los geht's</button></section></div>`;
+}
+/* Tap auf eine Woche der Rivalen-Kurve zeigt deren Werte */
+document.addEventListener('click', e => { const h = e.target.closest && e.target.closest('[data-rwk]'); if (h && rpgOn()) { RPGX.wk = +h.dataset.rwk; rpgRerender(true); } });
+
 /* ---------- Sparring-Protokoll (Pflichtteil; Chips und Sprachnotiz folgen in Etappe 5) ---------- */
 function rpgProtSheet() {
   if (!RPGX.prot && S.rpg.pend) RPGX.prot = { d: S.rpg.pend.d, id: S.rpg.pend.id };
@@ -3405,17 +3683,19 @@ function rpgProtSheet() {
 /* ---------- Tabs und Rahmen ---------- */
 function rpgTabs() {
   const n = document.getElementById('tabs'); n.hidden = (!!S.rpg && !S.rpg.ifThen) || view === 'rq'; n.classList.add('r-tabs');
-  n.innerHTML = Object.keys(RPG_TABS).map(k => `<button data-tab="${k}" class="${view === k ? 'on' : ''}" aria-current="${view === k ? 'page' : 'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RPG_ICON[k]}</svg>${RPG_TABS[k]}</button>`).join('');
+  const cur = { rq: 'heute', boss: 'heute', ast: 'weg' }[view] || view;
+  n.innerHTML = Object.keys(RPG_TABS).map(k => `<button data-tab="${k}" class="${cur === k ? 'on' : ''}" aria-current="${cur === k ? 'page' : 'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RPG_ICON[k]}</svg>${RPG_TABS[k]}</button>`).join('');
 }
 function rpgFrame(html) {
   document.documentElement.dataset.ui = 'rpg';
   if (!document.getElementById('rpgt')) { const s = document.createElement('style'); s.id = 'rpgt'; s.textContent = rpgTokenCSS(); document.head.append(s); }
   const back = RPG_LEGACY[view] ? `<div class="wrap r-legacy"><button class="r-back r-press" data-tab="me">‹ Profil</button></div>` : '';
   setTimeout(rpgTimerLoop);
-  return back + html + (RPGX.fx ? rpgFxSheet() : rpgProtSheet());
+  const sheet = RPGX.fx ? rpgFxSheet() : (rpgProtSheet() || (RPGX.test ? rpgTestSheet() : rpgChapterDue() ? rpgChapterSheet() : ''));
+  return back + html + sheet;
 }
 function rpgView(k, c) {
-  const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest }[k];
+  const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest, boss: rpgBoss, ast: rpgAst }[k];
   const old = { fight: fnOn() ? vFightFN : vFight, fortschritt: fnOn() ? vFortFN : vFortschritt, tools: vTools, essen: vEssen, journal: vJournal, profil: vProfil }[k];
   if (!own && !old) view = 'heute';
   return rpgFrame(own ? own() : old ? old(c) : rpgHeute());
@@ -3444,6 +3724,20 @@ function rpgClick(b, ds) {
     if (p.main.type === 'erholung') { rpgFinish(p.d, p.main.id, {}); return true; }
     RPGX.q = ds.rstart; view = 'rq'; window.scrollTo(0, 0); render(); return true;
   }
+  if (ds.rast) { RPGX.br = ds.rast; view = 'ast'; window.scrollTo(0, 0); render(); return true; }
+  if (ds.ract === 'chap') { S.rpg.chap = today().slice(0, 7); save(); rpgRerender(); return true; }
+  if (ds.ract === 'topen') { RPGX.test = true; rpgRerender(true); return true; }
+  if (ds.ract === 'tclose') { RPGX.test = false; rpgRerender(true); return true; }
+  if (ds.ract === 'tsave') {
+    const tv = {};
+    for (const [k] of RPG_TF) { const el = document.getElementById('r_t_' + k), v = el ? String(el.value).replace(',', '.').trim() : ''; if (v !== '' && isFinite(+v)) tv[k] = +v; }
+    if (!Object.keys(tv).length) { toast('Trag mindestens einen Wert ein.'); return true; }
+    S.fn = S.fn || {}; S.fn.tests = S.fn.tests || {}; S.fn.tests[today()] = Object.assign({}, S.fn.tests[today()] || {}, tv);
+    RPGX.test = false; save();
+    let fo = []; try { const kg = (S.fn.kg || []).slice(-1)[0]; fo = fnTestFolge(tv, kg && kg.kg); } catch (e) { }
+    toast('Testwerte gespeichert.' + (fo.length ? ' Folge fürs Training: ' + fo.join(' · ') : ''));
+    rpgRerender(true); return true;
+  }
   if (ds.rq) { RPGX.q = ds.rq; view = 'rq'; window.scrollTo(0, 0); render(); return true; }
   if (ds.rside) {           /* Nebenquests: ruhiges Abhaken ohne Animation (Juice nur einmal am Tag) */
     const d = today(), L = S.rpg.log[d] || {};
@@ -3468,11 +3762,12 @@ function rpgClick(b, ds) {
     rpgHaptic(RPGT.haptic.tap); rpgRerender(true); return true;
   }
   if (ds.ract === 'psave') {
-    const x = RPGX.prot, r = RPG.saveProtocol(S.rpg, x.d, { int: x.int, head: x.head === 'ja', ko: x.ko === 'ja' });
+    const x = RPGX.prot, tp = rpgTitlesGot(), r = RPG.saveProtocol(S.rpg, x.d, { int: x.int, head: x.head === 'ja', ko: x.ko === 'ja' });
     if (!r.ok) { toast(r.err === 'hart_gesperrt' ? 'Diese Woche gab es schon ein hartes Sparring. Nächstes ab Montag.' : 'Bitte alles beantworten.'); return true; }
     if (x.head === 'ja') { try { fnLockSet(x.ko === 'ja' ? 'ko' : 'sym', x.d); } catch (e) { } }   // bisherige Oberfläche kennt die Sperre auch
     RPGX.prot = null; S.rpg.pend = null; save();
-    toast(x.head === 'ja' ? 'Gespeichert. Heute und morgen zählt Erholung, Sparring bleibt bis zur ärztlichen Freigabe gesperrt.' : 'Protokoll gespeichert.');
+    const nt = RPG.titles(S.rpg, rpgP, today()).filter(z => z.got && !tp.includes(z.id)).map(z => z.name);
+    toast((x.head === 'ja' ? 'Gespeichert. Heute und morgen zählt Erholung, Sparring bleibt bis zur ärztlichen Freigabe gesperrt.' : 'Protokoll gespeichert.') + (nt.length ? ' Neuer Titel: ' + nt.join(', ') + '.' : ''));
     rpgRerender(); return true;
   }
   return false;
