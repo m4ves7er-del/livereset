@@ -525,6 +525,31 @@ button.r-lockc{font:inherit;font-size:var(--r-f-label);min-height:var(--r-hit-mi
 .r-sw.on{background:var(--r-rec,#34c759)}
 .r-sw.on::after{transform:translateX(20px)}
 @media (prefers-reduced-motion:reduce){.r-sw,.r-sw::after{transition:none}}
+/* ---------- Etappe 7: Coach und Einstellungen ---------- */
+.r-chat{display:flex;flex-direction:column;gap:var(--r-sp1);margin:var(--r-gap) 0}
+.r-msg{max-width:86%;padding:var(--r-sp2);border-radius:var(--r-rad-card);background:var(--r-s1);font-size:var(--r-f-text);line-height:1.4}
+.r-msg p{margin:0}
+.r-msg.me{align-self:flex-end;background:var(--r-s2)}
+.r-msg.c{align-self:flex-start}
+.r-msg .r-more{margin-top:var(--r-sp1);color:var(--r-tx2);font-size:var(--r-f-label)}
+.r-msg small{display:block;margin-top:6px;color:var(--r-tx2);font-size:12px}
+.r-msg .r-link{padding:6px 0 0;min-height:0;margin:0}
+.r-wait{color:var(--r-tx2)}
+.r-chips{display:flex;flex-wrap:wrap;gap:var(--r-sp1);margin:var(--r-gap) 0 var(--r-sp1)}
+.r-chips .r-pb{flex:1 1 auto;padding:0 14px;font-size:var(--r-f-label)}
+.r-ask{display:flex;gap:var(--r-sp1);align-items:stretch}
+.r-ask .r-in{flex:1;margin:0}
+.r-ask .r-pb{padding:0 14px}
+.r-mic{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:72px;margin:var(--r-sp2) 0;border-radius:36px;border:2px solid var(--r-tx2);background:var(--r-s2);color:var(--r-tx);font-size:var(--r-f-text);font-weight:600}
+.r-mic svg{width:30px;height:30px}
+.r-mic.on{border-color:var(--r-tx);background:var(--r-s1)}
+@media (prefers-reduced-motion:no-preference){.r-mic.on svg{animation:rRec 1s ease-in-out infinite alternate}}
+.r-mic[disabled]{opacity:.45}
+.r-coach .r-link{display:block;margin:0 auto}
+.r-wdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:var(--r-sp2) 0}
+.r-wdays .r-pb{padding:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.r-wdays small{font-size:10px;font-weight:500}
+.r-file{display:flex;align-items:center;justify-content:center;cursor:pointer}
 
 </style>
 </head>
@@ -3145,7 +3170,7 @@ const RPG_ICON = {
   coach: '<path d="M4 5h16v11H9l-5 4z"/>'
 };
 const RPG_LEGACY = { fight: 'Fight-Infos und Kampfplan', fortschritt: 'Fortschritt (alt)', tools: 'Tools: Timer, Uhr-Daten, Health', essen: 'Essen', journal: 'Tagebuch', profil: 'Profil, Sicherung, KI-Schlüssel' };
-let RPGX = { q: null, prot: null, busy: false, fx: null, br: null, wk: null, test: false, clr: null };
+let RPGX = { q: null, prot: null, busy: false, fx: null, br: null, wk: null, test: false, clr: null, rest: null, imp: null };
 const RPG_LOCK = '<svg class="r-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const rpgSave0 = save; save = function () { RPQC = {}; RPDC = {}; if (typeof RPSC !== 'undefined') RPSC = {}; return rpgSave0.apply(this, arguments); };
 
@@ -3326,18 +3351,14 @@ function rpgHeute() {
    ${p.sides.length ? `<div class="r-list">${rpgSideRows(p)}</div>` : ''}
    ${rpgBossBar()}</main>${rpgMainButton(p)}`;
 }
-function rpgCoach() {
-  return `<main class="wrap r-view"><div class="r-top"><h1 class="r-title">Coach</h1>${rpgAvatar()}</div>${coachCard(today())}
-   <p class="r-label" style="margin-top:16px">Der neue Coach mit Mikrofon-Button und 3 Vorschlags-Chips kommt in Etappe 7.</p></main>`;
-}
 function rpgMe() {
   const tt = RPG.titles(S.rpg, rpgP, today()).filter(x => x.got).pop();
   return `<main class="wrap r-view"><div class="r-top"><h1 class="r-title">${esc(S.name || 'Profil')}</h1></div>${tt ? `<p class="r-label">Titel: ${esc(tt.name)}</p>` : ''}
-   <h2 class="r-h">Bereiche</h2><div class="r-list">${Object.entries(RPG_LEGACY).map(([k, v]) => `<button class="r-row r-press" data-tab="${k}"><span class="r-rowt"><b>${esc(v)}</b></span><span class="r-chev" aria-hidden="true">›</span></button>`).join('')}</div>
    <h2 class="r-h">Gesundheit</h2><div class="r-list"><button class="r-row r-press" data-tab="sperre"><span class="r-rowt"><b>Sperren und Sicherheit</b><small>${esc(RPG.lockState(S.rpg, today()).spar ? 'Sperre aktiv' : 'Keine Sperre aktiv')}</small></span><span class="r-chev" aria-hidden="true">›</span></button>${rpgSick(today()) ? `<button class="r-row r-press" data-ract="sick|off"><span class="r-rowt"><b>Wieder gesund</b><small>Du bist krank gemeldet.</small></span></button>` : `<button class="r-row r-press" data-ract="sick|on"><span class="r-rowt"><b>Krank melden</b><small>Kein Training, Serie und Rivale pausieren.</small></span></button>`}</div>
    <h2 class="r-h">Erinnerung</h2><div class="r-list"><button class="r-row r-press" data-tab="notify"><span class="r-rowt"><b>Erinnerung und Sperrbildschirm</b><small>${esc(S.rpg.remUntil && S.rpg.remUntil >= today() ? 'Im Kalender bis ' + rpgD(S.rpg.remUntil) : 'Noch nicht eingerichtet')} · ${esc((S.rpg.ifThen || {}).time || '')} Uhr</small></span><span class="r-chev" aria-hidden="true">›</span></button></div>
    ${rpgProtList()}
-   <h2 class="r-h">Sicherheitsregeln</h2><section class="r-card"><p class="r-label" style="margin:0 0 8px">Lesbar, nicht änderbar. Sie gehen jeder Spielregel vor.</p>${RPG.SAFETY.map(x => `<p class="r-goal" style="margin:0 0 8px">${esc(x)}</p>`).join('')}</section>
+   <h2 class="r-h">Einstellungen</h2><div class="r-list"><button class="r-row r-press" data-tab="settings"><span class="r-rowt"><b>Einstellungen</b><small>Ruhetage, Haptik und Ton, Sicherheitsregeln, Datenexport</small></span><span class="r-chev" aria-hidden="true">›</span></button></div>
+   <h2 class="r-h">Bereiche</h2><div class="r-list">${Object.entries(RPG_LEGACY).map(([k, v]) => `<button class="r-row r-press" data-tab="${k}"><span class="r-rowt"><b>${esc(v)}</b></span><span class="r-chev" aria-hidden="true">›</span></button>`).join('')}</div>
    <h2 class="r-h">Oberfläche</h2><div class="r-list"><button class="r-row r-press" data-ract="off"><span class="r-rowt"><b>Zur bisherigen Oberfläche</b><small>Dein Fortschritt bleibt in beiden erhalten.</small></span></button></div></main>`;
 }
 /* ---------- Quest-Ansicht mit Timer (Etappe 3) ----------
@@ -3882,11 +3903,11 @@ function rpgFrame(html) {
   if (!document.getElementById('rpgt')) { const s = document.createElement('style'); s.id = 'rpgt'; s.textContent = rpgTokenCSS(); document.head.append(s); }
   const back = RPG_LEGACY[view] ? `<div class="wrap r-legacy"><button class="r-back r-press" data-tab="me">‹ Profil</button></div>` : '';
   setTimeout(rpgTimerLoop);
-  const sheet = RPGX.fx ? rpgFxSheet() : (rpgProtSheet() || rpgSafeSheet() || (RPGX.test ? rpgTestSheet() : rpgChapterDue() ? rpgChapterSheet() : ''));
+  const sheet = RPGX.fx ? rpgFxSheet() : (rpgProtSheet() || rpgSafeSheet() || rpgImpSheet() || (RPGX.test ? rpgTestSheet() : rpgChapterDue() ? rpgChapterSheet() : ''));
   return back + html + sheet;
 }
 function rpgView(k, c) {
-  const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest, boss: rpgBoss, ast: rpgAst, sperre: rpgSperre, notify: rpgNotify }[k];
+  const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest, boss: rpgBoss, ast: rpgAst, sperre: rpgSperre, notify: rpgNotify, settings: rpgSettings }[k];
   const old = { fight: fnOn() ? vFightFN : vFight, fortschritt: fnOn() ? vFortFN : vFortschritt, tools: vTools, essen: vEssen, journal: vJournal, profil: vProfil }[k];
   if (!own && !old) view = 'heute';
   return rpgFrame(own ? own() : old ? old(c) : rpgHeute());
@@ -3904,7 +3925,7 @@ function rpgComplete(d, id, o) {
 function rpgClick(b, ds) {
   if (ds.ract === 'on') { rpgEnable(); rpgRerender(); return true; }
   if (!rpgOn()) return false;
-  if (rpgNotifyClick(ds)) return true;
+  if (rpgNotifyClick(ds) || rpgCoachClick(ds)) return true;
   if (ds.ract === 'off') { rpgDisable(); rpgOffFrame(); rpgRerender(); return true; }
   if (ds.ract === 'onb') {
     const time = (document.getElementById('r_time') || {}).value || '16:45', text = ((document.getElementById('r_if') || {}).value || '').trim();
@@ -4198,6 +4219,255 @@ function rpgNotifyClick(ds) {
 (function rpgResume() {
   try { if (S && S.ui === 'rpg' && S.rpg) { const r = rpgRun(); if (r && !r.fin && rpgQ(r.id) && !(S.rpg.log[r.d] || {})[r.id]) { RPGX.q = r.id; view = 'rq'; } } } catch (e) { }
 })();
+
+/* ---------- Etappe 7: Coach, Einstellungen, Datenexport ----------
+   Coach (Leitfaden): Chat mit 3 Vorschlags-Chips, großer Mikrofon-Knopf, Antworten höchstens 3 Sätze, Details auf Nachfrage.
+   Nicht: Coach als Startseite, proaktive Pushs, lange Antworten.
+   Der Dienst hat zwei Fassungen mit gleicher Schnittstelle ask(frage) -> {kurz, mehr, quellen, lokal}:
+   - lokal: Platzhalter ohne KI, antwortet aus den App-Daten auf die Vorschläge;
+   - ki: Claude mit dem Coach-Wissen (knowledge/) und deinem eigenen Schlüssel. */
+const RPCH = { busy: false, listen: false, rec: null, draft: '', err: '' };
+const RPCH_MAX = 30;
+
+/* ----- Kontext und Vorschläge ----- */
+function rpgCoachChips() {
+  const t = today(), p = rpgDay(t), done = !!(S.rpg.log[t] || {})[p.main.id];
+  const prot = (S.rpg.prot || []).some(x => x.d === t && !x.imp);
+  const a = prot ? 'Wie war mein Sparring?' : p.kind !== 'train' ? 'Warum heute Pause?' : done ? 'Was steht morgen an?' : 'Was ist heute dran?';
+  return [a, 'Tipp für meinen Jab', 'Woche planen'];
+}
+const rpgFirstSentence = s => { const m = String(s || '').match(/^.*?[.!?](\s|$)/); return (m ? m[0] : String(s || '')).trim(); };
+function rpgQName(q) { return q.title || RPG.NAME[q.type]; }
+function rpgWeekLines(t) {
+  const m = RPG.mon(t), WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+  return WD.map((w, i) => {
+    const d = RPG.add(m, i), p = rpgDay(d), dn = !!(S.rpg.log[d] || {})[p.main.id];
+    const what = p.kind === 'rest' ? 'Ruhetag' : p.kind === 'lock' ? 'Erholung (Sperre)' : RPG.NAME[p.main.type];
+    return { d, w, what, long: p.kind === 'train' ? rpgQName(p.main) + (p.main.mins ? ', ' + p.main.mins + ' min' : '') : what, dn, open: p.kind === 'train' && !dn && d >= t };
+  });
+}
+const RPCH_JAB = [
+  ['Als Southpaw ist dein Jab die rechte Hand. Halte deinen rechten Fuß außen am vorderen Fuß des Gegners, dann trifft der Jab und die Linke hat freie Bahn. Nach jedem Jab sofort zurück ans Kinn.',
+    'Im Sack: eine Runde nur Jab, jeder Schlag endet mit einem kleinen Schritt nach rechts raus. Zähl mit, wie oft du den Fuß außen hältst.'],
+  ['Der Jab kommt aus der Schulter, nicht nur aus dem Arm: Faust dreht am Ende, Kinn bleibt hinter der Schulter. Den Doppeljab nutzt du, um Distanz zu überbrücken.',
+    'Schattenboxen vor dem Spiegel: 3 × 1 min nur Jab und Doppeljab, auf Kinn und Schulter achten. Erst sauber, dann schnell.'],
+  ['Ein Jab zum Körper öffnet den Kopf. Geh dafür in die Knie statt dich vorzubeugen, dann raus nach rechts.',
+    'Am Sack: Jab Kopf, Jab Körper, Linke Kopf. Nach jeder Kombi raus aus der Linie, nie stehen bleiben.']
+];
+function rpgCoachLocal(q) {
+  const t = today(), p = rpgDay(t), ls = RPG.lockState(S.rpg, t), sick = RPG.isSick(S.rpg, t);
+  const W = (() => { try { return (fnWk(t) || {}).W || {}; } catch (e) { return {}; } })();
+  const b = RPG.bossWeek(S.rpg, rpgP, RPG.mon(t), t);
+  const k = q.toLowerCase();
+  const out = (kurz, mehr) => ({ kurz, mehr: mehr || '', quellen: ['Deine App-Daten'], lokal: true });
+  if (/pause|ruhetag|warum heute/.test(k)) {
+    if (p.kind === 'rest') return out('Heute ist Ruhetag laut deinem Plan. Erholung zählt voll für den Wochenboss, deine Serie bleibt. Spazieren, Mobility und früh schlafen bringen dich weiter als eine Extra-Einheit.', 'Ruhetage stellst du unter Profil → Einstellungen um. Änderungen gelten ab der nächsten Woche, damit du dir keine Woche schönrechnest.');
+    if (sick) return out('Du bist krank gemeldet. Mit Fieber oder Gliederschmerzen trainierst du nicht, sonst wird die Pause länger. Serie und Rivale pausieren, das kostet dich nichts.', 'Wenn du wieder fit bist: Profil → „Wieder gesund“. Steig mit einer leichten Einheit ein.');
+    if (p.kind === 'lock') return out(ls.reason + ' Das ist eine Sicherheitsregel, keine Strafe. Erholung zählt heute voll für den Wochenboss.', ls.acute ? 'Heute und morgen nur Erholung. Danach ist Training ohne Kopfkontakt erlaubt, Sparring erst nach ärztlicher Freigabe. Alles dazu: Heute → roter Hinweis antippen.' : 'Training ohne Kopfkontakt ist erlaubt: Sack, Schatten, Kraft, Lauf. Die Freigabe trägst du auf der Seite „Sperren und Sicherheit“ ein, sobald ein Arzt dich untersucht hat.');
+    return out(`Heute ist keine Pause: ${rpgQName(p.main)}${p.main.mins ? ', ' + p.main.mins + ' min' : ''}. Fühlst du dich krank, melde dich krank, das kostet dich nichts.`, 'Müde ist nicht krank. Fang mit der ersten Runde an und entscheide dann. Bei Fieber, Gliederschmerzen oder Kopfsymptomen trainierst du nicht.');
+  }
+  if (/heute dran|was ist heute|heute/.test(k) && !/sparring/.test(k)) {
+    if (p.kind !== 'train') return rpgCoachLocal('Warum heute Pause?');
+    const steps = (() => { try { return rpgSteps(p.main, t); } catch (e) { return []; } })();
+    const lines = ((p.main.ref || {}).lines || []).slice(0, 6).join('\n');
+    return out(`Heute: ${rpgQName(p.main)}${p.main.mins ? ', ' + p.main.mins + ' min' : ''}. ${rpgFirstSentence(p.main.goal || 'Der Timer führt dich durch.')} Tipp auf Start, den Rest sagt dir der Timer.`, (steps.length ? 'Ablauf: ' + RPGTimer.summary(steps) + '.\n' : '') + lines);
+  }
+  if (/morgen/.test(k)) {
+    const d = RPG.add(t, 1), pm = rpgDay(d);
+    if (pm.kind === 'rest') return out('Morgen ist Ruhetag. Schlaf gut und iss genug, dann zahlt sich der heutige Tag aus.');
+    if (pm.kind === 'lock') return out('Morgen zählt Erholung. ' + (pm.reason || ''));
+    return out(`Morgen: ${rpgQName(pm.main)}${pm.main.mins ? ', ' + pm.main.mins + ' min' : ''}. ${rpgFirstSentence(pm.main.goal || '')}`.trim());
+  }
+  if (/jab/.test(k)) {
+    const i = Math.abs(RPG.days('2026-01-05', t)) % RPCH_JAB.length, [a, m] = RPCH_JAB[i];
+    return out(a, m + (W.m ? '\nMerksatz der Woche: „' + W.m + '“' : ''));
+  }
+  if (/woche|planen|plan/.test(k)) {
+    const L = rpgWeekLines(t), next = L.find(x => x.open);
+    const kurz = `Diese Woche: ${L.map(x => x.w + ' ' + x.what).join(', ')}. Wochenboss: ${b.n} von 4 Feldern${b.defeated ? ', schon besiegt' : ', noch ' + b.need}.` + (next && !b.defeated ? ` Nächster wichtiger Tag: ${next.w}.` : '');
+    return out(kurz, L.map(x => `${x.w}: ${x.long}${x.dn ? ' ✓' : ''}`).join('\n') + '\nRuhe- und Sperrtage zählen als erfüllt.');
+  }
+  if (/sparring/.test(k)) {
+    const pr = (S.rpg.prot || []).filter(x => !x.imp).slice(-1)[0], hs = RPG.hardStatus(S.rpg, t);
+    if (!pr) return out('Du hast noch kein Sparring protokolliert. Nach dem Vereinstraining mit Sparring fragt dich die App kurz danach.');
+    return out(`Letztes Sparring am ${rpgD(pr.d)}: ${pr.int}, ${pr.head ? 'mit Kopfsymptomen' : 'ohne Kopfsymptome'}${pr.chips && pr.chips.length ? ', ' + pr.chips.join(' und ') : ''}. ${hs.ok ? 'Hartes Sparring ist diese Woche noch frei.' : hs.why === 'taper' ? 'Vor dem Kampf kein hartes Sparring mehr.' : 'Das nächste harte Sparring ab Montag.'}`,
+      pr.head ? 'Bei Kopfsymptomen gilt die Sperre bis zur ärztlichen Freigabe. Werden die Beschwerden stärker, geh sofort zum Arzt.' : 'Sprich nach dem Training mit deinem Trainer über eine Sache, die gut lief, und eine, die du nächste Woche übst.');
+  }
+  return null;
+}
+/* Frage an Claude mit dem Coach-Wissen; Antwort kurz, Details getrennt */
+function rpgCoachCtx(t) {
+  const p = rpgDay(t), b = RPG.bossWeek(S.rpg, rpgP, RPG.mon(t), t), ls = RPG.lockState(S.rpg, t);
+  let alt = {}; try { alt = fnUserCtx(t); } catch (e) { }
+  return {
+    heute: { datum: t, art: p.kind, quest: p.kind === 'train' ? { name: rpgQName(p.main), minuten: p.main.mins, ziel: p.main.goal } : null, grund: p.reason || null, erledigt: !!(S.rpg.log[t] || {})[p.main.id] },
+    woche: rpgWeekLines(t).map(x => ({ tag: x.w, plan: x.long, erledigt: x.dn })),
+    wochenboss: { felder: b.n, braucht: RPG.BOSS_NEED }, sperre: ls.spar ? ls.reason : null, krank: RPG.isSick(S.rpg, t),
+    hartes_sparring: RPG.hardStatus(S.rpg, t), letzte_sparrings: (S.rpg.prot || []).filter(x => !x.imp).slice(-3).map(x => ({ datum: x.d, intensitaet: x.int, kopfsymptome: x.head, chips: x.chips })),
+    fight_night: S.rpg.fight, verlauf_bisher: alt
+  };
+}
+async function rpgCoachAI(q, hist) {
+  const t = today();
+  const prompt = 'App-Daten (JSON):\n' + JSON.stringify(rpgCoachCtx(t)) +
+    (hist.length ? '\n\nBisheriger Chat:\n' + hist.map(m => (m.r === 'me' ? 'Boxer: ' : 'Coach: ') + m.t).join('\n') : '') +
+    '\n\nFrage des Boxers: ' + q +
+    '\n\nRegeln: Höchstens 3 kurze Sätze in "kurz", sachlich wie ein Trainer. Details nur in "mehr" (höchstens 150 Wörter, Absätze mit \\n). Gib nie Sparring oder einen Kampf frei; bei Kopfsymptomen auf die Sperre und einen Arzt verweisen. Antworte nur mit JSON: {"kurz":"...","mehr":"...","quellen":["Datei, Abschnitt"]}';
+  const o = await RPG_COACH.json(prompt) || {};
+  if (!o.kurz) throw new Error('Der Coach hat nichts geliefert. Versuch es nochmal.');
+  /* höchstens 3 Sätze, der Rest wandert in die Details */
+  const sents = String(o.kurz).match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [String(o.kurz)];
+  const kurz = sents.slice(0, 3).join('').trim(), rest = sents.slice(3).join('').trim();
+  return { kurz, mehr: [rest, String(o.mehr || '').trim()].filter(Boolean).join('\n').slice(0, 1500), quellen: (Array.isArray(o.quellen) ? o.quellen : []).map(x => String(x).slice(0, 120)).slice(0, 4), lokal: false };
+}
+const RPG_COACH = {
+  json: prompt => coachJson(prompt, {}),        // Anbindung ans Coach-Wissen (knowledge/) und den Schlüssel
+  async ask(q) {
+    const hist = (S.rpg.chat || []).slice(-6);
+    if (typeof sampleOK !== 'undefined' && sampleOK) return rpgCoachAI(q, hist);
+    const loc = rpgCoachLocal(q);
+    if (loc) return loc;
+    return { kurz: 'Ohne KI-Schlüssel beantworte ich nur die Vorschläge oben. Für freie Fragen trag deinen Schlüssel unter Profil → „Profil, Sicherung, KI-Schlüssel“ ein.', mehr: '', quellen: [], lokal: true };
+  }
+};
+async function rpgCoachSend(q) {
+  q = String(q || '').trim().slice(0, 600); if (!q || RPCH.busy) return;
+  S.rpg.chat = (S.rpg.chat || []).concat({ r: 'me', t: q, at: Date.now() }).slice(-RPCH_MAX);
+  RPCH.busy = true; RPCH.err = ''; RPCH.draft = ''; save(); rpgRerender(); rpgChatEnd();
+  try {
+    const a = await RPG_COACH.ask(q);
+    S.rpg.chat = S.rpg.chat.concat({ r: 'c', t: a.kurz, more: a.mehr || '', src: a.quellen || [], loc: !!a.lokal, at: Date.now() }).slice(-RPCH_MAX);
+  } catch (e) { RPCH.err = (typeof errText === 'function' ? errText(e) : '') || e.message || 'Das hat nicht geklappt.'; }
+  RPCH.busy = false; save(); if (view === 'coach') { rpgRerender(); rpgChatEnd(); }
+}
+function rpgChatEnd() { setTimeout(() => { const el = document.querySelector('.r-chat'); if (el) window.scrollTo(0, document.body.scrollHeight); }, 30); }
+
+/* ----- Sprache statt Tippen ----- */
+const rpgSR = () => window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function rpgMic() {
+  const SR = rpgSR();
+  if (RPCH.listen && RPCH.rec) { try { RPCH.rec.stop(); } catch (e) { } return; }
+  if (!SR) { const i = document.getElementById('r_cq'); if (i) i.focus(); toast('Spracheingabe geht hier nicht. Tipp im Textfeld auf das Mikrofon der Tastatur.'); return; }
+  const r = new SR(); RPCH.rec = r; r.lang = 'de-DE'; r.interimResults = true; r.maxAlternatives = 1;
+  let txt = '';
+  r.onresult = e => { txt = [...e.results].map(x => x[0].transcript).join(' '); const i = document.getElementById('r_cq'); if (i) i.value = txt; };
+  r.onerror = e => { RPCH.listen = false; if (e.error === 'not-allowed') toast('Kein Zugriff aufs Mikrofon. Erlaube es in den Einstellungen.'); rpgRerender(true); };
+  r.onend = () => { RPCH.listen = false; RPCH.rec = null; if (txt.trim()) rpgCoachSend(txt); else rpgRerender(true); };
+  try { r.start(); RPCH.listen = true; rpgHaptic(RPGT.haptic.tap); rpgRerender(true); } catch (e) { RPCH.listen = false; toast('Spracheingabe ließ sich nicht starten.'); }
+}
+
+/* ----- Coach-Tab ----- */
+function rpgCoach() {
+  const chat = S.rpg.chat || [], ai = typeof sampleOK !== 'undefined' && sampleOK;
+  const msg = (m, i) => m.r === 'me' ? `<div class="r-msg me"><p>${esc(m.t)}</p></div>`
+    : `<div class="r-msg c"><p>${esc(m.t)}</p>${m.more ? (m.open ? `<p class="r-more">${esc(m.more).replace(/\n/g, '<br>')}</p>` : `<button class="r-link r-press" data-rcm="${i}">Mehr dazu</button>`) : ''}${m.src && m.src.length && m.open ? `<small>Quellen: ${m.src.map(esc).join(' · ')}</small>` : ''}</div>`;
+  const empty = !chat.length ? `<section class="r-card"><p class="r-goal">Frag mich zu deinem Training. Ich antworte kurz, Details gibt's auf Nachfrage.</p><p class="r-label" style="margin:0">${ai ? 'Antwortet mit Claude aus deinen Dokumenten und App-Daten. Gibt kein Sparring frei, das macht der Trainer.' : 'Ohne KI-Schlüssel: Antworten aus deinen App-Daten auf die Vorschläge unten.'}</p></section>` : '';
+  return `<main class="wrap r-view r-coach"><div class="r-top"><h1 class="r-title">Coach</h1>${rpgAvatar()}</div>${empty}
+   <div class="r-chat" aria-live="polite">${chat.map(msg).join('')}${RPCH.busy ? '<div class="r-msg c r-wait"><p>Coach denkt …</p></div>' : ''}${RPCH.err ? `<p class="r-lockline">${esc(RPCH.err)}</p>` : ''}</div>
+   <div class="r-chips">${rpgCoachChips().map(c => `<button class="r-pb r-chipb r-press" data-rcq="${esc(c)}" ${RPCH.busy ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</div>
+   <div class="r-ask"><input class="r-in" id="r_cq" type="text" enterkeyhint="send" placeholder="${RPCH.listen ? 'Ich höre zu …' : 'Frage tippen'}" maxlength="600" value="${esc(RPCH.draft)}"><button class="r-pb r-press" data-ract="csend" aria-label="Senden" ${RPCH.busy ? 'disabled' : ''}>Senden</button></div>
+   <button class="r-mic r-press${RPCH.listen ? ' on' : ''}" data-ract="cmic" aria-label="${RPCH.listen ? 'Zuhören beenden' : 'Frage sprechen'}" ${RPCH.busy ? 'disabled' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>${RPCH.listen ? 'Ich höre zu · tippen zum Senden' : 'Sprechen'}</span></button>
+   ${chat.length ? '<button class="r-link r-press" data-ract="cclear">Chat leeren</button>' : ''}</main>`;
+}
+
+/* ----- Einstellungen ----- */
+const RPG_WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], RPG_WORDER = [0, 1, 2, 3, 4, 5, 6];   // wie die Engine: 0 = Montag
+/* Tage ohne Training laut Plan (in der Woche ab nächstem Montag) */
+function rpgPlanRest(nm) { return RPG_WORDER.filter(w => { const d = RPG.add(nm, w); return !rpgP(d).length; }); }
+function rpgSettings() {
+  const t = today(), nm = RPG.add(RPG.mon(t), 7), planRest = rpgPlanRest(nm);
+  const pending = RPGX.rest || (RPG.ruleAt(S.rpg, 'restDays', nm) || planRest).slice();
+  const cur = RPG.ruleAt(S.rpg, 'restDays', t) || rpgPlanRest(RPG.mon(t));
+  const changed = JSON.stringify([...pending].sort()) !== JSON.stringify([...(RPG.ruleAt(S.rpg, 'restDays', nm) || planRest)].sort());
+  const sw = (k, title, sub) => `<button class="r-row r-press" data-rset="${k}" role="switch" aria-checked="${S.rpg[k] !== false}"><span class="r-rowt"><b>${title}</b><small>${sub}</small></span><span class="r-sw${S.rpg[k] !== false ? ' on' : ''}" aria-hidden="true"></span></button>`;
+  return `<main class="wrap r-view"><div class="r-top"><button class="r-back r-press" data-tab="me">‹ Profil</button></div>
+   <h1 class="r-title">Einstellungen</h1>
+   <h2 class="r-h">Trainingszeit</h2><div class="r-list"><button class="r-row r-press" data-tab="notify"><span class="r-rowt"><b>${esc((S.rpg.ifThen || {}).time || '16:45')} Uhr · Erinnerung</b><small>${esc((S.rpg.ifThen || {}).text || '')}</small></span><span class="r-chev" aria-hidden="true">›</span></button></div>
+   <h2 class="r-h">Ruhetage</h2><section class="r-card">
+    <p class="r-goal">Diese Woche: ${cur.length ? esc(RPG_WORDER.filter(w => cur.includes(w)).map(w => RPG_WD[w]).join(', ')) : 'keine'}. Änderungen gelten ab Montag, ${esc(rpgD(nm))}, damit du dir keine Woche schönrechnest.</p>
+    <div class="r-wdays">${RPG_WORDER.map(w => { const on = pending.includes(w), fix = planRest.includes(w); return `<button class="r-pb r-press${on ? ' on' : ''}" data-rrest="${w}" aria-pressed="${on}" ${fix ? 'disabled' : ''}>${RPG_WD[w]}${fix ? '<small>Plan</small>' : ''}</button>`; }).join('')}</div>
+    <p class="r-label">Höchstens 3 Ruhetage. Ein zusätzlicher Ruhetag streicht die Einheit dieses Tages, er zählt aber für den Wochenboss.</p>
+    ${changed ? `<button class="r-btn r-hlb r-press" data-ract="rsavew">Ab ${esc(rpgD(nm))} übernehmen</button>` : ''}</section>
+   <h2 class="r-h">Haptik und Ton</h2><div class="r-list">${sw('haptic', 'Haptik', 'Kurzes Vibrieren bei Start, Rundenwechsel und Abschluss.')}${sw('sound', 'Ton', 'Signale im Timer: Rundenstart, Rundenende, 10 Sekunden vorher.')}</div>
+   <h2 class="r-h">Sicherheitsregeln</h2><section class="r-card"><p class="r-label" style="margin:0 0 8px">Lesbar, nicht änderbar. Sie gehen jeder Spielregel vor.</p>${RPG.SAFETY.map(x => `<p class="r-goal" style="margin:0 0 8px">${esc(x)}</p>`).join('')}</section>
+   <h2 class="r-h">Daten</h2><section class="r-card"><p class="r-goal">Deine Daten liegen nur auf diesem Gerät. Der KI-Schlüssel und Sprachnotizen kommen nicht in den Export.</p>
+    <button class="r-btn r-press" data-ract="xjson">Sicherung exportieren (JSON)</button>
+    <button class="r-btn r-btn2 r-press" data-ract="xcsv" style="margin-top:var(--r-sp1)">Trainingsverlauf als Tabelle (CSV)</button>
+    <label class="r-btn r-btn2 r-press r-file" style="margin-top:var(--r-sp1)">Sicherung einspielen<input type="file" id="r_imp" accept="application/json,.json" hidden></label></section></main>`;
+}
+function rpgImpSheet() {
+  const x = RPGX.imp; if (!x) return '';
+  return `<div class="r-sheetbg"><section class="r-sheet" role="dialog" aria-modal="true" aria-label="Sicherung einspielen">
+   <h2 class="r-h" style="margin-top:0">Sicherung einspielen?</h2>
+   <p class="r-goal">${esc(x.info)}</p><p class="r-goal">Das ersetzt alle Daten auf diesem Gerät. Exportiere vorher deinen jetzigen Stand, wenn du ihn behalten willst.</p>
+   <button class="r-btn r-hlb r-press" data-ract="xdo">Einspielen</button><button class="r-link r-press" data-ract="xno">Abbrechen</button></section></div>`;
+}
+/* ----- Export ----- */
+function rpgSaveFile(filename, data, type) {
+  const ok = () => toast('Gespeichert: ' + filename);
+  try { if (dl && dl.save) { dl.save({ filename, data }).then(ok).catch(e => { if (!e || e.code !== 'declined') toast('Speichern ging nicht.'); }); return; } } catch (e) { }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = filename; document.body.append(a); a.click(); a.style.display = 'none'; ok();
+}
+function rpgExportJson() {
+  const s = JSON.stringify(S);
+  if (/sk-ant-/.test(s)) { toast('Export abgebrochen: In den Daten steckt ein Schlüssel.'); return; }
+  rpgSaveFile('fightready-sicherung-' + today() + '.json', s, 'application/json');
+}
+function rpgExportCsv() {
+  const U = { sack: 'Runden', schatten: 'Runden', kraft: 'Sätze', nacken: 'Sätze', lauf: 'km' };
+  const prot = {}; for (const p of S.rpg.prot || []) prot[p.d] = p;
+  const q = v => { const s = String(v == null ? '' : v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const rows = [['Datum', 'Quest', 'Art', 'Rolle', 'Menge', 'Einheit', 'XP', 'RPE', 'Sparring', 'Kopfsymptome', 'Chips']];
+  for (const d of Object.keys(S.rpg.log || {}).sort()) for (const [id, e] of Object.entries(S.rpg.log[d])) {
+    const pr = e.spar ? prot[d] : null;
+    rows.push([d, id, RPG.NAME[e.type] || e.type, e.role === 'main' ? 'Hauptquest' : e.role === 'side' ? 'Nebenquest' : e.role || '', e.reps || '', U[e.type] || '', e.xp || 0, e.rpe || '', pr ? pr.int : '', pr ? (pr.head ? 'ja' : 'nein') : '', pr && pr.chips ? pr.chips.join(', ') : '']);
+  }
+  rpgSaveFile('fightready-verlauf-' + today() + '.csv', '\ufeff' + rows.map(r => r.map(q).join(';')).join('\r\n') + '\r\n', 'text/csv');
+}
+document.addEventListener('change', e => {
+  if (!e.target || e.target.id !== 'r_imp' || !rpgOn()) return;
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  f.text().then(txt => {
+    let o; try { o = JSON.parse(txt); } catch (er) { toast('Die Datei ist keine gültige Sicherung.'); return; }
+    if (!o || typeof o !== 'object' || !o.log || typeof o.log !== 'object') { toast('Die Datei ist keine FIGHT-READY-Sicherung.'); return; }
+    const n = Object.keys(o.log).length, last = Object.keys(o.log).sort().pop();
+    RPGX.imp = { txt, info: n + ' Tage im Verlauf' + (last ? ', zuletzt ' + rpgD(last) : '') + (o.rpg ? ', mit Spielstand der neuen Oberfläche' : '') + '.' };
+    rpgRerender(true);
+  }).catch(() => toast('Datei nicht lesbar.'));
+});
+function rpgCoachClick(ds) {
+  if (ds.rcq) { rpgCoachSend(ds.rcq); return true; }
+  if (ds.rcm != null) { const m = (S.rpg.chat || [])[+ds.rcm]; if (m) { m.open = true; save(); rpgRerender(true); } return true; }
+  if (ds.ract === 'csend') { const i = document.getElementById('r_cq'); rpgCoachSend(i ? i.value : ''); return true; }
+  if (ds.ract === 'cmic') { rpgMic(); return true; }
+  if (ds.ract === 'cclear') { S.rpg.chat = []; save(); rpgRerender(); return true; }
+  if (ds.rset) { S.rpg[ds.rset] = S.rpg[ds.rset] === false; save(); if (ds.rset === 'haptic' && S.rpg.haptic) rpgHaptic('light'); rpgRerender(true); return true; }
+  if (ds.rrest != null) {
+    const nm = RPG.add(RPG.mon(today()), 7), planRest = rpgPlanRest(nm), w = +ds.rrest;
+    const cur = RPGX.rest || (RPG.ruleAt(S.rpg, 'restDays', nm) || planRest).slice();
+    let nx = cur.includes(w) ? cur.filter(x => x !== w) : [...cur, w];
+    if (nx.length > 3) { toast('Höchstens 3 Ruhetage pro Woche.'); return true; }
+    RPGX.rest = nx; rpgRerender(true); return true;
+  }
+  if (ds.ract === 'rsavew') {
+    const nm = RPG.add(RPG.mon(today()), 7), v = [...new Set([...(RPGX.rest || []), ...rpgPlanRest(nm)])];
+    const r = RPG.setRule(S.rpg, 'restDays', v, today());
+    if (!r.ok) { toast(r.err === 'zu_viele_ruhetage' ? 'Höchstens 3 Ruhetage pro Woche.' : 'Das ging nicht.'); return true; }
+    RPGX.rest = null; RPQC = {}; RPDC = {}; save(); toast('Gespeichert. Gilt ab Montag, ' + rpgD(nm) + '.'); rpgRerender(true); return true;
+  }
+  if (ds.ract === 'xjson') { rpgExportJson(); return true; }
+  if (ds.ract === 'xcsv') { rpgExportCsv(); return true; }
+  if (ds.ract === 'xno') { RPGX.imp = null; const i = document.getElementById('r_imp'); if (i) i.value = ''; rpgRerender(true); return true; }
+  if (ds.ract === 'xdo') {
+    const x = RPGX.imp; if (!x) return true;
+    try { localStorage.setItem(K, x.txt); } catch (e) { toast('Speichern ging nicht.'); return true; }
+    location.reload(); return true;
+  }
+  return false;
+}
+/* Enter im Fragefeld sendet */
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'r_cq' && rpgOn()) { e.preventDefault(); rpgCoachSend(e.target.value); } });
+document.addEventListener('input', e => { if (e.target && e.target.id === 'r_cq') RPCH.draft = e.target.value; });
 
 /* ---------- Ereignisse ---------- */
 let noteT=null;
