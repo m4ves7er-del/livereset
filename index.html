@@ -651,6 +651,11 @@ button.r-lockc{font:inherit;font-size:var(--r-f-label);min-height:var(--r-hit-mi
 .r-plv .r-rin b{font-family:"Archivo",ui-rounded,system-ui,sans-serif;font-size:16px;font-weight:850}
 .r-plv.up{border:1px solid rgba(212,255,58,.45)}
 @media (prefers-reduced-motion:reduce){.r-rfg,.r-tring .r-rfg{transition:none}}
+/* Bonus-Quests */
+.r-free{font-weight:500;margin-left:6px}
+.r-bonus .r-side{background:transparent;border:1px dashed rgba(255,255,255,.16)}
+.r-bonus .r-box{border-style:dashed}
+.r-surp .r-side{border:1px solid rgba(212,255,58,.35);background:linear-gradient(90deg,rgba(212,255,58,.07),rgba(212,255,58,0))}
 
 </style>
 </head>
@@ -1695,7 +1700,7 @@ function vTools(){const m=Math.floor(T.left/60),s=T.left%60,t=today(),l=S.log[t]
  <div class="breath" id="bcirc">${B.run?'':'Bereit'}</div><div class="row" style="justify-content:center"><button class="btn" data-act="bstart">${B.run?'Stopp':'Starten'}</button></div>
  <p class="sm mut" style="text-align:center;margin:10px 0 0">Heute ${l.breath||0}× gemacht · +5 XP je Runde (max. 3 am Tag)</p></div>
  ${blockCard()}</main>`}
-function vProfil(c){return`<main class="wrap" style="padding-top:calc(20px + env(safe-area-inset-top))"><h1 style="font-size:32px">Profil</h1>${fnOn()?`<div class="card" style="margin-top:16px"><p class="fe-k">Neu · Test</p><h3 style="margin:2px 0 6px">Neue Oberfläche (Box-RPG)</h3><p class="sm" style="margin:0 0 10px">Drei Tabs Heute · Weg · Coach, eine Quest als großer Button, Wochenboss 4 von 7, Rivale als eine Zahl. Dein Fortschritt wird übernommen, du kannst jederzeit zurück.</p><button class="btn" data-ract="on" style="width:100%">Neue Oberfläche ausprobieren</button></div>`:''}
+function vProfil(c){return`<main class="wrap" style="padding-top:calc(20px + env(safe-area-inset-top))"><h1 style="font-size:32px">Profil</h1>${fnOn()?`<div class="card" style="margin-top:16px"><p class="fe-k">Standard</p><h3 style="margin:2px 0 6px">FIGHT READY Oberfläche</h3><p class="sm" style="margin:0 0 10px">Heute · Weg · Coach mit Level, Wochenboss, Skilltree und Bonus-Quests. Dein Fortschritt ist in beiden Oberflächen gleich.</p><button class="btn" data-ract="on" style="width:100%">Zur neuen Oberfläche</button></div>`:''}
  <label class="f" for="pname">Dein Name</label><input type="text" id="pname" value="${esc(S.name)}">
  <h2>Modus</h2><div class="card"><div class="seg"><button data-hard="0" class="${S.hard?'':'on'}">Normal</button><button data-hard="1" class="${S.hard?'on':''}">Hard Mode</button></div>
  <p class="sm mut" style="margin:10px 0 0">${S.hard?'Hard Mode: Ein Tag zählt nur mit 100 %. Jede offene Quest kostet am Tagesende 15 XP. Drei verpasste Tage in Folge – dein Lauf startet wieder bei Tag 1.':'Normal: Ein Tag zählt ab 70 % deiner Quest-Punkte. Hauptquests und schwere Quests zählen mehr. Keine Strafen.'}</p></div>
@@ -2730,7 +2735,8 @@ const RPG = (() => {
   const UNIT = { sack: 'Runden', schatten: 'Runden', kraft: 'Sätze', lauf: 'km', nacken: 'Sätze' };
   const UNIT1 = { sack: 'Runde', schatten: 'Runde', kraft: 'Satz', lauf: 'km', nacken: 'Satz' };
   const NAME = { sack: 'Sack', schatten: 'Schatten', kraft: 'Kraft', lauf: 'Lauf', nacken: 'Nacken', verein: 'Verein', rumpf: 'Rumpf', erholung: 'Erholung' };
-  const XP = Object.freeze({ main: 120, side: 30, comeback: 30 });
+  const XP = Object.freeze({ main: 120, side: 30, comeback: 30, bonus: 20, bonusBig: 60 });
+  const MAX_BONUS = 2;           // freiwillige Bonus-Quests: zählen nicht für den Wochenboss, geben nur XP (und Runden)
   const MAX_SIDE = 2;            // Regel 1: 1 Hauptquest + höchstens 2 Nebenquests
   const BOSS_NEED = 4;           // Regel 4: 4 von 7 Tagen
   const PRIO = { verein: 0, kraft: 1, sack: 2, lauf: 3, schatten: 4, nacken: 5, rumpf: 6 };
@@ -2833,7 +2839,7 @@ const RPG = (() => {
   }
   /* ohne Comeback-Quest; wird vom Wochenboss benutzt */
   function dayBase(st, P, d) {
-    const raw = (P(d) || []).filter(q => TYPES.includes(q.type) && q.type !== 'erholung');
+    const all = P(d) || [], raw = all.filter(q => !q.bonus && TYPES.includes(q.type) && q.type !== 'erholung');
     const rest = (ruleAt(st, 'restDays', d) || []).includes(dow(d));
     const sick = isSick(st, d), ls = lockState(st, d);
     let kind = raw.length && !rest ? 'train' : 'rest', reason = kind === 'rest' ? 'Ruhetag' : '', locked = [];
@@ -2857,8 +2863,11 @@ const RPG = (() => {
     }
     if (!main || kind !== 'train') { if (main && kind === 'lock') sides = [main, ...sides].slice(0, MAX_SIDE); main = erholung(kind); }
     const strip = ({ i, ...q }) => q;
+    /* Bonus: nie an Sperr- oder Kranktagen; an Ruhetagen nur, was der Plan dort ausdrücklich anbietet (restOk); kein Kopfkontakt bei Sperre */
+    const bonus = kind === 'lock' || sick || ls.acute ? [] : all.filter(q => q.bonus && TYPES.includes(q.type) && (kind === 'train' || q.restOk) && !(ls.spar && q.spar)).slice(0, MAX_BONUS)
+      .map(q => ({ ...q, role: 'bonus', xp: (q.mins || 0) >= 60 ? XP.bonusBig : XP.bonus }));
     return {
-      d, kind, reason,
+      d, kind, reason, bonus,
       main: { ...strip(main), role: 'main', xp: XP.main },
       sides: sides.map(q => ({ ...strip(q), role: 'side', xp: XP.side })),
       locked: locked.map(strip)
@@ -2881,7 +2890,7 @@ const RPG = (() => {
     if (days(d, today) > 1) return { ok: false, err: 'zu_alt' };      // nur heute und gestern nachtragen
     const p = dayPlan(st, P, d, today);
     if (p.locked.some(q => q.id === id)) return { ok: false, err: 'gesperrt' };
-    const q = [p.main, ...p.sides].find(x => x.id === id);
+    const q = [p.main, ...p.sides, ...(p.bonus || [])].find(x => x.id === id);
     if (!q) return { ok: false, err: 'nicht_geplant' };
     const L = st.log[d] || (st.log[d] = {});
     if (L[id]) return { ok: false, err: 'schon_erledigt' };
@@ -3127,7 +3136,7 @@ const RPG = (() => {
   }
 
   return {
-    BRANCHES, TYPES, UNIT, NAME, XP, MAX_SIDE, BOSS_NEED, SAFETY, INTENS, CHIPS, KO_DAYS, ACUTE_DAYS,
+    BRANCHES, TYPES, UNIT, NAME, XP, MAX_SIDE, MAX_BONUS, BOSS_NEED, SAFETY, INTENS, CHIPS, KO_DAYS, ACUTE_DAYS,
     add, dow, mon, days,
     create, setRule, ruleAt,
     isSick, setSick, lockState, clearLock,
@@ -3315,6 +3324,15 @@ function rpgP(d) {
     }
     else if (q.id === 'lauf') out.push({ ...base, type: 'lauf', vol: Math.max(2, Math.round((q.mins || 45) / 7)) });
   }
+  /* Bonus-Quests aus dem Plan: freiwillig, Reihenfolge = Priorität (Verein am Sonntag, Fehler-Runde, Überraschung, Auffrischung, Entlastung) */
+  const by = id => raw.find(q => q.id === id && !q.off);
+  const k = (fnWk(d) || {}).k, so = by('so'), fx = by('fx'), ch = by('ch'), au = by('auf'), r2 = by('rest2');
+  const lead = q => ((q.lines || [])[0] || q.kr || '').replace(/^•\s*/, '');
+  if (so) out.push({ id: 'so', bonus: true, restOk: true, type: 'verein', vol: 0, mins: so.mins || 90, title: 'Verein, wenn möglich', goal: lead(so), spar: !!so.sym && k !== 'taper' && k !== 'kw', ref: so });
+  if (fx) out.push({ id: 'fx', bonus: true, type: 'schatten', vol: 1, mins: 3, title: fx.t, goal: 'Eine Runde nur auf deinen Fehler.', ref: fx });
+  if (ch) out.push({ id: 'ch', bonus: true, type: 'schatten', vol: 1, mins: 3, title: 'Überraschung: ' + ch.t, goal: lead(ch), surprise: true, ref: ch });
+  if (au) out.push({ id: 'auf', bonus: true, type: 'schatten', vol: 1, mins: 3, title: 'Auffrischung: ' + au.t, goal: 'Form halten: eine Runde nur dieser Skill.', ref: au });
+  if (r2) out.push({ id: 'rest2', bonus: true, type: 'erholung', vol: 0, mins: 0, title: 'Entlastung zählt', goal: 'Heute nichts dazupacken, 7–9 h Schlaf.', ref: r2 });
   return (RPQC[d] = out);
 }
 const rpgDay = d => RPDC[d] || (RPDC[d] = RPG.dayPlan(S.rpg, rpgP, d, today()));
@@ -3337,7 +3355,7 @@ function rpgImport() {
     const done = ((S.log[d] || {}).fn || {}).done || {};
     if (!Object.keys(done).length) continue;
     const p = RPG.dayBase(st, rpgP, d), L = {};
-    for (const q of [p.main, ...p.sides]) {
+    for (const q of [p.main, ...p.sides, ...(p.bonus || [])]) {
       const dn = done[q.id] || (q.type === 'erholung' && (done.rest || done.rest2));
       if (!dn) continue;
       const type = q.id === 'mo' && dn.v === 'verein' ? 'verein' : q.type;
@@ -3392,15 +3410,15 @@ function rpgLockChip(p) {
 function rpgLockedRows(p) {
   return p.locked.map(q => `<div class="r-row r-lockrow"><span class="r-ico">${RPG_LOCK}</span><span class="r-rowt"><b>${esc(q.title || RPG.NAME[q.type])}</b><small>${esc(q.why)}</small></span></div>`).join('');
 }
-function rpgSideRows(p) {
+function rpgSideRows(p, list) {
   const L = S.rpg.log[p.d] || {};
-  return p.sides.map(q => {
+  return (list || p.sides).map(q => {
     const dn = !!L[q.id];
     const run = rpgRun(), live = run && run.id === q.id && !dn;
-    const tm = !dn && rpgSteps(q, p.d).length;
-    return `<div class="r-srow"><button class="r-row r-side r-press${dn ? ' on' : ''}" data-rside="${esc(q.id)}" role="checkbox" aria-checked="${dn}">
+    const bo = q.role === 'bonus', tm = !dn && (rpgSteps(q, p.d).length || bo);
+    return `<div class="r-srow${bo ? ' r-bonus' + (q.surprise ? ' r-surp' : '') : ''}"><button class="r-row r-side r-press${dn ? ' on' : ''}" data-rside="${esc(q.id)}" role="checkbox" aria-checked="${dn}">
      <span class="r-box" aria-hidden="true">${dn ? '✓' : ''}</span>
-     <span class="r-rowt"><b>${esc(q.comeback ? q.title : (q.title || RPG.NAME[q.type]))}</b><small>${[live ? 'Timer läuft' : '', rpgDur(q.mins), rpgFightDay() ? '' : '+' + q.xp + ' XP', q.comeback ? 'rettet deine Serie' : ''].filter(Boolean).map(esc).join(' · ')}</small></span></button>${tm ? `<button class="r-sq r-press" data-rq="${esc(q.id)}" aria-label="Timer für ${esc(q.title || RPG.NAME[q.type])}">›</button>` : ''}</div>`;
+     <span class="r-rowt"><b>${esc(q.comeback ? q.title : (q.title || RPG.NAME[q.type]))}</b><small>${[live ? 'Timer läuft' : '', rpgDur(q.mins), rpgFightDay() ? '' : '+' + q.xp + ' XP', q.comeback ? 'rettet deine Serie' : '', bo && q.spar ? 'danach Protokoll' : ''].filter(Boolean).map(esc).join(' · ')}</small></span></button>${tm ? `<button class="r-sq r-press" data-rq="${esc(q.id)}" aria-label="${rpgSteps(q, p.d).length ? 'Timer' : 'Details'} für ${esc(q.title || RPG.NAME[q.type])}">›</button>` : ''}</div>`;
   }).join('');
 }
 function rpgRivalLine() {
@@ -3444,7 +3462,7 @@ function rpgMe() {
    die ganze untere Hälfte ist die Start/Pause-Fläche, „Fertig“ erscheint nach der letzten Runde. */
 let RPSC = {}, RPTI = null, RPWL = null, RPFT = [];
 const rpgRun = () => { const r = S.rpg && S.rpg.run; return r && r.d === today() ? r : null; };
-const rpgQ = id => { const p = rpgDay(today()); return [p.main, ...p.sides].find(x => x.id === id) || null; };
+const rpgQ = id => { const p = rpgDay(today()); return [p.main, ...p.sides, ...(p.bonus || [])].find(x => x.id === id) || null; };
 function rpgSteps(q, d) {
   const k = d + '|' + q.id; if (RPSC[k]) return RPSC[k];
   let rs = null; const r = q.ref;
@@ -3470,7 +3488,7 @@ function rpgQuest() {
   const steps = rpgSteps(q, t), run0 = rpgRun(), run = run0 && run0.id === q.id ? run0 : null, now = Date.now();
   if (run) RPGTimer.sync(run, steps, now);
   const head = `<div class="r-top"><button class="r-back r-press" data-tab="heute">‹ Heute</button></div>
-   <p class="r-label">${[q.role === 'main' ? 'Hauptquest' : 'Nebenquest', rpgDur(q.mins), rpgFightDay() ? '' : '+' + q.xp + ' XP'].filter(Boolean).map(esc).join(' · ')}</p>
+   <p class="r-label">${[q.role === 'main' ? 'Hauptquest' : q.role === 'bonus' ? 'Bonus · freiwillig' : 'Nebenquest', rpgDur(q.mins), rpgFightDay() ? '' : '+' + q.xp + ' XP'].filter(Boolean).map(esc).join(' · ')}</p>
    <h1 class="r-title">${esc(q.title || RPG.NAME[q.type])}</h1>`;
   const vereinBtn = q.alt === 'verein' ? `<button class="r-link r-press" data-rdone="${esc(q.id)}|verein">Im Verein trainiert</button>` : '';
   if (!steps.length) {      /* Verein und andere Quests ohne Timer */
@@ -3584,7 +3602,7 @@ function rpgTimerAct(a) {
    0–150 ms Druck, 150–900 ms XP-Balken mit Ease-out und hochzählender Zahl, Success-Haptik;
    Level-up 1,2–1,5 s, per Tap überspringbar, schwere Haptik einmal. Nur bei der Hauptquest. */
 function rpgFinish(d, id, o) {
-  const p = rpgDay(d), q = [p.main, ...p.sides].find(x => x.id === id);
+  const p = rpgDay(d), q = [p.main, ...p.sides, ...(p.bonus || [])].find(x => x.id === id);
   if (!q) { view = 'heute'; rpgRerender(); return; }
   const type = o.variant === 'verein' && q.alt === 'verein' ? 'verein' : q.type, br = RPG.BRANCHES.includes(type) ? type : null;
   const sk0 = br ? RPG.skills(S.rpg).find(s => s.b === br) : null, t = today();
@@ -4035,7 +4053,9 @@ function rpgClick(b, ds) {
   if (ds.rq) { RPGX.q = ds.rq; view = 'rq'; window.scrollTo(0, 0); render(); return true; }
   if (ds.rside) {           /* Nebenquests: ruhiges Abhaken ohne Animation (Juice nur einmal am Tag) */
     const d = today(), L = S.rpg.log[d] || {};
+    const sq = rpgQ(ds.rside);
     if (L[ds.rside]) { RPG.undo(S.rpg, d, ds.rside, d); save(); }
+    else if (sq && sq.spar) { rpgFinish(d, ds.rside, {}); return true; }   /* Kopfkontakt möglich: danach Protokoll */
     else rpgComplete(d, ds.rside);
     rpgRerender(true); return true;
   }
@@ -4666,6 +4686,7 @@ function rpgHeute() {
   return `<main class="wrap r-view r-heute">${rpgTopline()}${rpgLockChip(p)}${rpgMainCard(p)}
    ${p.locked.length ? `<div class="r-list">${rpgLockedRows(p)}</div>` : ''}
    ${p.sides.length ? `<h2 class="r-h r-h2">Nebenquests</h2><div class="r-list">${rpgSideRows(p)}</div>` : ''}
+   ${(p.bonus || []).length ? `<h2 class="r-h r-h2">Bonus <span class="r-label r-free">freiwillig · zählt nicht für den Boss</span></h2><div class="r-list">${rpgSideRows(p, p.bonus)}</div>` : ''}
    ${rpgBossBar()}${rpgBento()}</main>${rpgMainButton(p)}`;
 }
 
@@ -4706,6 +4727,14 @@ function rpgWeg() {
     const l = document.createElement('link'); l.id = 'rpgfont'; l.rel = 'stylesheet';
     l.href = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&display=swap';
     document.head.append(l);
+  } catch (e) { }
+})();
+/* Neue Oberfläche ist Standard: einmalig einschalten. Wer danach im Profil zur bisherigen wechselt, bleibt dort (S.uiDef merkt sich das). */
+(function rpgDefault() {
+  try {
+    if (!S || S.uiDef) return;
+    S.uiDef = 1;
+    if (S.ui !== 'rpg') rpgEnable(); else save();
   } catch (e) { }
 })();
 
