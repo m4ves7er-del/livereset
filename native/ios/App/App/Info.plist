@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>de</string>
 	<key>CFBundleDisplayName</key>
-        <string>Neustart 66</string>
+        <string>FIGHT READY</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -82,9 +82,9 @@
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleLightContent</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Neustart 66 liest Schritte, Trainingsminuten, aktive Energie, Schlaf und Achtsamkeitsminuten, um passende Quests automatisch abzuhaken. Die Daten bleiben auf deinem iPhone.</string>
+	<string>FIGHT READY liest Schritte, Trainingsminuten, aktive Energie, Schlaf und Achtsamkeitsminuten, um passende Quests automatisch abzuhaken. Die Daten bleiben auf deinem iPhone.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Neustart 66 speichert deine Meditationen als Achtsamkeitsminuten in Apple Health.</string>
+	<string>FIGHT READY speichert deine Meditationen als Achtsamkeitsminuten in Apple Health.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

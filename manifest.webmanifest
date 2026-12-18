@@ -1,7 +1,7 @@
 {
-  "name": "Neustart 66",
-  "short_name": "Neustart 66",
-  "description": "Dein 66-Tage-Neustart: Quests, XP, Streaks und Bosse.",
+  "name": "FIGHT READY",
+  "short_name": "FIGHT READY",
+  "description": "Dein Weg zur Fight Night: eine Quest am Tag, Wochenboss, Skilltree.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

@@ -2,7 +2,7 @@
   "name": "neustart66-native",
   "version": "1.0.0",
   "private": true,
-  "description": "iPhone-App-Hülle für Neustart 66 (Capacitor) mit Apple Health",
+  "description": "iPhone-App-Hülle für FIGHT READY (Capacitor) mit Apple Health",
   "scripts": {
     "prepare-web": "node scripts/prepare-web.js",
     "sync": "node scripts/prepare-web.js && cap sync ios"

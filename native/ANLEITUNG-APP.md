@@ -1,4 +1,4 @@
-# Neustart 66 als echte iPhone-App installieren
+# FIGHT READY als echte iPhone-App installieren
 
 Die App wird automatisch von GitHub gebaut. Du installierst sie mit dem kostenlosen Programm **Sideloadly** von deinem Windows-PC aus und meldest dich dabei mit deiner Apple-ID an. Ein Apple-Entwicklerkonto brauchst du nicht.
 
@@ -31,7 +31,7 @@ Die Datei wird bei jeder Änderung an der App automatisch neu gebaut.
 
 1. **Entwicklermodus:** Einstellungen → Datenschutz & Sicherheit → ganz unten **Entwicklermodus** → einschalten. Das iPhone startet dann neu. Nach dem Neustart bestätigst du mit „Einschalten“.
 2. **Deiner Apple-ID vertrauen:** Einstellungen → Allgemein → **VPN & Geräteverwaltung** → deine Apple-ID antippen → **Vertrauen**.
-3. Öffne jetzt **Neustart 66** vom Home-Bildschirm.
+3. Öffne jetzt **FIGHT READY** vom Home-Bildschirm.
 
 ## In der App einrichten
 

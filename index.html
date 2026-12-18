@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Neustart 66</title>
+<title>FIGHT READY</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Neustart 66">
+<meta name="apple-mobile-web-app-title" content="FIGHT READY">
 <meta name="theme-color" content="#0d0a08">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -411,11 +411,52 @@ details.lib{padding:0;margin-bottom:10px}details.lib>summary{padding:14px 16px;m
 :root[data-ui=rpg] nav.tabs.r-tabs.mini button{min-height:var(--r-hit-min)}
 :root[data-ui=rpg] nav.tabs.r-tabs.mini svg{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){:root[data-ui=rpg] .r-view,:root[data-ui=rpg] .r-sheet{animation:rFade var(--r-t-screen) linear!important}.r-press,.r-press:active{transition:none;transform:none}:root[data-ui=rpg] nav.tabs.r-tabs,:root[data-ui=rpg] nav.tabs.r-tabs button{transition:none}}
+/* ---------- Etappe 3: Quest-Ansicht mit Timer ---------- */
+.r-qv{padding-bottom:calc(46vh + env(safe-area-inset-bottom))}
+.r-tmr{margin-top:var(--r-sp4);text-align:center}
+.r-ph{font-size:var(--r-f-head);font-weight:600;color:var(--r-tx2)}
+.r-timer{font-size:var(--r-f-timer);margin:var(--r-sp2) 0;letter-spacing:-.02em}
+.r-rest .r-timer,.r-rest .r-ph{color:var(--r-rec)}
+.r-fin .r-timer{color:var(--r-ok)}
+.r-say{font-size:var(--r-f-text);margin:0 auto;max-width:34ch;min-height:2.8em}
+.r-plan{margin-top:var(--r-sp4);background:var(--r-s1);border-radius:var(--r-rad-card);padding:var(--r-sp3) var(--r-pad)}
+.r-plan summary{min-height:var(--r-hit-min);display:flex;align-items:center;font-size:var(--r-f-text);font-weight:600;cursor:pointer}
+.r-plan .r-goal{margin:var(--r-sp1) 0 0}
+.r-padw{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:640px;margin:0 auto;padding:var(--r-sp2) var(--r-edge) calc(var(--r-sp3) + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--r-bg) 85%,transparent)}
+.r-pad-b{display:block;width:100%;height:max(var(--r-hit-main),32vh);border:0;border-radius:var(--r-rad-card);font-size:var(--r-f-title);font-weight:700}
+.r-links{display:flex;justify-content:center;gap:var(--r-sp1);flex-wrap:wrap;min-height:var(--r-hit-min)}
+.r-link{border:0;background:none;color:var(--r-tx2);font-size:var(--r-f-text);min-height:var(--r-hit-min);padding:0 var(--r-sp2)}
+.r-cta0 .r-link{display:block;margin:0 auto var(--r-sp1)}
+.r-srow{display:flex;gap:var(--r-sp1);align-items:stretch}
+.r-srow .r-side{flex:1}
+.r-sq{flex:none;width:var(--r-hit-btn);border:0;border-radius:var(--r-rad-btn);background:var(--r-s2);color:var(--r-tx2);font-size:24px}
+/* Abschluss-Sequenz */
+.r-fx .r-hero{margin:var(--r-sp1) 0 var(--r-sp2)}
+.r-fxbar{height:12px;border-radius:6px;background:var(--r-s2);overflow:hidden}
+.r-fxbar i{display:block;height:100%;width:var(--b);background:var(--r-hl);border-radius:6px;animation:rBar var(--r-t-bar) cubic-bezier(.2,.8,.2,1) var(--r-t-press) both}
+@keyframes rBar{from{width:var(--a)}to{width:var(--b)}}
+.r-fx .r-bf.r-flip i{animation:rFlip 250ms ease-out calc(var(--r-t-press) + var(--r-t-bar)) both}
+@keyframes rFlip{from{background:transparent;color:transparent;box-shadow:inset 0 0 0 2px #3A3F49;transform:scale(.9)}to{transform:none}}
+.r-lvl{margin-top:var(--r-sp3);padding:var(--r-sp3);border-radius:var(--r-rad-btn);background:var(--r-s2);animation:rFade 200ms ease-out calc(var(--r-t-press) + var(--r-t-bar)) both}
+.r-lvl .r-label{margin:0}.r-lvl .r-h{margin:2px 0 var(--r-sp2)}
+.r-dots{display:flex;gap:10px}
+.r-dots i{position:relative;width:18px;height:18px;border-radius:50%;border:2px solid var(--r-tx2)}
+.r-dots i.on{background:var(--r-tx);border-color:var(--r-tx)}
+.r-dots i.new{background:var(--r-ok);border-color:var(--r-ok);animation:rDot var(--r-t-lvl) cubic-bezier(.2,.9,.3,1) calc(var(--r-t-press) + var(--r-t-bar)) both}
+.r-dots i.new::after{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:0 0 0 0 var(--r-ok),10px -10px 0 -6px var(--r-ok),-10px -10px 0 -6px var(--r-ok),12px 8px 0 -6px var(--r-ok),-12px 8px 0 -6px var(--r-ok);opacity:0;animation:rBurst var(--r-t-lvl) ease-out calc(var(--r-t-press) + var(--r-t-bar)) both}
+@keyframes rDot{0%{background:transparent;border-color:var(--r-tx2);transform:scale(1)}25%{transform:scale(1.45)}45%{background:var(--r-ok);border-color:var(--r-ok)}100%{transform:scale(1)}}
+@keyframes rBurst{0%{opacity:0;transform:scale(.6)}20%{opacity:1}100%{opacity:0;transform:scale(2.4)}}
+.r-rpe{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--r-sp1)}
+.r-rpe .r-pb{min-height:var(--r-hit-min)}
+.r-fx.end *,.r-fx.end *::after{animation-delay:0s!important;animation-duration:1ms!important}
+/* Rückmeldungen unten statt über der Kopfzeile */
+:root[data-ui=rpg] .toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 170px);background:var(--r-s2);color:var(--r-tx);border-radius:var(--r-rad-btn);padding:12px 18px;font-weight:600;max-width:min(90vw,420px)}
+@media (prefers-reduced-motion:reduce){.r-fx *,.r-fx *::after{animation:none!important}:root[data-ui=rpg] .r-fx .r-lvl{animation:rFade 200ms linear!important}}
 
 </style>
 </head>
 <body>
-<div id="app"><div class="wrap onb"><h1>Neustart 66</h1><p class="mut">Lädt …</p></div></div>
+<div id="app"><div class="wrap onb"><h1>FIGHT READY</h1><p class="mut">Lädt …</p></div></div>
 <nav class="tabs" id="tabs" hidden></nav>
 <div id="layer"></div>
 <script>
@@ -1124,14 +1165,14 @@ function updateDesk(){if(!desk||!desk.tray||!S||!deskPerm)return;const t=today()
  if(deskPerm['menu-bar']!=='granted')return;const sk=streak();
  const sig=JSON.stringify([t,S.quests.map(q=>[q.id,q.t,!!l.done[q.id]]),sk]);if(sig===lastTray)return;lastTray=sig;
  desk.tray.set({icon:trayIcon(),title:done+'/'+S.quests.length,toolTip:'Tag '+dayNum(t)+' von 66 · '+open+' Quests offen',
-  menu:[{label:'Tag '+dayNum(t)+' von 66 · Streak '+sk,enabled:false},{type:'separator'},...S.quests.map(q=>({label:q.t.slice(0,60),type:'checkbox',checked:!!l.done[q.id],click:()=>toggleQuest(q.id)})),{type:'separator'},{label:'Neustart 66 öffnen',click:()=>desk.window.show().catch(()=>{})}]}).catch(()=>{})}
+  menu:[{label:'Tag '+dayNum(t)+' von 66 · Streak '+sk,enabled:false},{type:'separator'},...S.quests.map(q=>({label:q.t.slice(0,60),type:'checkbox',checked:!!l.done[q.id],click:()=>toggleQuest(q.id)})),{type:'separator'},{label:'FIGHT READY öffnen',click:()=>desk.window.show().catch(()=>{})}]}).catch(()=>{})}
 setInterval(()=>{if(!S||!desk||!desk.notification||!deskPerm||deskPerm.notifications!=='granted')return;const n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes()),t=today();
  const l=S.log[t]||{done:{}},open=openCount(l);
  if(hm===S.rem.m&&fired.m!==t){fired.m=t;desk.notification.show({body:'Tag '+dayNum(t)+' von 66: '+open+' Quests warten auf dich.'}).catch(()=>{})}
  if(hm===S.rem.e&&fired.e!==t){fired.e=t;if(open)desk.notification.show({body:'Noch '+open+(open===1?' Quest':' Quests')+' offen – rette deine Streak!'}).catch(()=>{})}},20000);
 function icsText(){const t=today(),n=dayNum(t),cnt=n<=66?67-Math.max(1,n):30,ds=t.replace(/-/g,''),now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
  const ev=(id,hm,sum,desc)=>['BEGIN:VEVENT','UID:neustart66-'+id+'-'+ds+'@neustart66','DTSTAMP:'+now,'DTSTART:'+ds+'T'+hm.replace(':','')+'00','DURATION:PT5M','RRULE:FREQ=DAILY;COUNT='+cnt,'SUMMARY:'+sum,'DESCRIPTION:'+desc,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+sum,'TRIGGER:PT0M','END:VALARM','END:VEVENT'];
- return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Neustart 66//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH',...ev('morgen',S.rem.m,'Neustart 66: Deine Quests für heute','Öffne Neustart 66 und starte in den Tag.'),...ev('abend',S.rem.e,'Neustart 66: Quests abhaken','Hast du alles erledigt? Rette deine Streak.'),'END:VCALENDAR'].join('\r\n')+'\r\n'}
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FIGHT READY//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH',...ev('morgen',S.rem.m,'FIGHT READY: Deine Quests für heute','Öffne FIGHT READY und starte in den Tag.'),...ev('abend',S.rem.e,'FIGHT READY: Quests abhaken','Hast du alles erledigt? Rette deine Streak.'),'END:VCALENDAR'].join('\r\n')+'\r\n'}
 
 /* ---------- UI-Helfer ---------- */
 function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2600)}
@@ -1347,18 +1388,18 @@ function healthCard(){if(NATIVE)return hkCard();return`<button class="btn ghost"
 const canBadge=()=>'setAppBadge' in navigator&&'Notification' in window;
 function badgeCard(){if(NATIVE)return'<p class="sm mut" style="margin:0">'+(S.rem.on?'Aktiv: Am App-Symbol siehst du, wie viele Quests heute noch offen sind.':'Läuft zusammen mit den Erinnerungen. Schalte oben die Erinnerungen ein.')+'</p>';if(!canBadge())return'<p class="sm mut" style="margin:0">Geht erst, wenn die App über „Teilen → Zum Home-Bildschirm“ installiert ist (ab iOS 16.4).</p>';
  const p=Notification.permission;if(p==='granted')return'<p class="sm" style="margin:0">Aktiv: Am App-Symbol siehst du, wie viele Quests heute noch offen sind.</p>';
- if(p==='denied')return'<p class="sm mut" style="margin:0">Blockiert. Erlauben kannst du es in den iPhone-Einstellungen → Mitteilungen → Neustart 66.</p>';
+ if(p==='denied')return'<p class="sm mut" style="margin:0">Blockiert. Erlauben kannst du es in den iPhone-Einstellungen → Mitteilungen → FIGHT READY.</p>';
  return'<p class="sm mut" style="margin:0 0 10px">Zeigt am App-Symbol, wie viele Quests heute noch offen sind – wie ungelesene Nachrichten.</p><button class="btn" data-act="badge">Zähler aktivieren</button>'}
 function updateBadge(){if(!S||!canBadge()||Notification.permission!=='granted')return;const l=S.log[today()]||{done:{}},open=openCount(l);
  (open?navigator.setAppBadge(open):navigator.clearAppBadge()).catch(()=>{})}
 /* ---------- Native iPhone-App: Apple Health, Erinnerungen, Badge ---------- */
 var HS={busy:false,err:''};
 function hkErr(){if(!HS.err)return'';const ent=/entitlement|berechtigung|not entitled|code=4\b/i.test(HS.err);
- return`<p class="err">${ent?'Apple Health lehnt den Zugriff ab, weil der App die Health-Berechtigung fehlt. Das liegt am kostenlosen Signieren mit Sideloadly, nicht an dir – nimm den Weg über Kurzbefehle unten.':'Apple Health hat nicht geantwortet. Prüfe den Zugriff in den iPhone-Einstellungen → Health → Datenzugriff & Geräte → Neustart 66, oder nimm den Weg über Kurzbefehle.'}</p><p class="sm mut" style="margin:4px 0 0">Fehlermeldung: ${esc(HS.err)}</p>`}
+ return`<p class="err">${ent?'Apple Health lehnt den Zugriff ab, weil der App die Health-Berechtigung fehlt. Das liegt am kostenlosen Signieren mit Sideloadly, nicht an dir – nimm den Weg über Kurzbefehle unten.':'Apple Health hat nicht geantwortet. Prüfe den Zugriff in den iPhone-Einstellungen → Health → Datenzugriff & Geräte → FIGHT READY, oder nimm den Weg über Kurzbefehle.'}</p><p class="sm mut" style="margin:4px 0 0">Fehlermeldung: ${esc(HS.err)}</p>`}
 function hkCard(){const h=S.health,tm=x=>new Date(x).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),at=h&&h.at?tm(h.at):'';
  return`<div class="hk"><p style="margin:0 0 4px"><b>Apple Health</b></p><p class="sm mut" style="margin:0 0 10px">${h?`Verbunden. Schritte, Trainingsminuten, Box-, Kraft- und Cardio-Trainings, Schlaf, Wasser und Achtsamkeitsminuten kommen beim Öffnen der App automatisch rein${at?' · zuletzt '+at+' Uhr':''}. Meditationen und Wasser aus der App landen auch in Health.`:'Verbinde Apple Health, dann kommen Schritte, Trainings (Boxen, Kraft, Cardio), Schlaf und Wasser automatisch rein – auch von deiner Garmin-Uhr, wenn Garmin Connect mit Health verbunden ist.'}</p>
  <button class="btn" data-act="hsync" style="width:100%" ${HS.busy?'disabled':''}>${HS.busy?'Lädt …':h?'Jetzt abgleichen':'Mit Apple Health verbinden'}</button>
- ${hkErr()}${h&&!HS.err?'<p class="sm mut" style="margin:8px 0 0">Keine Werte? iPhone-Einstellungen → Health → Datenzugriff & Geräte → Neustart 66 → alles erlauben.</p>':''}
+ ${hkErr()}${h&&!HS.err?'<p class="sm mut" style="margin:8px 0 0">Keine Werte? iPhone-Einstellungen → Health → Datenzugriff & Geräte → FIGHT READY → alles erlauben.</p>':''}
  <details class="sm" style="margin-top:10px" ${HS.err||S.scAt?'open':''}><summary>Plan B: Werte per Kurzbefehl holen</summary><ol class="how">
  <li>App <b>Kurzbefehle</b> öffnen → „+“. Den Kurzbefehl <b>Neustart Health</b> nennen (genau so).</li>
  <li>Aktion <b>„Health-Samples suchen“</b>: Typ „Schritte“, Startdatum „ist heute“, „Gruppieren nach: Tag“.</li>
@@ -1472,7 +1513,7 @@ function vProfil(c){return`<main class="wrap" style="padding-top:calc(20px + env
  ${NATIVE?`<label class="rt-opt"><input type="checkbox" id="rbon" ${S.rem.bon?'checked':''}> Abendroutine: Erinnerung zum Runterfahren um</label><input type="time" id="rb" value="${S.rem.b}" aria-label="Uhrzeit Abendroutine">`:''}
  ${NATIVE?remNative():`<p class="sm mut" style="margin:10px 0">Tippe auf den Knopf und dann auf „Alle hinzufügen“. Dein Kalender meldet sich jeden Tag zu diesen Uhrzeiten – bis Tag 66.</p>
  <button class="btn" data-act="ics">Erinnerungen in den Kalender</button>
- <details class="sm" style="margin-top:10px"><summary>Alternative: Erinnerung per Kurzbefehl</summary><ol class="how"><li>App „Kurzbefehle“ → Tab „Automation“ → „+“ → „Tageszeit“</li><li>Uhrzeit wählen, „Täglich“, „Sofort ausführen“ → Weiter</li><li>Aktion „Mitteilung anzeigen“ hinzufügen, Text z. B. „Neustart 66: Quests checken!“</li><li>Für den Abend wiederholen</li></ol></details>`}</div>
+ <details class="sm" style="margin-top:10px"><summary>Alternative: Erinnerung per Kurzbefehl</summary><ol class="how"><li>App „Kurzbefehle“ → Tab „Automation“ → „+“ → „Tageszeit“</li><li>Uhrzeit wählen, „Täglich“, „Sofort ausführen“ → Weiter</li><li>Aktion „Mitteilung anzeigen“ hinzufügen, Text z. B. „FIGHT READY: Quests checken!“</li><li>Für den Abend wiederholen</li></ol></details>`}</div>
  <h2>Zähler am App-Symbol</h2><div class="card">${badgeCard()}</div>
  <h2>Effekte</h2><div class="card"><div class="pick">${[['sound','Sound'],['haptic','Vibration'],['fx','Animationen & Konfetti']].map(([k,t])=>`<label><input type="checkbox" data-fxk="${k}" ${S.fx[k]?'checked':''}>${t}</label>`).join('')}</div><p class="sm mut" style="margin:8px 0 0">${NATIVE?'Vibration nutzt die Haptik deines iPhones.':'Vibration klappt auf Android. Auf dem iPhone gibt es höchstens ein kurzes Systemtippen (ab iOS 18), weil Apple Websites kein Vibrieren erlaubt.'}</p></div>
  <h2>Sicherung</h2><div class="card"><p class="sm mut" style="margin:0 0 10px">Deine Daten liegen nur auf diesem iPhone, niemand sonst sieht sie. Kopier ab und zu eine Sicherung, z. B. in die Notizen-App. Damit übernimmst du auch deinen Stand aus der Claude-Version.</p>
@@ -1485,9 +1526,9 @@ function deskCard(){let b;
  if(desk&&desk.tray){const st=deskPerm||{},on=st.notifications==='granted'&&st['menu-bar']==='granted';
   b=on?'<p class="sm" style="margin:0">Aktiv: In der Menüleiste (Mac) bzw. im Infobereich (Windows) siehst du deine Quests und kannst sie direkt abhaken. Zu deinen Erinnerungszeiten kommt eine Mitteilung, solange die App läuft.</p>'
    :'<p class="sm" style="margin:0 0 10px">Erlaube das Widget und Mitteilungen, dann hast du deine Quests immer im Blick.</p><div class="row"><button class="btn" data-act="deskperm">Widget & Mitteilungen aktivieren</button>'+((st.notifications==='denied'||st['menu-bar']==='denied')?'<button class="btn ghost" data-act="deskmanage">Berechtigungen</button>':'')+'</div>'}
- else if(deskInstall==='available')b='<p class="sm" style="margin:0 0 10px">Installiere Neustart 66 als eigene App auf deinem Computer. Dann bekommst du ein Widget in der Menüleiste (Mac) bzw. im Infobereich (Windows), mit dem du Quests direkt abhakst, und Mitteilungen zu deinen Erinnerungszeiten.</p><button class="btn" data-act="deskinstall">Als Desktop-App installieren</button>';
+ else if(deskInstall==='available')b='<p class="sm" style="margin:0 0 10px">Installiere FIGHT READY als eigene App auf deinem Computer. Dann bekommst du ein Widget in der Menüleiste (Mac) bzw. im Infobereich (Windows), mit dem du Quests direkt abhakst, und Mitteilungen zu deinen Erinnerungszeiten.</p><button class="btn" data-act="deskinstall">Als Desktop-App installieren</button>';
  else if(deskInstall==='installed')b='<p class="sm" style="margin:0 0 10px">Die Desktop-App ist auf diesem Computer installiert.</p>'+(desk&&desk.install&&desk.install.open?'<button class="btn" data-act="deskopen">Desktop-App öffnen</button>':'');
- else b='<p class="sm mut" style="margin:0">Auf dem Computer kannst du Neustart 66 in der Claude-Desktop-App (Mac oder Windows) über das Menü des Artefakts als eigene App installieren. Dann gibt es ein Widget mit deinen Quests und Mitteilungen.</p>';
+ else b='<p class="sm mut" style="margin:0">Auf dem Computer kannst du FIGHT READY in der Claude-Desktop-App (Mac oder Windows) über das Menü des Artefakts als eigene App installieren. Dann gibt es ein Widget mit deinen Quests und Mitteilungen.</p>';
  return'<h2>Desktop-Widget</h2><div class="card">'+b+'</div>'}
 const OLIFE=[['job','Arbeit in Vollzeit'],['teil','Teilzeit oder Minijob'],['uni','Studium, Schule oder Ausbildung'],['frei','Gerade ohne Job'],['anders','Etwas anderes (z. B. Elternzeit)']];
 const OACT=[['0','Kaum oder gar nicht',2],['1','1–2× pro Woche',3],['3','3–4× pro Woche',4],['5','5× oder öfter',5]];
@@ -1961,7 +2002,7 @@ function vFortFN0(c){const t=today(),st=fnSkStats(),sl=fnStil(),T=fnThr(),m=wkMo
 /* KI-Coach v2 */
 const KNI=[{titel:'Fight-ready bis Ende Mai 2027 – Trainingsplan (21 Seiten)',text:'trainingsplan_fight-ready_2027.txt',original:'trainingsplan_fight-ready_2027.pdf',r:2},{titel:'Usbekischer Boxstil – Analyse und Trainingsplan',text:'usbekischer_boxstil.txt',original:'usbekischer_boxstil.pdf',r:3},{titel:'Bericht: Boxen – Lernzeit bis fight ready',text:'bericht_lernzeit_fight-ready.md',r:4},{titel:'Bericht: Gewohnheiten mit belegtem Nutzen',text:'bericht_gewohnheiten.md',r:4},{titel:'Bericht: Belohnungsmechaniken aus Videospielen',text:'bericht_belohnungsmechaniken.md',r:4},{titel:'Rohnotizen der Recherchen (10 Dateien, englisch)',text:'notizen/',r:4,s:1}];
 let KN={txt:null,p:null,notes:null,np:null},CQA={busy:false,err:'',q:'',wk:0};
-function knSys0(docs){return['Du bist der KI-Coach der App „Neustart 66“ für einen Hobbyboxer (Southpaw, 1,90 m, 88 kg, Vollzeitjob) auf dem Weg zum Erstkampf bei der Fight Night im eigenen Gym. Sprich ihn mit du an, sachlich, kurz, auf Deutsch.',
+function knSys0(docs){return['Du bist der KI-Coach der App „FIGHT READY“ für einen Hobbyboxer (Southpaw, 1,90 m, 88 kg, Vollzeitjob) auf dem Weg zum Erstkampf bei der Fight Night im eigenen Gym. Sprich ihn mit du an, sachlich, kurz, auf Deutsch.',
  'WISSEN: Antworte nur auf Basis der Dokumente unten und der App-Daten. Nenne zu jeder Aussage die Quelle als Datei und Abschnitt (Seite oder Überschrift), z. B. „trainingsplan_fight-ready_2027.txt, Seite 5, Phase 2“. Steht etwas nicht darin, sag ausdrücklich, dass du es nicht weißt. Erfinde nichts.',
  'RANGFOLGE bei Widersprüchen: 1. Sicherheitsregeln, 2. Trainingsplan (trainingsplan_fight-ready_2027.txt), 3. Usbekistan-PDF (usbekischer_boxstil.txt), 4. Rechercheberichte (bericht_*.md) und Rohnotizen (notizen/*.md, kommen nur als Suchauszug in der Anfrage). Beispiel: Sieht eine Usbekistan-Vorlage 2 harte Sparrings pro Woche vor, der Plan höchstens 1, dann gilt der Plan. Nenne einen Widerspruch, wenn er für die Antwort wichtig ist.',
  'DU DARFST: Tage nach der Tauschregel im Plan tauschen (HRV deutlich unter Baseline UND schlechter Schlaf UND hohe Wochenlast → die harte Einheit gegen eine lockere tauschen, nicht streichen; ein Signal allein reicht nicht; Last = RPE × Minuten). Technikfragen mit Merksatz und Pratzen-Kombinationen beantworten. Videos aus „Video-Studium“ vorschlagen. In der Wochenauswertung nur: Drills aus der Drill-Liste der App, Kombis 1–5, Bedingungskampf-Regel aus der Liste, Reihenfolge der Skill-Schwerpunkte, Merksatz-Fokus, Skillschwellen (frühestens 4 Wochen nach Start).',
@@ -2812,7 +2853,127 @@ const RPG = (() => {
 })();
 if (typeof module !== 'undefined') module.exports = RPG;
 
-/* Box-RPG Oberfläche (Etappe 2): Tokens, Tabs Heute · Weg · Coach, Avatar-Menü, Startbildschirm.
+/* Quest-Timer (Etappe 3): Rundenplan aus der Quest und eine reine Zustandsmaschine.
+   Keine DOM-Zugriffe, damit alles mit node getestet werden kann. Zeiten in Millisekunden (now = Date.now()). */
+const RPGTimer = (() => {
+  'use strict';
+  const REST = Object.freeze({ round: 60, main: 150, set: 75, neck: 45, run: 60 });
+
+  /* ---------- Texte ---------- */
+  const clean = s => String(s || '').replace(/^Schatten:\s*/, '').split(' · ')[0].trim();
+  const sentence = s => { s = clean(s); if (s) s = s[0].toUpperCase() + s.slice(1); return s && !/[.!?“"]$/.test(s) ? s + '.' : s; };
+  const first = s => { const m = String(s || '').match(/^.*?[.!?](\s|$)/); return (m ? m[0] : String(s || '')).trim(); };
+  const num = s => { const m = String(s || '').match(/(\d+)(?:\s*[–-]\s*\d+)?\s*×/); return m ? +m[1] : 0; };
+
+  /* ---------- Rundenplan ----------
+     Schritt: { k: 'prep'|'work'|'rest', sec: Sekunden oder null (= per Tap beenden), title, say, n, of }
+     rs = Rundenliste der App (fnQR) mit { len, dr } oder null */
+  function build(q, rs) {
+    const steps = [], r = q.ref || {}, lines = r.lines || [];
+    const work = (o) => steps.push(Object.assign({ k: 'work' }, o));
+    const rest = (sec, nextTxt) => steps.push({ k: 'rest', sec, title: 'Pause', say: 'Als Nächstes: ' + nextTxt });
+    const warm = (r.pre || []).map(x => String(x).match(/^Aufwärmen (\d+) min:\s*(.*)$/)).find(Boolean);
+    if (warm) steps.push({ k: 'prep', sec: +warm[1] * 60, title: 'Aufwärmen', say: sentence(warm[2]) });
+
+    if (q.type === 'sack' || q.type === 'schatten') {
+      const def = q.type === 'sack' ? 'Deckung nach jedem Schlag, bei jedem Schlag ausatmen.' : 'Locker bleiben, Deckung oben, jede Aktion endet mit Bewegung.';
+      const list = rs && rs.length ? rs : Array.from({ length: q.vol || 3 }, () => ({ len: 3 }));
+      list.forEach((x, i) => {
+        const say = sentence(x.dr) || def;
+        if (i) rest(REST.round, 'Runde ' + (i + 1) + ' · ' + say);
+        work({ sec: Math.round((x.len || 3) * 60), title: 'Runde', n: i + 1, of: list.length, say });
+      });
+    } else if (q.type === 'kraft') {
+      const ex = (r.ex || []).filter(e => num(e.s) > 0);
+      if (ex.length) ex.forEach((e, j) => {
+        const n = num(e.s), reps = String(e.s).replace(/^\d+(?:\s*[–-]\s*\d+)?\s*×\s*/, '');
+        for (let s = 1; s <= n; s++) {
+          if (steps.length && steps[steps.length - 1].k === 'work') rest(e.main ? REST.main : REST.set, e.n + ', Satz ' + s + '/' + n + '.');
+          work({ sec: null, title: e.n, n: s, of: n, say: (reps + ' Wdh.' + (e.z || '')).replace(/\.$/, '') + '.' + (s === 1 && e.h ? ' ' + first(e.h) : '') });
+        }
+      });
+      else for (let s = 1; s <= (q.vol || 12); s++) { if (s > 1) rest(REST.set, 'Satz ' + s + '.'); work({ sec: null, title: 'Satz', n: s, of: q.vol || 12, say: 'Saubere Technik, nie bis zum Versagen.' }); }
+    } else if (q.type === 'nacken') {
+      const parts = lines.map(l => { const m = String(l).match(/^(.*?)(\d+)(?:\s*[–-]\s*\d+)?\s*×\s*(.+)$/); return m ? { t: m[1].replace(/[:\s]+$/, '').trim(), n: +m[2], rep: m[3] } : null; }).filter(Boolean);
+      const list = parts.length ? parts : [{ t: 'Nacken', n: q.vol || 6, rep: 'langsam und schmerzfrei' }];
+      list.forEach(p => {
+        for (let s = 1; s <= p.n; s++) {
+          if (steps.length && steps[steps.length - 1].k === 'work') rest(REST.neck, p.t + ', Satz ' + s + '/' + p.n + '.');
+          work({ sec: null, title: p.t, n: s, of: p.n, say: sentence(p.rep.split(/[,(]/)[0]) });
+        }
+      });
+    } else if (q.type === 'lauf') {
+      let iv = null, rumpf = null;
+      for (const l of lines) {
+        const m = String(l).match(/(\d+)\s*×\s*(\d+)\s*(s|min|m)\b/);
+        if (m && !iv) {
+          const p = String(l).match(/(\d+)\s*s\s*(?:Geh)?[Pp]ause/) || String(l).match(/Pause[^\d]{0,12}(\d+)\s*s/);
+          iv = { n: +m[1], amt: +m[2], u: m[3], rest: p ? +p[1] : REST.run, say: first(l) };
+        }
+        const k = String(l).match(/(\d+)\s*min\s+Rumpf/);
+        if (k) rumpf = { min: +k[1], say: (String(l).match(/\(([^)]+)\)/) || [])[1] };
+      }
+      if (iv) for (let s = 1; s <= iv.n; s++) {
+        if (s > 1) rest(iv.rest, 'Intervall ' + s + '/' + iv.n + '.');
+        const sec = iv.u === 's' ? iv.amt : iv.u === 'min' ? iv.amt * 60 : null;
+        work({ sec, title: 'Intervall', n: s, of: iv.n, say: iv.u === 'm' ? iv.amt + ' m, dann tippen.' : (s === 1 ? sentence(iv.say) : 'Vollgas.') });
+      }
+      else work({ sec: Math.max(5, (q.mins || 30) - (rumpf ? rumpf.min : 0)) * 60, title: 'Lauf', n: 1, of: 1, say: q.goal || 'Locker heißt locker: Sprechen muss gehen.' });
+      if (rumpf) work({ sec: rumpf.min * 60, title: 'Rumpf und Hüfte', n: 1, of: 1, say: sentence(rumpf.say || 'Dead Bug, Side-Plank, 90/90, Bird Dog') });
+    }
+    return steps;
+  }
+  const workCount = steps => steps.filter(s => s.k === 'work').length;
+  /* Kurzform für die Kopfzeile, z. B. "5 × 3 min, 1 min Pause" */
+  function summary(steps) {
+    const w = steps.filter(s => s.k === 'work'), r = steps.find(s => s.k === 'rest');
+    if (!w.length) return '';
+    const timed = w.every(s => s.sec != null && s.sec === w[0].sec);
+    const len = timed ? (w[0].sec % 60 ? w[0].sec + ' s' : w[0].sec / 60 + ' min') : '';
+    const head = timed ? w.length + ' × ' + len : w.length + (w.length === 1 ? ' Satz' : ' Sätze');
+    return head + (r ? ', ' + (r.sec % 60 ? r.sec + ' s' : r.sec / 60 + ' min') + ' Pause' : '');
+  }
+
+  /* ---------- Zustandsmaschine ----------
+     run = { d, id, i, on, t0, acc, work, fin, at } – t0: Startzeit des laufenden Schritts (abzüglich bereits gelaufener Zeit) */
+  const create = (d, id) => ({ d, id, i: 0, on: false, t0: 0, acc: 0, work: 0, fin: false, at: 0 });
+  const elapsed = (run, now) => run.on ? now - run.t0 : (run.acc || 0);
+  function start(run, now) { if (!run.on && !run.fin) { run.t0 = now - (run.acc || 0); run.on = true; run.at = run.at || now; } return run; }
+  function pause(run, now) { if (run.on) { run.acc = now - run.t0; run.on = false; } return run; }
+  /* nächster Schritt; count=false beim Überspringen (eine übersprungene Runde zählt nicht) */
+  function next(run, steps, now, carry, count = true) {
+    const s = steps[run.i]; if (!s || run.fin) return run;
+    if (s.k === 'work' && count) run.work = (run.work || 0) + 1;
+    run.i++; run.acc = 0;
+    if (run.i >= steps.length) { run.on = false; run.fin = true; }
+    else if (run.on) run.t0 = carry != null ? carry : now;
+    return run;
+  }
+  /* zeitgesteuerte Schritte weiterschalten, auch nach längerer Zeit im Hintergrund */
+  function sync(run, steps, now) {
+    const ev = [];
+    for (let g = 0; g < 1000 && run.on && !run.fin; g++) {
+      const s = steps[run.i]; if (!s || s.sec == null) break;
+      const end = run.t0 + s.sec * 1000; if (now < end) break;
+      ev.push({ end: s.k, i: run.i });
+      next(run, steps, now, end);
+      if (!run.fin) ev.push({ start: steps[run.i].k, i: run.i });
+      else ev.push({ fin: true });
+    }
+    return ev;
+  }
+  function left(run, steps, now) { const s = steps[run.i]; return s && s.sec != null ? Math.max(0, Math.ceil((s.sec * 1000 - elapsed(run, now)) / 1000)) : null; }
+  /* "Hier beenden" erst ab der Hälfte der Arbeitsschritte (Mindestversion), sonst nur abbrechen */
+  const canEnd = (run, steps) => !run.fin && (run.work || 0) >= Math.ceil(workCount(steps) / 2) && (run.work || 0) > 0;
+  function reps(q, run, steps) { const n = workCount(steps); return run.fin || !n ? (q.vol || 0) : Math.round((q.vol || 0) * (run.work || 0) / n); }
+  const clock = s => s == null ? '' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+  return { REST, build, summary, workCount, create, elapsed, start, pause, next, sync, left, canEnd, reps, clock };
+})();
+if (typeof module !== 'undefined') module.exports = RPGTimer;
+
+/* Box-RPG Oberfläche (Etappe 2–3): Tokens, Tabs Heute · Weg · Coach, Avatar-Menü, Startbildschirm,
+   Quest-Ansicht mit Timer und Abschluss-Sequenz.
    Läuft nur, wenn S.ui === 'rpg'. Nutzt RPG (Engine), RPGT (Tokens) und Helfer der App (esc, today, save, render, fnQx). */
 let RPGRAW = 0;                    // fnQx liefert dann den reinen Plan (Krankheit und Sperren regelt die Engine)
 let RPQC = {}, RPDC = {};          // Cache Plan-Quelle / Tagesplan, wird bei save() geleert
@@ -2824,9 +2985,9 @@ const RPG_ICON = {
   coach: '<path d="M4 5h16v11H9l-5 4z"/>'
 };
 const RPG_LEGACY = { fight: 'Fight-Infos und Kampfplan', fortschritt: 'Fortschritt (alt)', tools: 'Tools: Timer, Uhr-Daten, Health', essen: 'Essen', journal: 'Tagebuch', profil: 'Profil, Sicherung, KI-Schlüssel' };
-let RPGX = { q: null, prot: null, busy: false };
+let RPGX = { q: null, prot: null, busy: false, fx: null };
 const RPG_LOCK = '<svg class="r-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-const rpgSave0 = save; save = function () { RPQC = {}; RPDC = {}; return rpgSave0.apply(this, arguments); };
+const rpgSave0 = save; save = function () { RPQC = {}; RPDC = {}; if (typeof RPSC !== 'undefined') RPSC = {}; return rpgSave0.apply(this, arguments); };
 
 /* ---------- Plan-Quelle: bestehender Plan (fnQx) -> Quest-Stubs der Engine ---------- */
 const rpgNum = s => { const m = String(s || '').match(/(\d+)\s*×/); return m ? +m[1] : 0; };
@@ -2953,9 +3114,11 @@ function rpgSideRows(p) {
   const L = S.rpg.log[p.d] || {};
   return p.sides.map(q => {
     const dn = !!L[q.id];
-    return `<button class="r-row r-side r-press${dn ? ' on' : ''}" data-rside="${esc(q.id)}" role="checkbox" aria-checked="${dn}">
+    const run = rpgRun(), live = run && run.id === q.id && !dn;
+    const tm = !dn && rpgSteps(q, p.d).length;
+    return `<div class="r-srow"><button class="r-row r-side r-press${dn ? ' on' : ''}" data-rside="${esc(q.id)}" role="checkbox" aria-checked="${dn}">
      <span class="r-box" aria-hidden="true">${dn ? '✓' : ''}</span>
-     <span class="r-rowt"><b>${esc(q.comeback ? q.title : (q.title || RPG.NAME[q.type]))}</b><small>${[rpgDur(q.mins), rpgFightDay() ? '' : '+' + q.xp + ' XP', q.comeback ? 'rettet deine Serie' : ''].filter(Boolean).map(esc).join(' · ')}</small></span></button>`;
+     <span class="r-rowt"><b>${esc(q.comeback ? q.title : (q.title || RPG.NAME[q.type]))}</b><small>${[live ? 'Timer läuft' : '', rpgDur(q.mins), rpgFightDay() ? '' : '+' + q.xp + ' XP', q.comeback ? 'rettet deine Serie' : ''].filter(Boolean).map(esc).join(' · ')}</small></span></button>${tm ? `<button class="r-sq r-press" data-rq="${esc(q.id)}" aria-label="Timer für ${esc(q.title || RPG.NAME[q.type])}">›</button>` : ''}</div>`;
   }).join('');
 }
 function rpgBossBar() {
@@ -2978,7 +3141,8 @@ function rpgRivalLine() {
 function rpgMainButton(p) {
   const dn = (S.rpg.log[p.d] || {})[p.main.id];
   if (dn) return `<div class="r-cta"><button class="r-btn r-btn2" disabled>Hauptquest erledigt ✓</button></div>`;
-  const txt = p.main.type === 'erholung' ? 'Erholung abhaken' : 'Quest starten';
+  const run = rpgRun(), live = run && run.id === p.main.id;
+  const txt = p.main.type === 'erholung' ? 'Erholung abhaken' : live ? 'Quest fortsetzen' : 'Quest starten';
   return `<div class="r-cta"><button class="r-btn r-hlb r-press" data-rstart="${esc(p.main.id)}">${txt}</button></div>`;
 }
 
@@ -3020,17 +3184,209 @@ function rpgMe() {
    <h2 class="r-h">Sicherheitsregeln</h2><section class="r-card"><p class="r-label" style="margin:0 0 8px">Lesbar, nicht änderbar. Sie gehen jeder Spielregel vor.</p>${RPG.SAFETY.map(x => `<p class="r-goal" style="margin:0 0 8px">${esc(x)}</p>`).join('')}</section>
    <h2 class="r-h">Oberfläche</h2><div class="r-list"><button class="r-row r-press" data-ract="off"><span class="r-rowt"><b>Zur bisherigen Oberfläche</b><small>Dein Fortschritt bleibt in beiden erhalten.</small></span></button></div></main>`;
 }
-/* Quest-Ansicht (Übergang bis Etappe 3: dort kommen Timer und Abschluss-Animation) */
-function rpgQuest() {
-  const t = today(), p = rpgDay(t), q = [p.main, ...p.sides].find(x => x.id === RPGX.q);
-  if (!q) { view = 'heute'; return rpgHeute(); }
-  const r = q.ref || {}, body = r.ex ? (r.pre || []).map(x => `<p class="r-goal">${esc(x)}</p>`).join('') + exHtml(r.ex) + (r.post || []).map(x => `<p class="r-goal">${esc(x)}</p>`).join('')
-    : (r.lines || []).map(x => `<p class="r-goal">${esc(x)}</p>`).join('');
-  return `<main class="wrap r-view"><div class="r-top"><button class="r-back r-press" data-tab="heute">‹ Heute</button></div>
-   <p class="r-label">${esc(q.role === 'main' ? 'Hauptquest' : 'Nebenquest')} · ${esc(rpgDur(q.mins))} · +${q.xp} XP</p><h1 class="r-title">${esc(q.title)}</h1>
-   <section class="r-card">${body || '<p class="r-goal">Leg los.</p>'}</section></main>
-   <div class="r-cta">${q.alt === 'verein' ? `<button class="r-btn r-btn2 r-press" data-rdone="${esc(q.id)}|verein" style="margin-bottom:8px">Heute im Verein gewesen</button>` : ''}<button class="r-btn r-hlb r-press" data-rdone="${esc(q.id)}|">Fertig</button></div>`;
+/* ---------- Quest-Ansicht mit Timer (Etappe 3) ----------
+   Leitfaden: Rundenplan, riesiger Timer, Runde x/y, nächste Anweisung in einem Satz;
+   die ganze untere Hälfte ist die Start/Pause-Fläche, „Fertig“ erscheint nach der letzten Runde. */
+let RPSC = {}, RPTI = null, RPWL = null, RPFT = [];
+const rpgRun = () => { const r = S.rpg && S.rpg.run; return r && r.d === today() ? r : null; };
+const rpgQ = id => { const p = rpgDay(today()); return [p.main, ...p.sides].find(x => x.id === id) || null; };
+function rpgSteps(q, d) {
+  const k = d + '|' + q.id; if (RPSC[k]) return RPSC[k];
+  let rs = null; const r = q.ref;
+  if (r && r.rounds && (q.type === 'sack' || q.type === 'schatten')) { try { rs = fnQR(d, r, r.vars ? 'home' : '', 'full', null); } catch (e) { rs = null; } }
+  return (RPSC[k] = RPGTimer.build(q, rs));
 }
+function rpgPhase(s, run) {
+  if (run && run.fin) return 'Geschafft';
+  if (s.k === 'rest') return 'Pause';
+  if (s.k === 'prep') return 'Aufwärmen';
+  if (s.title === 'Runde' || s.title === 'Intervall') return s.title + ' ' + s.n + '/' + s.of;
+  return s.of > 1 ? s.title + ' · Satz ' + s.n + '/' + s.of : s.title;
+}
+function rpgPlanHtml(q, steps) {
+  const r = q.ref || {};
+  if (q.type === 'kraft' && r.ex) return (r.pre || []).map(x => `<p class="r-goal">${esc(x)}</p>`).join('') + exHtml(r.ex);
+  const w = steps.filter(s => s.k === 'work');
+  return w.map(s => `<p class="r-goal"><b>${esc(rpgPhase(s))}</b> · ${esc(s.say)}</p>`).join('') + (r.lines || []).filter(l => !/×/.test(l)).map(x => `<p class="r-goal">${esc(x)}</p>`).join('');
+}
+function rpgQuest() {
+  const t = today(), q = rpgQ(RPGX.q);
+  if (!q || (S.rpg.log[t] || {})[q.id]) { view = 'heute'; return rpgHeute(); }
+  const steps = rpgSteps(q, t), run0 = rpgRun(), run = run0 && run0.id === q.id ? run0 : null, now = Date.now();
+  if (run) RPGTimer.sync(run, steps, now);
+  const head = `<div class="r-top"><button class="r-back r-press" data-tab="heute">‹ Heute</button></div>
+   <p class="r-label">${[q.role === 'main' ? 'Hauptquest' : 'Nebenquest', rpgDur(q.mins), rpgFightDay() ? '' : '+' + q.xp + ' XP'].filter(Boolean).map(esc).join(' · ')}</p>
+   <h1 class="r-title">${esc(q.title || RPG.NAME[q.type])}</h1>`;
+  const vereinBtn = q.alt === 'verein' ? `<button class="r-link r-press" data-rdone="${esc(q.id)}|verein">Im Verein trainiert</button>` : '';
+  if (!steps.length) {      /* Verein und andere Quests ohne Timer */
+    const lines = ((q.ref || {}).lines || []).map(x => `<p class="r-goal">${esc(x)}</p>`).join('') || `<p class="r-goal">${esc(q.goal || 'Leg los.')}</p>`;
+    return `<main class="wrap r-view r-qv">${head}<section class="r-card">${lines}</section></main>
+     <div class="r-cta r-cta0">${vereinBtn}<button class="r-btn r-hlb r-press" data-rdone="${esc(q.id)}|">${q.type === 'verein' ? 'Training erledigt' : 'Fertig'}</button></div>`;
+  }
+  const s = steps[Math.min(run ? run.i : 0, steps.length - 1)], fin = !!(run && run.fin), on = !!(run && run.on);
+  const fresh = !run || (!on && !run.acc && !run.i && !run.work);
+  const l = run ? RPGTimer.left(run, steps, now) : s.sec;
+  const big = fin ? '✓' : s.sec == null ? s.n + '/' + s.of : RPGTimer.clock(l);
+  const say = fin ? 'Alle Runden geschafft. Tippe auf „Fertig“.' : s.say;
+  const plan = on ? '' : `<details class="r-plan"><summary>Ganzer Plan · ${esc(RPGTimer.summary(steps))}</summary>${rpgPlanHtml(q, steps)}</details>`;
+  const total = RPGTimer.workCount(steps), done = run ? run.work || 0 : 0;
+  let pad;
+  if (fin) pad = `<button class="r-pad-b r-hlb r-press" data-rt="fin">Fertig</button>`;
+  else if (fresh) pad = `<button class="r-pad-b r-hlb r-press" data-rt="go">Start</button><div class="r-links"><button class="r-link r-press" data-rdone="${esc(q.id)}|">Ohne Timer abhaken</button>${vereinBtn}</div>`;
+  else if (on && s.sec == null) pad = `<button class="r-pad-b r-hlb r-press" data-rt="set">${s.title === 'Intervall' ? 'Intervall geschafft' : 'Satz geschafft'}</button><div class="r-links"><button class="r-link r-press" data-rt="pause">Pause</button></div>`;
+  else if (on) pad = `<button class="r-pad-b r-btn2 r-press" data-rt="pause">Pause</button><div class="r-links"><button class="r-link r-press" data-rt="skip">Überspringen ›</button></div>`;
+  else pad = `<button class="r-pad-b r-hlb r-press" data-rt="go">Weiter</button><div class="r-links">${RPGTimer.canEnd(run, steps) ? `<button class="r-link r-press" data-rt="end">Hier beenden (${done} von ${total})</button>` : ''}<button class="r-link r-press" data-rt="reset">Abbrechen</button></div>`;
+  return `<main class="wrap r-view r-qv">${head}
+   <section class="r-tmr r-${fin ? 'fin' : s.k}" aria-live="polite">
+    <p class="r-label r-ph">${esc(rpgPhase(s, run))}${on ? '' : fresh ? '' : fin ? '' : ' · pausiert'}</p>
+    <p class="r-num r-timer" id="r_tm" role="timer">${esc(big)}</p>
+    <p class="r-say">${esc(say)}</p></section>${plan}</main>
+   <div class="r-padw">${pad}</div>`;
+}
+
+/* ---------- Timer-Laufzeit: Takt, Signale, Bildschirm wach halten ---------- */
+function rpgTimerLoop() {
+  const run = rpgRun(), on = !!(run && run.on);
+  if (on && !RPTI) RPTI = setInterval(rpgTick, 250);
+  if (!on && RPTI) { clearInterval(RPTI); RPTI = null; }
+  rpgWake(on);
+}
+function rpgTick() {
+  const run = rpgRun(); if (!run || !run.on) return rpgTimerLoop();
+  const q = rpgQ(run.id); if (!q) { S.rpg.run = null; save(); return rpgTimerLoop(); }
+  const steps = rpgSteps(q, run.d), now = Date.now(), ev = RPGTimer.sync(run, steps, now);
+  if (ev.length) { rpgCue(ev[ev.length - 1], steps); save(); if (view === 'rq' || view === 'heute') rpgRerender(true); return rpgTimerLoop(); }
+  const s = steps[run.i], l = RPGTimer.left(run, steps, now);
+  if (s && s.k === 'work' && s.sec >= 30 && l === 10 && run.warn !== run.i) { run.warn = run.i; rpgBeep('warn'); }
+  const el = document.getElementById('r_tm'); if (el && l != null) el.textContent = RPGTimer.clock(l);
+}
+/* Signale: Rundenstart lang + kräftige Haptik (mit Handschuhen oft das einzige spürbare Signal), Rundenende 3 kurze Töne */
+function rpgCue(e, steps) {
+  if (e.fin) { rpgBeep('fin'); rpgHaptic('heavy'); return; }
+  const s = steps[e.i];
+  if (s && s.k === 'work') { rpgBeep('start'); rpgHaptic('heavy'); }
+  else if (s && s.k === 'rest') { rpgBeep('end'); rpgHaptic('light'); }
+}
+function rpgBeep(kind) {
+  if (S.rpg && S.rpg.sound === false) return;
+  let c = null; try { c = typeof ac === 'function' ? ac(true) : null; } catch (e) { c = null; }
+  if (!c) return;
+  const tone = (f, at, dur, vol = 0.22) => {
+    try {
+      const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + at;
+      o.frequency.value = f; g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+      o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+    } catch (e) { }
+  };
+  if (kind === 'start') tone(880, 0, 0.6);
+  else if (kind === 'end') [0, 0.22, 0.44].forEach(t => tone(660, t, 0.16));
+  else if (kind === 'fin') [0, 0.22, 0.44, 0.9].forEach((t, i) => tone(i === 3 ? 1175 : 880, t, i === 3 ? 0.6 : 0.16));
+  else if (kind === 'warn') [0, 0.15].forEach(t => tone(1320, t, 0.06, 0.12));
+}
+function rpgWake(on) {
+  try {
+    if (on && !RPWL && navigator.wakeLock) { RPWL = 1; navigator.wakeLock.request('screen').then(l => { RPWL = l; l.addEventListener('release', () => { RPWL = null; }); }).catch(() => { RPWL = null; }); }
+    if (!on && RPWL && RPWL.release) { RPWL.release().catch(() => { }); RPWL = null; }
+  } catch (e) { RPWL = null; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && rpgOn()) { rpgTimerLoop(); rpgTick(); } });
+function rpgTimerAct(a) {
+  const t = today(), q = rpgQ(RPGX.q); if (!q) return;
+  const steps = rpgSteps(q, t), now = Date.now();
+  let run = rpgRun();
+  if (!run || run.id !== q.id) { if (a !== 'go') return; run = S.rpg.run = RPGTimer.create(t, q.id); }
+  RPGTimer.sync(run, steps, now);
+  if (a === 'go') {
+    const fresh = !run.on && !run.acc;
+    RPGTimer.start(run, now); rpgHaptic(RPGT.haptic.tap);
+    if (fresh && steps[run.i] && steps[run.i].k !== 'rest') rpgBeep('start'); else rpgBeep('warn');   // Ton entsperrt zugleich das Audio auf dem iPhone
+  } else if (a === 'pause') { RPGTimer.pause(run, now); rpgHaptic(RPGT.haptic.tap); }
+  else if (a === 'set' || a === 'skip') {
+    RPGTimer.next(run, steps, now, null, a === 'set'); rpgHaptic(RPGT.haptic.tap);
+    if (run.fin) rpgBeep('fin'); else if (steps[run.i].k === 'rest') rpgBeep('end'); else rpgBeep('start');
+  } else if (a === 'reset') S.rpg.run = null;
+  else if (a === 'end' || a === 'fin') {
+    if (a === 'end' && !RPGTimer.canEnd(run, steps)) return;
+    const reps = RPGTimer.reps(q, run, steps); S.rpg.run = null; rpgTimerLoop();
+    rpgFinish(t, q.id, { reps }); return;
+  }
+  save(); rpgRerender(true); rpgTimerLoop();
+}
+
+/* ---------- Abschluss: eine Sequenz (Leitfaden „Quest abgeschlossen“) ----------
+   0–150 ms Druck, 150–900 ms XP-Balken mit Ease-out und hochzählender Zahl, Success-Haptik;
+   Level-up 1,2–1,5 s, per Tap überspringbar, schwere Haptik einmal. Nur bei der Hauptquest. */
+function rpgFinish(d, id, o) {
+  const p = rpgDay(d), q = [p.main, ...p.sides].find(x => x.id === id);
+  if (!q) { view = 'heute'; rpgRerender(); return; }
+  const type = o.variant === 'verein' && q.alt === 'verein' ? 'verein' : q.type, br = RPG.BRANCHES.includes(type) ? type : null;
+  const sk0 = br ? RPG.skills(S.rpg).find(s => s.b === br) : null, t = today();
+  const b0 = RPG.bossWeek(S.rpg, rpgP, RPG.mon(t), t);
+  const r = rpgComplete(d, id, o);
+  if (!r.ok) { rpgRerender(); return; }
+  if (S.rpg.run && S.rpg.run.id === id) S.rpg.run = null;
+  if (r.needsProtocol) { RPGX.prot = { d, id }; S.rpg.pend = { d, id }; }
+  save(); view = 'heute';
+  if (q.role !== 'main') { rpgRerender(); return; }        // Nebenquest: ruhig
+  const sk1 = br ? RPG.skills(S.rpg).find(s => s.b === br) : null;
+  RPGX.fx = { d, id, xp: r.xp, sk0, sk1, up: !!(sk0 && sk1 && sk1.level > sk0.level), b0, b1: RPG.bossWeek(S.rpg, rpgP, RPG.mon(t), t), prot: !!r.needsProtocol };
+  rpgRerender(); rpgFxPlay();
+}
+function rpgFxSheet() {
+  const x = RPGX.fx, fd = rpgFightDay(), t = today(), WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+  const cls = { done: 'ok', rest: 'rec', lock: 'lck', pre: 'ok', miss: 'miss', open: 'open' };
+  const cells = x.b1.fields.map((f, i) => {
+    const flip = f.ok && !x.b0.fields[i].ok;
+    return `<span class="r-bf ${flip ? 'ok r-flip' : cls[f.s]}${f.d === t ? ' now' : ''}"><i>${f.s === 'lock' ? RPG_LOCK : f.s === 'rest' ? '☾' : f.ok ? '✓' : ''}</i><small>${WD[i]}</small></span>`;
+  }).join('');
+  const bossTxt = x.b1.defeated && !x.b0.defeated ? 'Wochenboss besiegt' : x.b1.defeated ? 'Wochenboss besiegt' : fd ? 'Wochenboss' : 'Wochenboss · ' + Math.min(x.b1.n, 4) + ' von 4';
+  let skill = '';
+  if (x.sk1) {
+    const a = Math.round((x.sk0.pct || 0) * 100), b = x.up || x.sk1.max ? 100 : Math.round(x.sk1.pct * 100);
+    const dots = [1, 2, 3, 4, 5].map(n => `<i class="${n < x.sk1.level || (!x.up && n === x.sk1.level) ? 'on' : ''}${x.up && n === x.sk1.level ? ' new' : ''}"></i>`).join('');
+    skill = `<div class="r-fxbar" aria-hidden="true"><i style="--a:${a}%;--b:${b}%"></i></div>
+     <p class="r-goal">${esc(x.up ? x.sk1.name + ' · Stufe ' + x.sk1.level + ' erreicht' : fd ? x.sk1.name : x.sk1.text)}</p>
+     ${x.up ? `<div class="r-lvl" role="status"><p class="r-label">Level-up</p><p class="r-h">${esc(x.sk1.name)} · Stufe ${x.sk1.level}</p><div class="r-dots">${dots}</div></div>` : ''}`;
+  }
+  const rpe = fd ? '' : `<p class="r-label">Wie hart war es? (optional)</p><div class="r-rpe">${[1, 2, 3, 4, 5].map(n => `<button class="r-pb r-press${x.rpe === n ? ' on' : ''}" data-rrpe="${n}" aria-pressed="${x.rpe === n}">${n}</button>`).join('')}</div>`;
+  return `<div class="r-sheetbg"><section class="r-sheet r-fx${x.played ? ' end' : ''}" role="dialog" aria-modal="true" aria-label="Quest geschafft">
+   <p class="r-label">Quest geschafft</p>
+   <p class="r-num r-hero" id="r_fxn">${fd ? 'Geschafft' : x.played ? '+' + x.xp + ' XP' : '+0 XP'}</p>
+   ${skill}
+   <p class="r-label" style="margin-top:16px">${esc(bossTxt)}</p><div class="r-bfs">${cells}</div>
+   ${rpe}
+   <button class="r-btn r-btn2 r-press" data-rfx="ok">${x.prot ? 'Protokoll' : 'Weiter'}</button></section></div>`;
+}
+function rpgFxPlay() {
+  const x = RPGX.fx; if (!x || x.played) return;
+  x.played = true; RPFT.forEach(clearTimeout); RPFT = [];
+  const M = RPGT.motion, rm = matchMedia('(prefers-reduced-motion: reduce)').matches, fd = rpgFightDay();
+  const set = v => { const el = document.getElementById('r_fxn'); if (el && !fd) el.textContent = '+' + v + ' XP'; };
+  if (rm) {      /* Bewegung reduzieren: Endzustand mit Überblendung, Haptik bleibt */
+    set(x.xp); rpgHaptic(RPGT.haptic.questDone);
+    if (x.up) RPFT.push(setTimeout(() => rpgHaptic(RPGT.haptic.levelUp), 400));
+    return;
+  }
+  RPFT.push(setTimeout(() => rpgHaptic(RPGT.haptic.questDone), M.questPress));
+  if (x.up) RPFT.push(setTimeout(() => rpgHaptic(RPGT.haptic.levelUp), M.questPress + M.questBar + 100));
+  const t0 = performance.now() + M.questPress;
+  const step = ts => {
+    if (RPGX.fx !== x) return;
+    if (x.end) return set(x.xp);
+    const k = Math.min(1, Math.max(0, (ts - t0) / M.questBar)), e = 1 - Math.pow(1 - k, 3);
+    set(Math.round(x.xp * e));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function rpgFxEnd() {
+  const x = RPGX.fx; if (!x || x.end) return;
+  x.end = true; RPFT.forEach(clearTimeout); RPFT = [];
+  const sh = document.querySelector('.r-fx'); if (sh) sh.classList.add('end');
+  const el = document.getElementById('r_fxn'); if (el && !rpgFightDay()) el.textContent = '+' + x.xp + ' XP';
+}
+/* Tap irgendwo in die Sequenz (außer auf Knöpfe) springt ans Ende */
+document.addEventListener('click', e => { if (rpgOn() && e.target.closest && e.target.closest('.r-fx') && !e.target.closest('button')) rpgFxEnd(); });
 
 /* ---------- Sparring-Protokoll (Pflichtteil; Chips und Sprachnotiz folgen in Etappe 5) ---------- */
 function rpgProtSheet() {
@@ -3048,14 +3404,15 @@ function rpgProtSheet() {
 
 /* ---------- Tabs und Rahmen ---------- */
 function rpgTabs() {
-  const n = document.getElementById('tabs'); n.hidden = !!S.rpg && !S.rpg.ifThen; n.classList.add('r-tabs');
+  const n = document.getElementById('tabs'); n.hidden = (!!S.rpg && !S.rpg.ifThen) || view === 'rq'; n.classList.add('r-tabs');
   n.innerHTML = Object.keys(RPG_TABS).map(k => `<button data-tab="${k}" class="${view === k ? 'on' : ''}" aria-current="${view === k ? 'page' : 'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RPG_ICON[k]}</svg>${RPG_TABS[k]}</button>`).join('');
 }
 function rpgFrame(html) {
   document.documentElement.dataset.ui = 'rpg';
   if (!document.getElementById('rpgt')) { const s = document.createElement('style'); s.id = 'rpgt'; s.textContent = rpgTokenCSS(); document.head.append(s); }
   const back = RPG_LEGACY[view] ? `<div class="wrap r-legacy"><button class="r-back r-press" data-tab="me">‹ Profil</button></div>` : '';
-  return back + html + rpgProtSheet();
+  setTimeout(rpgTimerLoop);
+  return back + html + (RPGX.fx ? rpgFxSheet() : rpgProtSheet());
 }
 function rpgView(k, c) {
   const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest }[k];
@@ -3070,7 +3427,7 @@ function rpgRerender(keep) { RPDC = {}; const y = window.scrollY; render(); if (
 function rpgComplete(d, id, o) {
   const r = RPG.complete(S.rpg, rpgP, d, id, today(), o || {});
   if (!r.ok) { toast({ gesperrt: 'Gesperrt – heute zählt Erholung.', schon_erledigt: 'Schon erledigt.', nicht_geplant: 'Diese Quest steht heute nicht an.' }[r.err] || 'Geht nicht: ' + r.err); return r; }
-  save(); rpgHaptic(RPGT.haptic.questDone);
+  save();
   return r;
 }
 function rpgClick(b, ds) {
@@ -3083,24 +3440,28 @@ function rpgClick(b, ds) {
   }
   if (ds.rstart) {
     const p = rpgDay(today());
-    if (p.main.type === 'erholung') { rpgComplete(p.d, p.main.id); toast('Erholung abgehakt · +' + p.main.xp + ' XP'); rpgRerender(true); return true; }
-    rpgHaptic(RPGT.haptic.tap); RPGX.q = ds.rstart; view = 'rq'; window.scrollTo(0, 0); render(); return true;
+    rpgHaptic(RPGT.haptic.tap);
+    if (p.main.type === 'erholung') { rpgFinish(p.d, p.main.id, {}); return true; }
+    RPGX.q = ds.rstart; view = 'rq'; window.scrollTo(0, 0); render(); return true;
   }
-  if (ds.rside) {
+  if (ds.rq) { RPGX.q = ds.rq; view = 'rq'; window.scrollTo(0, 0); render(); return true; }
+  if (ds.rside) {           /* Nebenquests: ruhiges Abhaken ohne Animation (Juice nur einmal am Tag) */
     const d = today(), L = S.rpg.log[d] || {};
     if (L[ds.rside]) { RPG.undo(S.rpg, d, ds.rside, d); save(); }
-    else { const r = rpgComplete(d, ds.rside); if (r.ok) toast('+' + r.xp + ' XP'); }
+    else rpgComplete(d, ds.rside);
     rpgRerender(true); return true;
   }
-  if (ds.rdone) {
-    const [id, variant] = ds.rdone.split('|'), d = today();
-    const r = rpgComplete(d, id, { variant: variant || undefined });
-    if (r.ok) {
-      toast('+' + r.xp + ' XP');
-      if (r.needsProtocol) { RPGX.prot = { d, id }; S.rpg.pend = { d, id }; save(); }
-      view = 'heute';
-    }
-    rpgRerender(); return true;
+  if (ds.rdone) { const [id, variant] = ds.rdone.split('|'); rpgFinish(today(), id, { variant: variant || undefined }); return true; }
+  if (ds.rt) { rpgTimerAct(ds.rt); return true; }
+  if (ds.rfx) {
+    if (ds.rfx === 'ok') { rpgHaptic(RPGT.haptic.tap); RPGX.fx = null; view = 'heute'; rpgRerender(); }
+    return true;
+  }
+  if (ds.rrpe) {
+    const x = RPGX.fx; if (!x) return true;
+    const e = (S.rpg.log[x.d] || {})[x.id]; if (e) { e.rpe = +ds.rrpe; save(); }
+    x.rpe = +ds.rrpe; document.querySelectorAll('[data-rrpe]').forEach(n => { const on = +n.dataset.rrpe === x.rpe; n.classList.toggle('on', on); n.setAttribute('aria-pressed', on); });
+    return true;
   }
   if (ds.rp) {
     const [k, v] = ds.rp.split('|'); RPGX.prot[k] = v; if (k === 'head' && v === 'nein') delete RPGX.prot.ko;
@@ -3233,7 +3594,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,input[typ
  if(a==='hpaste'){if(!navigator.clipboard||!navigator.clipboard.readText){toast('Einfügen geht hier nicht. Trag die Werte unten ein.');return}navigator.clipboard.readText().then(importHealth,()=>toast('Einfügen nicht erlaubt. Trag die Werte unten ein.'));return}
  if(a==='hsync'){healthSync(true);return}
  if(a==='sc'){if(NN)NN.openUrl({url:'shortcuts://run-shortcut?name='+encodeURIComponent('Neustart Health')}).catch(()=>toast('Die Kurzbefehle-App ließ sich nicht öffnen.'));return}
- if(a==='remon'){NN.notifyPermission().then(r=>{if(r&&r.granted){S.rem.on=true;save();toast('Erinnerungen aktiv')}else toast('Mitteilungen sind blockiert. Erlaube sie in den iPhone-Einstellungen → Neustart 66.');render()}).catch(()=>toast('Mitteilungen konnten nicht aktiviert werden.'));return}
+ if(a==='remon'){NN.notifyPermission().then(r=>{if(r&&r.granted){S.rem.on=true;save();toast('Erinnerungen aktiv')}else toast('Mitteilungen sind blockiert. Erlaube sie in den iPhone-Einstellungen → FIGHT READY.');render()}).catch(()=>toast('Mitteilungen konnten nicht aktiviert werden.'));return}
  if(a==='remoff'){S.rem.on=false;save();render();return}
  if(a==='badge'){Notification.requestPermission().then(()=>render()).catch(()=>{});return}
  if(a==='gai'){if(!G.busy)watchAI();return}

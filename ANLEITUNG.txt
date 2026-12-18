@@ -21,7 +21,7 @@ Auf dem iPhone:
 
 7. Die Adresse in SAFARI öffnen (nicht Chrome).
 8. Teilen-Symbol (Quadrat mit Pfeil) -> "Zum Home-Bildschirm" -> "Hinzufügen".
-9. Ab jetzt Neustart 66 immer über das neue Symbol starten.
+9. Ab jetzt FIGHT READY immer über das neue Symbol starten.
 
 Stand aus der Claude-Version übernehmen:
 - In der Claude-Version: Profil -> "Sicherung kopieren".
