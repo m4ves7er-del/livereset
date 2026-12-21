@@ -656,6 +656,11 @@ button.r-lockc{font:inherit;font-size:var(--r-f-label);min-height:var(--r-hit-mi
 .r-bonus .r-side{background:transparent;border:1px dashed rgba(255,255,255,.16)}
 .r-bonus .r-box{border-style:dashed}
 .r-surp .r-side{border:1px solid rgba(212,255,58,.35);background:linear-gradient(90deg,rgba(212,255,58,.07),rgba(212,255,58,0))}
+/* App-Gerüst: nur #app scrollt (siehe rpgShell) */
+:root[data-ui=rpg],:root[data-ui=rpg] body{height:100%;overflow:hidden;overscroll-behavior:none}
+:root[data-ui=rpg] #app{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+:root[data-ui=rpg] body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--r-bg);z-index:25;pointer-events:none}
+:root[data-ui=rpg] nav.tabs[hidden]{display:none!important}
 
 </style>
 </head>
@@ -3376,7 +3381,7 @@ function rpgEnable() {
     rpgImport();
   } else rpgSyncSafety();
   S.ui = 'rpg';
-  view = 'heute'; window.scrollTo(0, 0);
+  view = 'heute'; rpgST(0);
   save();
 }
 function rpgDisable() { S.ui = null; view = 'heute'; save(); }
@@ -4001,7 +4006,7 @@ function rpgFrame(html) {
   document.documentElement.dataset.ui = 'rpg';
   if (!document.getElementById('rpgt')) { const s = document.createElement('style'); s.id = 'rpgt'; s.textContent = rpgTokenCSS(); document.head.append(s); }
   const back = RPG_LEGACY[view] ? `<div class="wrap r-legacy"><button class="r-back r-press" data-tab="me">‹ Profil</button></div>` : '';
-  setTimeout(rpgTimerLoop);
+  setTimeout(rpgTimerLoop); queueMicrotask(rpgShell);
   const sheet = RPGX.fx ? rpgFxSheet() : (rpgProtSheet() || rpgSafeSheet() || rpgImpSheet() || (RPGX.test ? rpgTestSheet() : rpgChapterDue() ? rpgChapterSheet() : ''));
   return back + html + sheet;
 }
@@ -4011,10 +4016,10 @@ function rpgView(k, c) {
   if (!own && !old) view = 'heute';
   return rpgFrame(own ? own() : old ? old(c) : rpgHeute());
 }
-function rpgOffFrame() { if (document.documentElement.dataset.ui) delete document.documentElement.dataset.ui; const n = document.getElementById('tabs'); if (n) n.classList.remove('r-tabs'); }
+function rpgOffFrame() { const fx = document.getElementById('rpgfix'); if (fx) fx.innerHTML = ''; if (document.documentElement.dataset.ui) delete document.documentElement.dataset.ui; const n = document.getElementById('tabs'); if (n) n.classList.remove('r-tabs'); }
 
 /* ---------- Ereignisse ---------- */
-function rpgRerender(keep) { RPDC = {}; const y = window.scrollY; render(); if (keep) window.scrollTo(0, y); }
+function rpgRerender(keep) { RPDC = {}; const y = rpgSY(); RPSH.keep = !!keep; render(); if (keep) rpgST(y); RPSH.keep = false; }
 function rpgComplete(d, id, o) {
   const r = RPG.complete(S.rpg, rpgP, d, id, today(), o || {});
   if (!r.ok) { toast({ gesperrt: 'Gesperrt – heute zählt Erholung.', schon_erledigt: 'Schon erledigt.', nicht_geplant: 'Diese Quest steht heute nicht an.' }[r.err] || 'Geht nicht: ' + r.err); return r; }
@@ -4034,9 +4039,9 @@ function rpgClick(b, ds) {
     const p = rpgDay(today());
     rpgHaptic(RPGT.haptic.tap);
     if (p.main.type === 'erholung') { rpgFinish(p.d, p.main.id, {}); return true; }
-    RPGX.q = ds.rstart; view = 'rq'; window.scrollTo(0, 0); render(); return true;
+    RPGX.q = ds.rstart; view = 'rq'; rpgST(0); render(); return true;
   }
-  if (ds.rast) { RPGX.br = ds.rast; view = 'ast'; window.scrollTo(0, 0); render(); return true; }
+  if (ds.rast) { RPGX.br = ds.rast; view = 'ast'; rpgST(0); render(); return true; }
   if (ds.ract === 'chap') { S.rpg.chap = today().slice(0, 7); save(); rpgRerender(); return true; }
   if (ds.ract === 'topen') { RPGX.test = true; rpgRerender(true); return true; }
   if (ds.ract === 'tclose') { RPGX.test = false; rpgRerender(true); return true; }
@@ -4050,7 +4055,7 @@ function rpgClick(b, ds) {
     toast('Testwerte gespeichert.' + (fo.length ? ' Folge fürs Training: ' + fo.join(' · ') : ''));
     rpgRerender(true); return true;
   }
-  if (ds.rq) { RPGX.q = ds.rq; view = 'rq'; window.scrollTo(0, 0); render(); return true; }
+  if (ds.rq) { RPGX.q = ds.rq; view = 'rq'; rpgST(0); render(); return true; }
   if (ds.rside) {           /* Nebenquests: ruhiges Abhaken ohne Animation (Juice nur einmal am Tag) */
     const d = today(), L = S.rpg.log[d] || {};
     const sq = rpgQ(ds.rside);
@@ -4131,12 +4136,12 @@ function rpgClick(b, ds) {
 /* Tab-Leiste schrumpft beim Scrollen nach unten */
 (() => {
   let y0 = 0;
-  addEventListener('scroll', () => {
+  document.addEventListener('scroll', () => {
     if (!rpgOn()) return;
-    const n = document.getElementById('tabs'), y = window.scrollY;
+    const n = document.getElementById('tabs'), y = rpgSY();
     if (n) n.classList.toggle('mini', y > 60 && y > y0);
     y0 = y;
-  }, { passive: true });
+  }, { passive: true, capture: true });   /* capture: auch das Scrollen im Inhaltsbereich (#app) */
 })();
 
 /* ---------- Etappe 6: Außerhalb der App ----------
@@ -4441,7 +4446,7 @@ async function rpgCoachSend(q) {
   } catch (e) { RPCH.err = (typeof errText === 'function' ? errText(e) : '') || e.message || 'Das hat nicht geklappt.'; }
   RPCH.busy = false; save(); if (view === 'coach') { rpgRerender(); rpgChatEnd(); }
 }
-function rpgChatEnd() { setTimeout(() => { const el = document.querySelector('.r-chat'); if (el) window.scrollTo(0, document.body.scrollHeight); }, 30); }
+function rpgChatEnd() { setTimeout(() => { const el = document.querySelector('.r-chat'); if (el) rpgST(1e7); }, 30); }
 
 /* ----- Sprache statt Tippen ----- */
 const rpgSR = () => window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -4729,6 +4734,23 @@ function rpgWeg() {
     document.head.append(l);
   } catch (e) { }
 })();
+/* App-Gerüst für iOS: Die Seite selbst scrollt nicht, nur der Inhaltsbereich (#app). Button, Timer-Feld und Sheets
+   liegen außerhalb davon in #rpgfix. So bleiben „Quest starten“ und die Tab-Leiste auf dem iPhone fest unten stehen
+   (iOS verschiebt feste Elemente sonst beim Scrollen mit dem Inhalt). */
+const RPSH = { v: null, keep: false };
+const rpgApp = () => document.getElementById('app');
+function rpgSY() { const a = rpgApp(); return rpgOn() && a ? a.scrollTop : window.scrollY; }
+function rpgST(y) { const a = rpgApp(); if (a) a.scrollTop = y; window.scrollTo(0, rpgOn() ? 0 : y); }
+function rpgShell() {
+  const a = rpgApp(); if (!a || !rpgOn()) return;
+  let fx = document.getElementById('rpgfix');
+  if (!fx) { fx = document.createElement('div'); fx.id = 'rpgfix'; a.after(fx); }
+  fx.innerHTML = '';
+  for (const el of [...a.children]) if (el.matches('.r-cta,.r-padw,.r-sheetbg')) fx.append(el);
+  if (RPSH.v !== view && !RPSH.keep) a.scrollTop = 0;
+  RPSH.v = view;
+  if (window.scrollY) window.scrollTo(0, 0);
+}
 /* Neue Oberfläche ist Standard: einmalig einschalten. Wer danach im Profil zur bisherigen wechselt, bleibt dort (S.uiDef merkt sich das). */
 (function rpgDefault() {
   try {
