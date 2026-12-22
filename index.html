@@ -855,6 +855,34 @@ button.r-real{display:block;width:100%;margin-top:10px;padding:10px;border-radiu
 .r-wrg small{font-size:11px;color:var(--r-tx2);text-align:center}
 .r-rank{overflow-wrap:anywhere}
 .r-rank.r-rankl{font-size:19px;letter-spacing:.02em}
+/* ---------- Trainingslog und Verlauf ---------- */
+.r-realg{grid-template-columns:repeat(5,1fr);gap:4px}
+.r-rv b{font-size:16px}
+button.r-dlink{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;cursor:pointer}
+.r-set{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.r-setf{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--r-tx2);font-family:var(--r-sysf);text-transform:uppercase;letter-spacing:.08em}
+.r-setin{width:100%;min-height:40px;padding:6px 10px;border-radius:6px;background:rgba(6,14,28,.7);border:1px solid rgba(60,200,255,.25);color:var(--r-tx);font-size:17px;font-family:var(--r-sysf)}
+.r-setin::placeholder{color:rgba(159,180,206,.55)}
+.r-setin:focus{outline:2px solid var(--r-hl);outline-offset:1px}
+.r-setl{grid-column:1/-1;font-size:12px;color:var(--r-tx2)}
+.r-histbtn{margin-top:12px}
+.r-chev{margin-left:auto;color:var(--r-hl);font-size:20px;padding-left:8px}
+.r-hday{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.r-hday .r-bf{flex:none;width:44px}
+.r-hday .r-bf i{height:34px;min-height:34px;font-size:13px}
+.r-hday .r-bf small{font-size:10px}
+.r-hday .r-rowt small{white-space:normal}
+.r-dsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.r-dsum span{display:flex;flex-direction:column}
+.r-dsum b{font-family:var(--r-sysf);font-size:24px}
+.r-dsum small{font-size:11px;color:var(--r-tx2)}
+.r-drow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(60,200,255,.1)}
+.r-drow:last-of-type{border-bottom:0}
+.r-drow .r-box{flex:none}
+.r-drow.on .r-box{background:var(--r-ok);border-color:var(--r-ok);color:#04101E}
+.r-drow.lck{opacity:.6}
+.r-late{margin-left:auto;white-space:nowrap;color:var(--r-hl);font-family:var(--r-sysf);text-transform:uppercase;letter-spacing:.08em;font-size:12px;border:1px solid var(--r-line);border-radius:4px;padding:8px 10px;min-height:40px}
+.r-dnav{display:flex;justify-content:space-between;margin-top:18px}
 
 </style>
 </head>
@@ -4004,8 +4032,9 @@ const RPG_TF = [['cmj', 'Sprung (cm)'], ['pu', 'Klimmzug + kg'], ['rhr', 'Ruhepu
 function rpgTestSheet() {
   const cur = ((S.fn || {}).tests || {})[today()] || {};
   return `<div class="r-sheetbg"><section class="r-sheet" role="dialog" aria-modal="true" aria-label="Testwerte eintragen">
-   <h2 class="r-h" style="margin-top:0">Testwerte von heute</h2><p class="r-label">Trag ein, was du gemessen hast. Ein Wert reicht.</p>
-   <div class="r-tgrid">${RPG_TF.map(([k, l]) => `<label class="r-lab" for="r_t_${k}">${esc(l)}<input class="r-in" id="r_t_${k}" type="number" inputmode="decimal" step="0.5" value="${cur[k] != null ? esc(String(cur[k])) : ''}"></label>`).join('')}</div>
+   <h2 class="r-h" style="margin-top:0">Werte von heute</h2><p class="r-label">Trag ein, was du gemessen hast. Ein Wert reicht, alles ist optional.</p>
+   <div class="r-tgrid">${RPG_TF.map(([k, l]) => `<label class="r-lab" for="r_t_${k}">${esc(l)}<input class="r-in" id="r_t_${k}" type="number" inputmode="decimal" step="0.5" value="${cur[k] != null ? esc(String(cur[k])) : ''}"></label>`).join('')}
+    <label class="r-lab" for="r_t_kg">Gewicht (kg)<input class="r-in" id="r_t_kg" type="number" inputmode="decimal" step="0.1" value="${(rpgKgList().find(x => x.d === today()) || {}).kg || ''}"></label></div>
    <button class="r-btn r-hlb r-press" data-ract="tsave">Speichern</button><button class="r-link r-press" data-ract="tclose" style="display:block;margin:8px auto 0">Abbrechen</button></section></div>`;
 }
 /* Kapitel-Bildschirm zum Monatsbeginn (Fresh-Start-Effekt) */
@@ -4193,7 +4222,7 @@ function rpgProtList() {
 /* ---------- Tabs und Rahmen ---------- */
 function rpgTabs() {
   const n = document.getElementById('tabs'); n.hidden = (!!S.rpg && !S.rpg.ifThen) || view === 'rq'; n.classList.add('r-tabs');
-  const cur = { rq: 'heute', boss: 'heute', ast: 'weg', sperre: 'heute', wo: 'heute' }[view] || view;
+  const cur = { rq: 'heute', boss: 'heute', ast: 'weg', sperre: 'heute', wo: 'heute', hist: 'weg', day: 'weg' }[view] || view;
   n.innerHTML = Object.keys(RPG_TABS).map(k => `<button data-tab="${k}" class="${cur === k ? 'on' : ''}" aria-current="${cur === k ? 'page' : 'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RPG_ICON[k]}</svg>${RPG_TABS[k]}</button>`).join('');
 }
 function rpgFrame(html) {
@@ -4205,7 +4234,7 @@ function rpgFrame(html) {
   return back + html + sheet;
 }
 function rpgView(k, c) {
-  const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest, boss: rpgBoss, ast: rpgAst, sperre: rpgSperre, notify: rpgNotify, settings: rpgSettings, wo: rpgWorkout }[k];
+  const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest, boss: rpgBoss, ast: rpgAst, sperre: rpgSperre, notify: rpgNotify, settings: rpgSettings, wo: rpgWorkout, hist: rpgHist, day: rpgDayView }[k];
   const old = { fight: fnOn() ? vFightFN : vFight, fortschritt: fnOn() ? vFortFN : vFortschritt, tools: vTools, essen: vEssen, journal: vJournal, profil: vProfil }[k];
   if (!own && !old) view = 'heute';
   return rpgFrame(own ? own() : old ? old(c) : rpgHeute());
@@ -4244,14 +4273,27 @@ function rpgClick(b, ds) {
   if (ds.ract === 'tsave') {
     const tv = {};
     for (const [k] of RPG_TF) { const el = document.getElementById('r_t_' + k), v = el ? String(el.value).replace(',', '.').trim() : ''; if (v !== '' && isFinite(+v)) tv[k] = +v; }
-    if (!Object.keys(tv).length) { toast('Trag mindestens einen Wert ein.'); return true; }
-    S.fn = S.fn || {}; S.fn.tests = S.fn.tests || {}; S.fn.tests[today()] = Object.assign({}, S.fn.tests[today()] || {}, tv);
+    const kgEl = document.getElementById('r_t_kg'), kgV = kgEl ? +String(kgEl.value).replace(',', '.').trim() : 0, kgOk = kgEl && String(kgEl.value).trim() !== '' && kgV >= 35 && kgV <= 200;
+    if (kgEl && String(kgEl.value).trim() !== '' && !kgOk) { toast('Gewicht bitte zwischen 35 und 200 kg.'); return true; }
+    if (!Object.keys(tv).length && !kgOk) { toast('Trag mindestens einen Wert ein.'); return true; }
+    if (kgOk) rpgKgSet(today(), Math.round(kgV * 10) / 10);
+    S.fn = S.fn || {}; S.fn.tests = S.fn.tests || {}; if (Object.keys(tv).length) S.fn.tests[today()] = Object.assign({}, S.fn.tests[today()] || {}, tv);
     RPGX.test = false; const msT = rpgMsCheck(); save(); if (msT.length) setTimeout(() => rpgMsToast(msT), 2600);
     let fo = []; try { const kg = (S.fn.kg || []).slice(-1)[0]; fo = fnTestFolge(tv, kg && kg.kg); } catch (e) { }
-    toast('Testwerte gespeichert.' + (fo.length ? ' Folge fürs Training: ' + fo.join(' · ') : ''));
+    toast((Object.keys(tv).length ? 'Werte' : 'Gewicht') + ' gespeichert.' + (fo.length ? ' Folge fürs Training: ' + fo.join(' · ') : ''));
     rpgRerender(true); return true;
   }
   if (ds.rwo) { RPGX.q = ds.rwo; view = 'wo'; rpgST(0); render(); return true; }
+  if (ds.rday) { RPGX.day = ds.rday; view = 'day'; rpgST(0); render(); return true; }
+  if (ds.rhmore) { RPGX.histN = (RPGX.histN || 4) + 4; rpgRerender(true); return true; }
+  if (ds.rlate) {
+    const i = ds.rlate.indexOf('|'), d = ds.rlate.slice(0, i), id = ds.rlate.slice(i + 1), r = rpgComplete(d, id, {});
+    if (!r.ok) { rpgRerender(true); return true; }
+    if (r.needsProtocol) { RPGX.prot = { d, id }; S.rpg.pend = { d, id }; }
+    const ms = rpgMsCheck(); save(); rpgHaptic(RPGT.haptic.tap);
+    toast('Nachgetragen · +' + r.xp + ' XP'); if (ms.length) setTimeout(() => rpgMsToast(ms), 2600);
+    rpgRerender(true); return true;
+  }
   if (ds.rq) { RPGX.q = ds.rq; view = 'rq'; rpgST(0); render(); return true; }
   if (ds.rside) {           /* Nebenquests: ruhiges Abhaken ohne Animation (Juice nur einmal am Tag) */
     const d = today(), L = S.rpg.log[d] || {};
@@ -4860,14 +4902,17 @@ function rpgRealVals() {
   const tw = (typeof TESTW !== 'undefined' ? TESTW : []).find(w => RPG.add(w, 6) >= t);
   const hint = tw && tw <= t ? 'Testwoche läuft · +' + RPG_MS.test + ' XP' : tw ? 'Testwoche ab ' + rpgD(tw) : '';
   const head = `<span class="r-realh"><span class="r-label">Echte Werte</span><span class="r-label r-realx">${esc(hint)}</span></span>`;
-  if (!rows.some(r => r.s.last)) return `<button class="r-real r-press" data-ract="topen" aria-label="Echte Werte eintragen">${head}<span class="r-realn">Noch nichts gemessen. Tippen zum Eintragen · Bestwerte geben +${RPG_MS.rec} XP</span></button>`;
+  const kgl = rpgKgList(), kgL = kgl[kgl.length - 1], kgP = kgl[kgl.length - 2];
+  if (!rows.some(r => r.s.last) && !kgL) return `<button class="r-real r-press" data-ract="topen" aria-label="Echte Werte eintragen">${head}<span class="r-realn">Noch nichts gemessen. Tippen zum Eintragen (auch Gewicht) · Bestwerte geben +${RPG_MS.rec} XP</span></button>`;
   const u = { cmj: ' cm', pu: ' kg', rhr: '', hrr: '' }, nm = { cmj: 'Sprung', pu: 'Klimmzug', rhr: 'Ruhepuls', hrr: 'Pulsabfall' };
   const cell = ({ def, s }) => {
     const v = s.last ? (def.k === 'pu' ? '+' : '') + rpgN(s.last.v) : '–';
     const dlt = s.last && s.prev && s.trend !== 'flat' ? (s.trend === 'up' ? '▲' : '▼') + rpgN(Math.round(Math.abs(s.last.v - s.prev.v) * 10) / 10) : '';
     return `<span class="r-rv${s.good === true ? ' good' : ''}"><b>${esc(v)}<small>${s.last ? u[def.k] : ''}</small></b><small>${nm[def.k]}${dlt ? ' <em>' + dlt + '</em>' : ''}</small></span>`;
   };
-  return `<button class="r-real r-press" data-ract="topen" aria-label="Echte Werte: eintragen oder ansehen">${head}<span class="r-realg">${rows.map(cell).join('')}</span></button>`;
+  const kgD = kgL && kgP && kgL.kg !== kgP.kg ? (kgL.kg > kgP.kg ? '▲' : '▼') + rpgN(Math.round(Math.abs(kgL.kg - kgP.kg) * 10) / 10) : '';
+  const kgc = `<span class="r-rv"><b>${kgL ? esc(rpgN(kgL.kg)) : '–'}<small>${kgL ? ' kg' : ''}</small></b><small>Gewicht${kgD ? ' <em>' + kgD + '</em>' : ''}</small></span>`;
+  return `<button class="r-real r-press" data-ract="topen" aria-label="Echte Werte: eintragen oder ansehen">${head}<span class="r-realg">${rows.map(cell).join('')}${kgc}</span></button>`;
 }
 
 /* ---------- Wochenrückblick ---------- */
@@ -4999,7 +5044,7 @@ function rpgStatus(p) {
   const top = `<div class="r-top r-stop">${chips}<button class="r-av r-press" data-tab="me" aria-label="Profil">${esc(n)}</button></div>`;
   if (fd) return top + `<section class="r-card r-stat"><p class="r-label">${esc(date)}</p><p class="r-title">Fight Night</p>${rpgWeekStrip(t, fd)}</section>`;
   return top + `<section class="r-card r-stat" aria-label="Status">
-   <p class="r-label r-sth"><span>Status</span><span>${esc([date, (w.lab || '').split(' · ').slice(0, 2).join(' · ')].filter(Boolean).join(' · '))}</span></p>
+   <p class="r-label r-sth"><span>Status</span><button class="r-dlink r-press" data-tab="hist" aria-label="Verlauf öffnen">${esc([date, (w.lab || '').split(' · ').slice(0, 2).join(' · ')].filter(Boolean).join(' · '))} ›</button></p>
    <div class="r-stm">${rpgRing(L.into / L.need, 92, 6, 'r-lvr r-lvbig', `<small>LV.</small><b>${L.lv}</b>`)}
     <div class="r-stx"><p class="r-label">Rang</p><p class="r-rank${rpgRank(L.lv).length > 10 ? ' r-rankl' : ''}">${esc(rpgRank(L.lv))}</p>
      <p class="r-num r-xpn">${rpgXpFmt(L.into)}<small> / ${rpgXpFmt(L.need)} XP</small></p></div></div>
@@ -5093,6 +5138,7 @@ function rpgWeg() {
    <section class="r-card r-wegh">${rpgRing(gone / tot, 132, 10, 'r-seas', `<b class="r-num">${fd ? 'Heute' : dd > 0 ? esc(String(dd)) : '–'}</b><small>${fd ? 'Fight Night' : 'Tage'}</small>`)}
     <div class="r-rowt"><p class="r-label">Fight Night · ${esc(new Date(st.fight + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }))}</p>
     <p class="r-h" style="margin:4px 0">Kapitel ${c.n} von ${c.total}</p><p class="r-label">${esc(w.lab || '')}</p></div></section>
+   <button class="r-row r-press r-histbtn" data-tab="hist"><span class="r-rowt"><b>Verlauf</b><small>Frühere Tage, Sätze und Werte · gestern nachtragen</small></span><span class="r-chev" aria-hidden="true">›</span></button>
    <h2 class="r-h">Skilltree</h2><div class="r-skgrid">${tiles}</div>
    <h2 class="r-h">Dein Weg zur Fight Night</h2><section class="r-card">${rpgJourney()}</section>
    <h2 class="r-h">Form</h2><section class="r-card"><p class="r-num r-big">${f.pct == null || fd ? '–' : f.pct + ' %'}</p>${rpgFormStrip(RPG.formDays(st, rpgP, t))}
@@ -5170,8 +5216,8 @@ const rpgWoRest = g => { const s = g.say.replace(/\.$/, ''), a = (s.match(RPG_WO
 const rpgYt = term => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term);
 const rpgVidQ = n => String(n || '').replace(/\s*\d+\s*kg\b/gi, '').replace(/\s*\(.*?\)/g, '').trim();
 const rpgVid = (term, lab) => term ? `<a class="r-vid r-press" href="${esc(rpgYt(term))}" target="_blank" rel="noopener" aria-label="Video: ${esc(lab || term)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Video</a>` : '';
-function rpgWoEx(i, name, amt, hint, main, vq) {
-  return `<div class="r-wex"><span class="r-wnum" aria-hidden="true">${i}</span><span class="r-rowt"><b>${esc(name)}${main ? ' <em class="r-wmain">Haupt</em>' : ''}</b>${amt ? `<span class="r-wamt">${esc(amt)}</span>` : ''}${hint ? `<small>${esc(hint)}</small>` : ''}${vq ? rpgVid(vq + ' Übung richtige Ausführung', name) : ''}</span></div>`;
+function rpgWoEx(i, name, amt, hint, main, vq, lk) {
+  return `<div class="r-wex"><span class="r-wnum" aria-hidden="true">${i}</span><span class="r-rowt"><b>${esc(name)}${main ? ' <em class="r-wmain">Haupt</em>' : ''}</b>${amt ? `<span class="r-wamt">${esc(amt)}</span>` : ''}${hint ? `<small>${esc(hint)}</small>` : ''}${vq ? rpgVid(vq + ' Übung richtige Ausführung', name) : ''}${lk ? rpgSetIn(lk, name) : ''}</span></div>`;
 }
 const rpgWoCard = (h, body) => body ? `<h2 class="r-h">${esc(h)}</h2><section class="r-card r-wcard">${body}</section>` : '';
 const rpgWoLines = ls => (ls || []).map(x => { const t = String(x).replace(/^•\s*/, ''), k = t.match(/^Kombi \d+:\s*(.+)$/);
@@ -5190,7 +5236,7 @@ function rpgWorkout() {
   const rest = lines.filter(l => !kombi.includes(l));
   if (q.type === 'kraft' && r.ex) {
     body += rpgWoCard('Aufwärmen', rpgWoLines(r.pre));
-    body += rpgWoCard('Übungen', r.ex.map((e, i) => rpgWoEx(i + 1, e.n, e.s + (e.z || ''), e.h, e.main, rpgVidQ(e.n))).join(''));
+    body += rpgWoCard('Übungen', r.ex.map((e, i) => rpgWoEx(i + 1, e.n, e.s + (e.z || ''), e.h, e.main, rpgVidQ(e.n), q.id)).join(''));
     body += rpgWoCard('Hinweise', rpgWoLines(rest));
   } else if (q.type === 'sack' || q.type === 'schatten') {
     const rounds = rpgWoGroups(steps).filter(g => g.name === 'Runde');
@@ -5201,7 +5247,7 @@ function rpgWorkout() {
     body += rpgWoCard('Kombis und Merksatz', rpgWoLines(kombi.length ? kombi : (r.share || []).filter(l => /^(Kombi|Merksatz)/.test(l))));
   } else if (steps.length) {
     const gs = rpgWoGroups(steps);
-    body += rpgWoCard('Übungen', gs.map((g, i) => rpgWoEx(i + 1, g.name, rpgWoAmt(g), rpgWoRest(g), false, /^(Runde|Intervall|Satz|Rumpf und Hüfte)/.test(g.name) ? '' : (q.type === 'nacken' ? 'Nacken ' : '') + rpgVidQ(g.name))).join(''));
+    body += rpgWoCard('Übungen', gs.map((g, i) => rpgWoEx(i + 1, g.name, rpgWoAmt(g), rpgWoRest(g), false, /^(Runde|Intervall|Satz|Rumpf und Hüfte)/.test(g.name) ? '' : (q.type === 'nacken' ? 'Nacken ' : '') + rpgVidQ(g.name), /^(Runde|Intervall)/.test(g.name) ? '' : q.id)).join(''));
     if (q.type !== 'rumpf') body += rpgWoCard("So geht's", rpgWoLines(rest));
   } else if (q.type === 'erholung') {
     let rl = [];
@@ -5225,6 +5271,98 @@ function rpgWorkout() {
    ${q.goal ? `<p class="r-goal">${esc(q.goal)}</p>` : ''}
    ${body}</main>
    <div class="r-cta r-wcta">${cta}</div>`;
+}
+
+/* ---------- Trainingslog: Gewicht, Wiederholungen/kg pro Übung, Verlauf früherer Tage ----------
+   Alles optional. Kein XP für Gewicht oder Wiederholungen (keine Anreize, Zahlen zu schönen); sie dienen als
+   Gedächtnis („Letztes Mal“) und für den Verlauf. Nachtragen geht wie bisher nur für gestern (Regel der Engine). */
+
+/* Gewicht: gleiche Ablage wie die bisherige Oberfläche (S.fn.kg = [{ d, kg }]) */
+const rpgKgList = () => ((S.fn || {}).kg || []).filter(x => x && x.d && +x.kg > 0).slice().sort((a, b) => a.d.localeCompare(b.d));
+function rpgKgSet(d, kg) { S.fn = S.fn || {}; S.fn.kg = (S.fn.kg || []).filter(z => z.d !== d).concat({ d, kg }); }
+
+/* Wiederholungen und Gewicht pro Übung: S.rpg.sets[d][questId|Übung] = { r, kg } */
+const rpgSetKey = (qid, name) => qid + '|' + name;
+function rpgSetLast(name, before) {
+  const S2 = S.rpg.sets || {};
+  for (const d of Object.keys(S2).filter(x => x < before).sort().reverse())
+    for (const k in S2[d]) if (k.slice(k.indexOf('|') + 1) === name && (S2[d][k].r != null || S2[d][k].kg != null)) return { d, ...S2[d][k] };
+  return null;
+}
+const rpgSetTxt = v => [v.r != null ? v.r + ' Wdh.' : '', v.kg != null ? rpgN(v.kg) + ' kg' : ''].filter(Boolean).join(' · ');
+function rpgSetIn(qid, name) {
+  const t = today(), cur = ((S.rpg.sets || {})[t] || {})[rpgSetKey(qid, name)] || {}, last = rpgSetLast(name, t);
+  const k = esc(rpgSetKey(qid, name)), ph = f => last && last[f] != null ? esc(rpgN(last[f])) : '';
+  return `<span class="r-set">
+   <label class="r-setf"><span>Wdh.</span><input class="r-in r-setin" type="number" inputmode="numeric" min="0" step="1" data-rset="${k}" data-rf="r" value="${cur.r != null ? esc(String(cur.r)) : ''}" placeholder="${ph('r')}" aria-label="Wiederholungen ${esc(name)}"></label>
+   <label class="r-setf"><span>kg</span><input class="r-in r-setin" type="number" inputmode="decimal" min="0" step="0.5" data-rset="${k}" data-rf="kg" value="${cur.kg != null ? esc(String(cur.kg).replace('.', ',')) : ''}" placeholder="${ph('kg')}" aria-label="Gewicht ${esc(name)}"></label>
+   ${last ? `<small class="r-setl">Letztes Mal (${esc(rpgD(last.d))}): ${esc(rpgSetTxt(last))}</small>` : '<small class="r-setl">optional</small>'}</span>`;
+}
+document.addEventListener('change', e => {
+  const el = e.target && e.target.closest && e.target.closest('[data-rset]');
+  if (!el || !rpgOn() || !S.rpg) return;
+  const t = today(), k = el.dataset.rset, f = el.dataset.rf, raw = String(el.value).replace(',', '.').trim();
+  S.rpg.sets = S.rpg.sets || {}; const day = S.rpg.sets[t] || (S.rpg.sets[t] = {}), v = day[k] || (day[k] = {});
+  if (raw === '' || !isFinite(+raw) || +raw < 0) delete v[f]; else v[f] = f === 'r' ? Math.round(+raw) : Math.round(+raw * 10) / 10;
+  if (v.r == null && v.kg == null) delete day[k];
+  if (!Object.keys(day).length) delete S.rpg.sets[t];
+  save();
+});
+
+/* ---------- Verlauf ---------- */
+const RPG_WD_L = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+const RPG_FS = { done: ['ok', 'erfüllt'], rest: ['rec', 'Ruhetag'], lock: ['lck', 'Sperrtag'], pre: ['ok', 'vor dem Start'], miss: ['miss', 'verpasst'], open: ['open', 'offen'] };
+function rpgHist() {
+  const st = S.rpg, t = today(), m0 = RPG.mon(st.start), n = RPGX.histN || 4;
+  let html = '', w = RPG.mon(t), shown = 0;
+  for (; w >= m0 && shown < n; w = RPG.add(w, -7), shown++) {
+    const b = RPG.bossWeek(st, rpgP, w, t), e = RPG.add(w, 6), xp = RPG.xpSum(st, w, e < t ? e : t) + rpgMsXp(w, e < t ? e : t);
+    const rows = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = RPG.add(w, i); if (d > t || d < st.start) continue;
+      const p = rpgDay(d), L = st.log[d] || {}, f = b.fields[i] || {}, fs = RPG_FS[f.s] || ['open', ''];
+      const all = [p.main, ...p.sides], nd = all.filter(q => L[q.id]).length, bon = (p.bonus || []).filter(q => L[q.id]).length;
+      const dxp = RPG.xpSum(st, d, d) + rpgMsXp(d, d), sets = Object.keys((st.sets || {})[d] || {}).length;
+      const vals = ((S.fn || {}).tests || {})[d] || rpgKgList().some(x => x.d === d);
+      const sub = [d === t ? 'heute' : RPG.days(d, t) === 1 ? 'gestern' : '', fs[1], nd + '/' + all.length + ' Quests' + (bon ? ' + ' + bon + ' Bonus' : ''), dxp ? '+' + rpgXpFmt(dxp) + ' XP' : '', sets ? sets + ' Übungen geloggt' : '', vals ? 'Werte' : ''].filter(Boolean).join(' · ');
+      const [t1] = rpgSplitTitle(p.main.title || RPG.NAME[p.main.type]);
+      rows.push(`<button class="r-row r-press r-hday" data-rday="${d}"><span class="r-bf ${fs[0]}${d === t ? ' now' : ''}" aria-hidden="true"><i>${f.s === 'lock' ? RPG_LOCK : f.s === 'rest' ? '☾' : f.ok ? '✓' : ''}</i><small>${RPG_WD_L[i].slice(0, 2)}</small></span><span class="r-rowt"><b>${esc(rpgDM(d))} · ${esc(t1)}</b><small>${esc(sub)}</small></span><span class="r-chev" aria-hidden="true">›</span></button>`);
+    }
+    html += `<h2 class="r-h">KW ${rpgKW(w)} <span class="r-label r-free">${Math.min(b.n, 4)}/4${b.defeated ? ' ✓' : ''} · +${rpgXpFmt(xp)} XP</span></h2><div class="r-list">${rows.join('')}</div>`;
+  }
+  const more = w >= m0 ? `<button class="r-btn r-btn2 r-press" data-rhmore="1" style="margin-top:16px">Ältere Wochen anzeigen</button>` : '';
+  return `<main class="wrap r-view r-hist"><div class="r-top"><button class="r-back r-press" data-tab="weg">‹ Weg</button>${rpgAvatar()}</div>
+   <h1 class="r-title">Verlauf</h1><p class="r-label" style="margin-top:4px">Tippe auf einen Tag für Details. Gestern kannst du noch nachtragen.</p>${html}${more}</main>`;
+}
+function rpgDayView() {
+  const st = S.rpg, t = today(), d = RPGX.day && RPGX.day <= t ? RPGX.day : t;
+  const p = rpgDay(d), L = st.log[d] || {}, late = RPG.days(d, t) === 1, i = RPG.dow(d);
+  const b = RPG.bossWeek(st, rpgP, RPG.mon(d), t), f = b.fields[i] || {}, fs = RPG_FS[f.s] || ['open', ''];
+  const w = (() => { try { return fnWk(d) || {}; } catch (e) { return {}; } })();
+  const dxp = RPG.xpSum(st, d, d) + rpgMsXp(d, d);
+  const qrow = q => {
+    const dn = !!L[q.id], role = q.role === 'main' ? 'Hauptquest' : q.role === 'bonus' ? 'Bonus' : q.comeback ? 'Comeback' : 'Nebenquest';
+    const act = !dn && late && !rpgFightDay() ? `<button class="r-link r-press r-late" data-rlate="${esc(d + '|' + q.id)}">Nachtragen</button>` : '';
+    return `<div class="r-drow${dn ? ' on' : ''}"><span class="r-box" aria-hidden="true">${dn ? '✓' : ''}</span><span class="r-rowt"><b>${esc(q.title || RPG.NAME[q.type])}</b><small>${esc([role, dn ? '+' + (L[q.id].xp || 0) + ' XP' : 'nicht erledigt', L[q.id] && L[q.id].type === 'verein' && q.type !== 'verein' ? 'im Verein' : ''].filter(Boolean).join(' · '))}</small></span>${act}</div>`;
+  };
+  const qs = [p.main, ...p.sides, ...(p.bonus || [])];
+  const locked = (p.locked || []).map(q => `<div class="r-drow lck"><span class="r-box" aria-hidden="true">${RPG_LOCK}</span><span class="r-rowt"><b>${esc(q.title || RPG.NAME[q.type])}</b><small>gesperrt</small></span></div>`).join('');
+  const sets = Object.entries((st.sets || {})[d] || {}).map(([k, v]) => `<p class="r-wl"><b>${esc(k.slice(k.indexOf('|') + 1))}</b> · ${esc(rpgSetTxt(v))}</p>`).join('');
+  const tv = ((S.fn || {}).tests || {})[d] || {}, kg = rpgKgList().find(x => x.d === d);
+  const vals = [...RPG.TESTS.filter(x => tv[x.k] != null).map(x => x.name + ': ' + (x.k === 'pu' ? '+' : '') + rpgN(tv[x.k]) + ' ' + x.unit), kg ? 'Gewicht: ' + rpgN(kg.kg) + ' kg' : ''].filter(Boolean);
+  const ms = rpgMsList(d, d);
+  const pd = RPG.add(d, -1), nd = RPG.add(d, 1);
+  const nav = `<div class="r-dnav">${pd >= st.start ? `<button class="r-link r-press" data-rday="${pd}">‹ ${esc(rpgDM(pd))}</button>` : '<span></span>'}${nd <= t ? `<button class="r-link r-press" data-rday="${nd}">${esc(rpgDM(nd))} ›</button>` : '<span></span>'}</div>`;
+  return `<main class="wrap r-view r-dayv"><div class="r-top"><button class="r-back r-press" data-tab="hist">‹ Verlauf</button>${rpgAvatar()}</div>
+   <h1 class="r-title">${esc(RPG_WD_L[i])}, ${esc(new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }))}</h1>
+   <p class="r-label" style="margin-top:4px">${esc([d === t ? 'Heute' : late ? 'Gestern' : '', w.lab || '', 'Wochenziel: ' + fs[1]].filter(Boolean).join(' · '))}</p>
+   <section class="r-card r-dsum"><span><b class="r-num">+${rpgXpFmt(dxp)}</b><small>XP</small></span><span><b class="r-num">${qs.filter(q => L[q.id]).length}/${qs.length}</b><small>Quests</small></span><span><b class="r-num">${Object.keys((st.sets || {})[d] || {}).length}</b><small>Übungen geloggt</small></span></section>
+   <h2 class="r-h">Quests</h2><section class="r-card r-dq">${qs.map(qrow).join('')}${locked}
+    ${late ? '<p class="r-label" style="margin-top:8px">Vergessen abzuhaken? Gestern lässt sich noch nachtragen.</p>' : ''}</section>
+   ${ms.length ? `<h2 class="r-h">Meilensteine</h2>${rpgMsLines(ms)}` : ''}
+   ${sets ? `<h2 class="r-h">Sätze</h2><section class="r-card r-wcard">${sets}</section>` : ''}
+   ${vals.length ? `<h2 class="r-h">Werte</h2><section class="r-card r-wcard">${vals.map(v => `<p class="r-wl">${esc(v)}</p>`).join('')}</section>` : ''}
+   ${nav}</main>`;
 }
 
 /* ---------- Ereignisse ---------- */
