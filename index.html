@@ -824,6 +824,9 @@ button.r-wk{margin-top:12px;padding:10px 10px 8px}
 .r-wk .r-bf small{font-size:11px}
 .r-wk .r-bmsg{margin-top:6px;font-size:12px}
 .r-stf{margin-top:10px}
+/* Inhalt endet über dem festen Dock (kein Überlappen mit Button und Tab-Leiste) */
+:root[data-ui=rpg] #app{bottom:var(--r-dock,0px)}
+:root[data-ui=rpg] .r-view,:root[data-ui=rpg] .r-qv{padding-bottom:24px}
 
 </style>
 </head>
@@ -4952,7 +4955,17 @@ function rpgShell() {
   if (RPSH.v !== view && !RPSH.keep) a.scrollTop = 0;
   RPSH.v = view;
   if (window.scrollY) window.scrollTo(0, 0);
+  requestAnimationFrame(rpgDock);
+  if (!RPSH.ro && window.ResizeObserver) { RPSH.ro = new ResizeObserver(() => requestAnimationFrame(rpgDock)); RPSH.ro.observe(fx); const nv = document.getElementById('tabs'); if (nv) RPSH.ro.observe(nv); }
 }
+/* Unteres Dock (Hauptbutton, Timer-Pad, Tab-Leiste) ist fest; der scrollbare Inhalt endet genau darüber und läuft nie dahinter. */
+function rpgDock() {
+  if (!rpgOn()) return;
+  const H = window.innerHeight; let top = H;
+  document.querySelectorAll('#rpgfix > .r-cta, #rpgfix > .r-padw, nav.tabs.r-tabs').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.top < top) top = r.top; });
+  document.documentElement.style.setProperty('--r-dock', Math.max(0, Math.round(H - top + (top < H ? 10 : 0))) + 'px');
+}
+window.addEventListener('resize', () => requestAnimationFrame(rpgDock));
 /* Neue Oberfläche ist Standard: einmalig einschalten. Wer danach im Profil zur bisherigen wechselt, bleibt dort (S.uiDef merkt sich das). */
 (function rpgDefault() {
   try {
