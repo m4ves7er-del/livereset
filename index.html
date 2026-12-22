@@ -762,6 +762,10 @@ button.r-main .r-tags{display:flex}
 .r-plv.up{border-color:var(--r-hl);box-shadow:0 0 18px rgba(60,200,255,.25)}
 .r-next{color:var(--r-hl)!important;font-family:var(--r-sysf);text-transform:uppercase;letter-spacing:.1em;font-size:11px!important}
 :root[data-ui=rpg] .r-back{font-family:var(--r-sysf);color:var(--r-hl)}
+/* Video-Knopf in der Workout-Ansicht */
+.r-vid{display:inline-flex;align-items:center;gap:5px;justify-self:start;margin-top:8px;min-height:34px;padding:0 12px;border-radius:4px;border:1px solid var(--r-line);background:rgba(60,200,255,.08);color:var(--r-hl);font-family:var(--r-sysf);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.r-vid svg{width:14px;height:14px;filter:drop-shadow(0 0 3px var(--r-glow))}
+.r-wl .r-vid{margin:6px 0 0;vertical-align:middle}
 
 </style>
 </head>
@@ -4884,11 +4888,16 @@ const rpgWoAmt = g => {
 };
 const RPG_WO_AMT = /^[\d–\-]+\s*(?:km|m|s|Wdh\.?)?(?![\wäöü])/;
 const rpgWoRest = g => { const s = g.say.replace(/\.$/, ''), a = (s.match(RPG_WO_AMT) || [''])[0]; return s.slice(a.length).replace(/^[\s,.]+/, '').replace(/^dann tippen$/, ''); };
-function rpgWoEx(i, name, amt, hint, main) {
-  return `<div class="r-wex"><span class="r-wnum" aria-hidden="true">${i}</span><span class="r-rowt"><b>${esc(name)}${main ? ' <em class="r-wmain">Haupt</em>' : ''}</b>${amt ? `<span class="r-wamt">${esc(amt)}</span>` : ''}${hint ? `<small>${esc(hint)}</small>` : ''}</span></div>`;
+/* Video-Knopf: öffnet eine YouTube-Suche zur Übung (nur der Übungsname geht an YouTube, keine persönlichen Daten) */
+const rpgYt = term => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term);
+const rpgVidQ = n => String(n || '').replace(/\s*\d+\s*kg\b/gi, '').replace(/\s*\(.*?\)/g, '').trim();
+const rpgVid = (term, lab) => term ? `<a class="r-vid r-press" href="${esc(rpgYt(term))}" target="_blank" rel="noopener" aria-label="Video: ${esc(lab || term)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Video</a>` : '';
+function rpgWoEx(i, name, amt, hint, main, vq) {
+  return `<div class="r-wex"><span class="r-wnum" aria-hidden="true">${i}</span><span class="r-rowt"><b>${esc(name)}${main ? ' <em class="r-wmain">Haupt</em>' : ''}</b>${amt ? `<span class="r-wamt">${esc(amt)}</span>` : ''}${hint ? `<small>${esc(hint)}</small>` : ''}${vq ? rpgVid(vq + ' Übung richtige Ausführung', name) : ''}</span></div>`;
 }
 const rpgWoCard = (h, body) => body ? `<h2 class="r-h">${esc(h)}</h2><section class="r-card r-wcard">${body}</section>` : '';
-const rpgWoLines = ls => (ls || []).map(x => `<p class="r-wl">${esc(String(x).replace(/^•\s*/, ''))}</p>`).join('');
+const rpgWoLines = ls => (ls || []).map(x => { const t = String(x).replace(/^•\s*/, ''), k = t.match(/^Kombi \d+:\s*(.+)$/);
+  return `<p class="r-wl">${esc(t)}${k ? ' ' + rpgVid(k[1].replace(/→/g, ' ') + ' Boxen Rechtsausleger Kombination', t) : ''}</p>`; }).join('');
 
 function rpgWorkout() {
   const t = today(), q = rpgQ(RPGX.q);
@@ -4903,7 +4912,7 @@ function rpgWorkout() {
   const rest = lines.filter(l => !kombi.includes(l));
   if (q.type === 'kraft' && r.ex) {
     body += rpgWoCard('Aufwärmen', rpgWoLines(r.pre));
-    body += rpgWoCard('Übungen', r.ex.map((e, i) => rpgWoEx(i + 1, e.n, e.s + (e.z || ''), e.h, e.main)).join(''));
+    body += rpgWoCard('Übungen', r.ex.map((e, i) => rpgWoEx(i + 1, e.n, e.s + (e.z || ''), e.h, e.main, rpgVidQ(e.n))).join(''));
     body += rpgWoCard('Hinweise', rpgWoLines(rest));
   } else if (q.type === 'sack' || q.type === 'schatten') {
     const rounds = rpgWoGroups(steps).filter(g => g.name === 'Runde');
@@ -4914,7 +4923,7 @@ function rpgWorkout() {
     body += rpgWoCard('Kombis und Merksatz', rpgWoLines(kombi.length ? kombi : (r.share || []).filter(l => /^(Kombi|Merksatz)/.test(l))));
   } else if (steps.length) {
     const gs = rpgWoGroups(steps);
-    body += rpgWoCard('Übungen', gs.map((g, i) => rpgWoEx(i + 1, g.name, rpgWoAmt(g), rpgWoRest(g), false)).join(''));
+    body += rpgWoCard('Übungen', gs.map((g, i) => rpgWoEx(i + 1, g.name, rpgWoAmt(g), rpgWoRest(g), false, /^(Runde|Intervall|Satz|Rumpf und Hüfte)/.test(g.name) ? '' : (q.type === 'nacken' ? 'Nacken ' : '') + rpgVidQ(g.name))).join(''));
     if (q.type !== 'rumpf') body += rpgWoCard("So geht's", rpgWoLines(rest));
   } else if (q.type === 'erholung') {
     let rl = [];
