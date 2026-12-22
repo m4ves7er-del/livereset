@@ -766,6 +766,64 @@ button.r-main .r-tags{display:flex}
 .r-vid{display:inline-flex;align-items:center;gap:5px;justify-self:start;margin-top:8px;min-height:34px;padding:0 12px;border-radius:4px;border:1px solid var(--r-line);background:rgba(60,200,255,.08);color:var(--r-hl);font-family:var(--r-sysf);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
 .r-vid svg{width:14px;height:14px;filter:drop-shadow(0 0 3px var(--r-glow))}
 .r-wl .r-vid{margin:6px 0 0;vertical-align:middle}
+/* ---------- Status-Fenster oben: XP und Level im Fokus, Wochenziel statt Boss ---------- */
+.r-stop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.r-chips{display:flex;gap:8px;flex-wrap:wrap}
+.r-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:6px;background:rgba(20,40,72,.8);border:1px solid rgba(60,200,255,.2);color:var(--r-tx2);font-size:15px}
+.r-chip b{font-family:var(--r-sysf);font-size:18px;color:var(--r-tx);font-variant-numeric:tabular-nums}
+.r-chip .r-ic{width:18px;height:18px}
+.r-chip.on{color:var(--r-riv);border-color:rgba(255,138,61,.45);box-shadow:0 0 12px rgba(255,138,61,.18)}
+.r-frz{color:#9FDCFF}
+.r-xpc{color:var(--r-hl)}
+.r-xpc b{text-shadow:0 0 12px var(--r-glow)}
+:root[data-ui=rpg] .r-stop .r-av{width:44px;height:44px;flex:none}
+.r-stat{padding:16px 18px 18px}
+.r-sth{display:flex;justify-content:space-between;gap:10px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--r-line)}
+.r-sth span:first-child{font-family:var(--r-sysf);text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--r-hl)}
+.r-sth span:first-child::before{content:"[ "}.r-sth span:first-child::after{content:" ]"}
+.r-sth span:last-child{text-align:right}
+.r-stm{display:flex;align-items:center;gap:18px}
+.r-lvbig{flex:none}
+.r-lvbig .r-rin{display:flex;flex-direction:column;align-items:center;line-height:1}
+.r-lvbig .r-rin small{font-family:var(--r-sysf);font-size:12px;letter-spacing:.14em;color:var(--r-tx2)}
+.r-lvbig .r-rin b{font-family:var(--r-sysf);font-size:44px;font-weight:700;color:var(--r-tx);text-shadow:0 0 18px var(--r-glow)}
+.r-stx{min-width:0}
+.r-stx .r-label{margin:0;text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+.r-rank{margin:2px 0 6px;font-family:var(--r-sysf);font-size:26px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--r-tx);line-height:1.1}
+.r-xpn{margin:0;font-size:38px;line-height:1;color:var(--r-tx)}
+.r-xpn small{font-size:17px;color:var(--r-tx2);font-weight:600}
+.r-xpb{display:block;height:10px;margin:16px 0 8px}
+.r-xpb i{height:100%;display:block}
+.r-xpb i.grow{animation:rXpGrow 900ms cubic-bezier(.2,.9,.3,1) 250ms both}
+@keyframes rXpGrow{from{width:var(--from)}}
+@media (prefers-reduced-motion:reduce){.r-xpb i.grow{animation:none}}
+.r-xpl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0}
+.r-today{font-family:var(--r-sysf);letter-spacing:.06em}
+.r-today.on{color:var(--r-hl)}
+button.r-wk{display:block;width:100%;margin-top:16px;padding:12px;border-radius:6px;background:rgba(6,14,28,.55);border:1px solid rgba(60,200,255,.16);text-align:left;color:inherit;font:inherit}
+.r-wkh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.r-wkh .r-label{font-family:var(--r-sysf);text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+.r-wkn{font-size:22px;color:var(--r-tx)}
+.r-wkn small{font-size:14px;color:var(--r-tx2)}
+.r-wk.ko .r-wkn{color:var(--r-ok)}
+.r-wk .r-bfs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.r-wk .r-bmsg{display:block;margin-top:8px}
+.r-wk.ko .r-bmsg{color:var(--r-ok)}
+.r-stf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.r-stf .r-rival{margin:0}
+.r-goalseg i.on{background:var(--r-ok)!important;box-shadow:0 0 8px rgba(61,220,132,.5)}
+.r-sth{align-items:baseline}
+.r-sth span:first-child{white-space:nowrap;flex:none}
+.r-sth span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.r-stat{padding:14px 16px 14px}
+.r-sth{margin-bottom:10px;padding-bottom:8px}
+.r-xpb{margin:12px 0 6px}
+button.r-wk{margin-top:12px;padding:10px 10px 8px}
+.r-wkh{margin-bottom:6px}
+.r-wk .r-bf i{height:30px;min-height:30px;font-size:13px}
+.r-wk .r-bf small{font-size:11px}
+.r-wk .r-bmsg{margin-top:6px;font-size:12px}
+.r-stf{margin-top:10px}
 
 </style>
 </head>
@@ -3734,8 +3792,7 @@ function rpgFxSheet() {
     const flip = f.ok && !x.b0.fields[i].ok;
     return `<span class="r-bf ${flip ? 'ok r-flip' : cls[f.s]}${f.d === t ? ' now' : ''}"><i>${f.s === 'lock' ? RPG_LOCK : f.s === 'rest' ? '☾' : f.ok ? '✓' : ''}</i><small>${WD[i]}</small></span>`;
   }).join('');
-  const foe = rpgFoe(RPG.mon(t)).name;
-  const bossTxt = x.b1.defeated && !x.b0.defeated ? 'K.o.! ' + foe + ' besiegt' : x.b1.defeated ? foe + ' besiegt' : fd ? 'Wochenboss' : 'Wochenboss ' + foe + ' · ' + Math.min(x.b1.n, 4) + ' von 4 Treffern';
+  const bossTxt = x.b1.defeated && !x.b0.defeated ? 'Wochenziel erreicht! Serie +1' : x.b1.defeated ? 'Wochenziel erreicht' : fd ? 'Woche' : 'Wochenziel · ' + Math.min(x.b1.n, 4) + ' von 4 Tagen';
   let skill = '';
   if (x.sk1) {
     const a = Math.round((x.sk0.pct || 0) * 100), b = x.up || x.sk1.max ? 100 : Math.round(x.sk1.pct * 100);
@@ -3886,8 +3943,8 @@ function rpgBoss() {
   const WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], cls = { done: 'ok', rest: 'rec', lock: 'lck', pre: 'ok', miss: 'miss', open: 'open' }, lab = { done: 'erfüllt', rest: 'Ruhetag', lock: 'Sperrtag', pre: 'vor dem Start', miss: 'verpasst', open: 'offen' };
   const cells = b.fields.map((f, i) => `<span class="r-bf ${cls[f.s]}${f.d === t ? ' now' : ''}" aria-label="${WD[i]} ${lab[f.s]}"><i>${f.s === 'lock' ? RPG_LOCK : f.s === 'rest' ? '☾' : f.ok ? '✓' : ''}</i><small>${WD[i]}</small></span>`).join('');
   const open = b.fields.filter(f => f.s === 'open').length;
-  const msg = b.defeated ? 'Besiegt. Montag kommt ein neuer Boss.' : b.lost ? 'Diese Woche entkommt er. Montag kommt ein neuer Boss, deine Serie bekommt eine Chance über Freeze oder Comeback-Quest.' : fd ? 'Ruhe- und Sperrtage zählen als erfüllt.' : 'Noch ' + b.need + ' erfüllte ' + (b.need === 1 ? 'Tag' : 'Tage') + ' nötig, ' + open + ' ' + (open === 1 ? 'Tag' : 'Tage') + ' offen.';
-  const hp = [0, 1, 2, 3].map(i => `<i class="${i < b.hp ? 'on' : ''}"></i>`).join('');
+  const msg = b.defeated ? 'Erreicht. Deine Serie wächst, Montag startet die nächste Woche.' : b.lost ? 'Diese Woche reicht es nicht mehr. Deine Serie bekommt eine Chance über Freeze oder Comeback-Quest.' : fd ? 'Ruhe- und Sperrtage zählen als erfüllt.' : 'Noch ' + b.need + ' erfüllte ' + (b.need === 1 ? 'Tag' : 'Tage') + ' nötig, ' + open + ' ' + (open === 1 ? 'Tag' : 'Tage') + ' offen.';
+  const hp = [0, 1, 2, 3].map(i => `<i class="${i < Math.min(b.n, 4) ? 'on' : ''}"></i>`).join('');
   let riv = '';
   if (!fd) {
     const r = RPG.rival(st, rpgP, t), ser = RPG.rivalSeries(st, rpgP, t), sel = RPGX.wk != null && ser[RPGX.wk] ? RPGX.wk : ser.length - 1, s = ser[sel];
@@ -3902,12 +3959,12 @@ function rpgBoss() {
      <p class="r-label" style="margin-top:8px">${dd > 0 ? 'Fight Night in ' + dd + ' Tagen · 12. Juni 2027' : ''}</p></section>`;
   }
   const dn = (st.log[t] || {})[p.main.id];
-  const cta = dn ? `<button class="r-btn r-btn2" disabled>Heute schon erledigt ✓</button>` : `<button class="r-btn r-hlb r-press" data-rstart="${esc(p.main.id)}">Heute Schaden machen</button>`;
+  const cta = dn ? `<button class="r-btn r-btn2" disabled>Heute schon erledigt ✓</button>` : `<button class="r-btn r-hlb r-press" data-rstart="${esc(p.main.id)}">Quest starten</button>`;
   return `<main class="wrap r-view"><div class="r-top"><button class="r-back r-press" data-tab="heute">‹ Heute</button>${rpgAvatar()}</div>
-   <h1 class="r-title">Wochenboss</h1><p class="r-label" style="margin-top:4px">KW ${rpgKW(b.m)} · ${esc(rpgDM(b.m))} – ${esc(rpgDM(RPG.add(b.m, 6)))}</p>
-   <section class="r-card"><div class="r-bossh"><p class="r-label">Boss-Leben</p><p class="r-label">${b.defeated ? 'besiegt' : fd ? '' : b.hp + ' von 4'}</p></div>
-    <div class="r-hp${b.defeated ? ' dead' : ''}" aria-hidden="true">${hp}</div><div class="r-bfs">${cells}</div>
-    <p class="r-goal">${esc(msg)}</p><p class="r-label" style="margin-top:4px">Ruhe- und Sperrtage zählen als erfüllt. Verpasst heißt nur: Boss entkommt, keine XP weg.</p></section>
+   <h1 class="r-title">Wochenziel</h1><p class="r-label" style="margin-top:4px">KW ${rpgKW(b.m)} · ${esc(rpgDM(b.m))} – ${esc(rpgDM(RPG.add(b.m, 6)))}</p>
+   <section class="r-card"><div class="r-bossh"><p class="r-label">Erfüllte Tage</p><p class="r-label">${b.defeated ? 'erreicht' : fd ? '' : Math.min(b.n, 4) + ' von 4'}</p></div>
+    <div class="r-hp r-goalseg${b.defeated ? ' full' : ''}" aria-hidden="true">${hp}</div><div class="r-bfs">${cells}</div>
+    <p class="r-goal">${esc(msg)}</p><p class="r-label" style="margin-top:4px">Ruhe- und Sperrtage zählen als erfüllt. Verpasst kostet nie XP.</p></section>
    ${riv}</main><div class="r-cta">${cta}</div>`;
 }
 /* Testwerte eintragen (Sheet, alle Felder optional, mindestens eins) */
@@ -3933,7 +3990,7 @@ function rpgChapterSheet() {
   if (c.n > 1) {
     const pm = RPG.add(t.slice(0, 8) + '01', -1).slice(0, 7); let won = 0, all = 0;
     for (let m = RPG.mon(st.start); m < RPG.mon(t); m = RPG.add(m, 7)) if (RPG.add(m, 6).slice(0, 7) === pm) { all++; if (RPG.bossWeek(st, rpgP, m, t).defeated) won++; }
-    if (all) prev = 'Letztes Kapitel: ' + won + ' von ' + all + ' Wochenbossen besiegt.';
+    if (all) prev = 'Letztes Kapitel: ' + won + ' von ' + all + ' Wochenzielen erreicht.';
   }
   const dd = RPG.days(t, st.fight);
   return `<div class="r-sheetbg"><section class="r-sheet r-chap" role="dialog" aria-modal="true" aria-label="Neues Kapitel">
@@ -4051,7 +4108,7 @@ function rpgSperre() {
      <ol class="r-tll">${steps.join('')}</ol>
      <button class="r-btn r-press" data-ract="copen" ${why ? 'disabled' : ''}>Ärztliche Freigabe eintragen</button>${why ? `<p class="r-label r-center">${esc(why)}</p>` : ''}</section>
      <h2 class="r-h">Was du tun kannst</h2><section class="r-card">${ls.acute
-      ? '<p class="r-goal">Heute zählt Erholung: spazieren, Mobility, viel schlafen. Das zählt voll für den Wochenboss, die Serie bleibt.</p><p class="r-goal">Werden die Beschwerden stärker, geh zum Arzt.</p>'
+      ? '<p class="r-goal">Heute zählt Erholung: spazieren, Mobility, viel schlafen. Das zählt voll fürs Wochenziel, die Serie bleibt.</p><p class="r-goal">Werden die Beschwerden stärker, geh zum Arzt.</p>'
       : '<p class="r-goal">Training ohne Kopfkontakt ist erlaubt: Sack, Schatten, Kraft, Lauf, Nacken.</p><p class="r-goal">Im Verein nur Technik und Pratzen, kein Sparring.</p><p class="r-goal">Sperrtage zählen für den Wochenboss als erfüllt, der Rivale pausiert.</p>'}</section>`;
   } else {
     body = `<section class="r-card"><p class="r-title" style="font-size:var(--r-f-h)">Keine Sperre aktiv</p><p class="r-goal">${sick ? 'Du bist krank gemeldet: kein Training, Serie und Rivale pausieren.' : 'Sparring ist erlaubt.'} ${hs.ok ? 'Hartes Sparring ist diese Woche noch frei.' : hs.why === 'taper' ? 'Kein hartes Sparring mehr vor dem Kampf, nur Pratzen.' : 'Hartes Sparring hattest du diese Woche schon, das nächste ab Montag.'}</p></section>
@@ -4255,7 +4312,7 @@ function rpgClick(b, ds) {
    Was geht, ist hier gebaut:
    1) Erinnerung: höchstens eine pro Trainingstag, zur Wenn-Dann-Zeit, mit der Quest des Tages, über den Kalender.
    2) Sperrbildschirm während der Einheit: „Jetzt läuft“-Anzeige mit Phase, Restzeit-Balken, Start/Pause/Weiter.
-   3) Zahl am App-Symbol: wie viele Felder dem Wochenboss noch fehlen. */
+   3) Zahl am App-Symbol: wie viele Tage dir noch zum Wochenziel fehlen. */
 const RPN = { el: null, url: null, sig: '', wired: false };
 const RPN_LATEST = '20:59';                       // nie nach 21 Uhr
 
@@ -4263,7 +4320,7 @@ const RPN_LATEST = '20:59';                       // nie nach 21 Uhr
 const RPN_TPL = [
   (q, m) => `${q} wartet: ${m}`,
   (q, m) => `Heute ${q}, ${m}. Anfangen reicht, der Rest kommt.`,
-  (q, m) => `${q} steht an: ${m}. Der Wochenboss wartet.`,
+  (q, m) => `${q} steht an: ${m}. Dein Wochenziel wartet.`,
   (q, m) => `Jetzt ist dein Zeitpunkt: ${q}, ${m}.`
 ];
 function rpgRemText(p, i) {
@@ -4387,7 +4444,7 @@ function rpgNotify() {
   const status = until && until >= t ? `Im Kalender bis ${rpgD(until).replace(/\.$/, '')}.${RPG.days(t, until) <= 3 ? ' Bald ablaufend: neue Termine erstellen.' : ''}` : 'Noch keine Erinnerungen im Kalender.';
   const perm = rpgBadgeOk() ? Notification.permission : 'na';
   const badge = perm === 'na' ? '<p class="r-goal">Geht nur, wenn FIGHT READY als App auf dem Home-Bildschirm liegt (Teilen → „Zum Home-Bildschirm“).</p>'
-    : perm === 'granted' ? `<p class="r-goal">Aktiv. Gerade: ${rpgBadgeN() ? rpgBadgeN() + ' ' + (rpgBadgeN() === 1 ? 'Feld fehlt' : 'Felder fehlen') + ' dem Wochenboss.' : 'Wochenboss erledigt, keine Zahl.'}</p>`
+    : perm === 'granted' ? `<p class="r-goal">Aktiv. Gerade: ${rpgBadgeN() ? rpgBadgeN() + ' ' + (rpgBadgeN() === 1 ? 'Tag fehlt' : 'Tage fehlen') + ' zum Wochenziel.' : 'Wochenziel erreicht, keine Zahl.'}</p>`
     : perm === 'denied' ? '<p class="r-goal">Blockiert. Erlauben kannst du es in den iPhone-Einstellungen → Mitteilungen → FIGHT READY.</p>'
     : '<button class="r-btn r-press" data-ract="nbadge">Zahl am App-Symbol einschalten</button>';
   return `<main class="wrap r-view"><div class="r-top"><button class="r-back r-press" data-tab="me">‹ Profil</button></div>
@@ -4407,7 +4464,7 @@ function rpgNotify() {
    </section>
    <h2 class="r-h">Sperrbildschirm während der Einheit</h2><div class="r-list">
     <button class="r-row r-press" data-ract="nnp" role="switch" aria-checked="${S.rpg.np !== false}"><span class="r-rowt"><b>Phase und Restzeit anzeigen</b><small>Wie bei Musik: Runde, Restzeit-Balken, Start/Pause und Weiter direkt auf dem Sperrbildschirm. Spielt eine stille Tonspur ab, Musik aus anderen Apps kann dabei pausieren.</small></span><span class="r-sw${S.rpg.np !== false ? ' on' : ''}" aria-hidden="true"></span></button></div>
-   <h2 class="r-h">Zahl am App-Symbol</h2><section class="r-card"><p class="r-goal">Zeigt, wie viele Felder dem Wochenboss noch fehlen. Aktualisiert sich, sobald du die App öffnest.</p>${badge}</section>
+   <h2 class="r-h">Zahl am App-Symbol</h2><section class="r-card"><p class="r-goal">Zeigt, wie viele Tage dir noch zum Wochenziel fehlen. Aktualisiert sich, sobald du die App öffnest.</p>${badge}</section>
    <h2 class="r-h">Widget und Seitentaste</h2><section class="r-card"><p class="r-goal">Widgets, Live Activity und die Aktionstaste gibt es auf dem iPhone nur für echte Apps aus dem App Store. Als Ersatz: FIGHT READY ins Dock legen, die Zahl am App-Symbol und die Sperrbildschirm-Anzeige oben.</p></section></main>`;
 }
 function rpgNotifyClick(ds) {
@@ -4473,9 +4530,9 @@ function rpgCoachLocal(q) {
   const k = q.toLowerCase();
   const out = (kurz, mehr) => ({ kurz, mehr: mehr || '', quellen: ['Deine App-Daten'], lokal: true });
   if (/pause|ruhetag|warum heute/.test(k)) {
-    if (p.kind === 'rest') return out('Heute ist Ruhetag laut deinem Plan. Erholung zählt voll für den Wochenboss, deine Serie bleibt. Spazieren, Mobility und früh schlafen bringen dich weiter als eine Extra-Einheit.', 'Ruhetage stellst du unter Profil → Einstellungen um. Änderungen gelten ab der nächsten Woche, damit du dir keine Woche schönrechnest.');
+    if (p.kind === 'rest') return out('Heute ist Ruhetag laut deinem Plan. Erholung zählt voll fürs Wochenziel, deine Serie bleibt. Spazieren, Mobility und früh schlafen bringen dich weiter als eine Extra-Einheit.', 'Ruhetage stellst du unter Profil → Einstellungen um. Änderungen gelten ab der nächsten Woche, damit du dir keine Woche schönrechnest.');
     if (sick) return out('Du bist krank gemeldet. Mit Fieber oder Gliederschmerzen trainierst du nicht, sonst wird die Pause länger. Serie und Rivale pausieren, das kostet dich nichts.', 'Wenn du wieder fit bist: Profil → „Wieder gesund“. Steig mit einer leichten Einheit ein.');
-    if (p.kind === 'lock') return out(ls.reason + ' Das ist eine Sicherheitsregel, keine Strafe. Erholung zählt heute voll für den Wochenboss.', ls.acute ? 'Heute und morgen nur Erholung. Danach ist Training ohne Kopfkontakt erlaubt, Sparring erst nach ärztlicher Freigabe. Alles dazu: Heute → roter Hinweis antippen.' : 'Training ohne Kopfkontakt ist erlaubt: Sack, Schatten, Kraft, Lauf. Die Freigabe trägst du auf der Seite „Sperren und Sicherheit“ ein, sobald ein Arzt dich untersucht hat.');
+    if (p.kind === 'lock') return out(ls.reason + ' Das ist eine Sicherheitsregel, keine Strafe. Erholung zählt heute voll fürs Wochenziel.', ls.acute ? 'Heute und morgen nur Erholung. Danach ist Training ohne Kopfkontakt erlaubt, Sparring erst nach ärztlicher Freigabe. Alles dazu: Heute → roter Hinweis antippen.' : 'Training ohne Kopfkontakt ist erlaubt: Sack, Schatten, Kraft, Lauf. Die Freigabe trägst du auf der Seite „Sperren und Sicherheit“ ein, sobald ein Arzt dich untersucht hat.');
     return out(`Heute ist keine Pause: ${rpgQName(p.main)}${p.main.mins ? ', ' + p.main.mins + ' min' : ''}. Fühlst du dich krank, melde dich krank, das kostet dich nichts.`, 'Müde ist nicht krank. Fang mit der ersten Runde an und entscheide dann. Bei Fieber, Gliederschmerzen oder Kopfsymptomen trainierst du nicht.');
   }
   if (/heute dran|was ist heute|heute/.test(k) && !/sparring/.test(k)) {
@@ -4496,7 +4553,7 @@ function rpgCoachLocal(q) {
   }
   if (/woche|planen|plan/.test(k)) {
     const L = rpgWeekLines(t), next = L.find(x => x.open);
-    const kurz = `Diese Woche: ${L.map(x => x.w + ' ' + x.what).join(', ')}. Wochenboss: ${b.n} von 4 Feldern${b.defeated ? ', schon besiegt' : ', noch ' + b.need}.` + (next && !b.defeated ? ` Nächster wichtiger Tag: ${next.w}.` : '');
+    const kurz = `Diese Woche: ${L.map(x => x.w + ' ' + x.what).join(', ')}. Wochenziel: ${b.n} von 4 Tagen${b.defeated ? ', schon erreicht' : ', noch ' + b.need}.` + (next && !b.defeated ? ` Nächster wichtiger Tag: ${next.w}.` : '');
     return out(kurz, L.map(x => `${x.w}: ${x.long}${x.dn ? ' ✓' : ''}`).join('\n') + '\nRuhe- und Sperrtage zählen als erfüllt.');
   }
   if (/sparring/.test(k)) {
@@ -4514,7 +4571,7 @@ function rpgCoachCtx(t) {
   return {
     heute: { datum: t, art: p.kind, quest: p.kind === 'train' ? { name: rpgQName(p.main), minuten: p.main.mins, ziel: p.main.goal } : null, grund: p.reason || null, erledigt: !!(S.rpg.log[t] || {})[p.main.id] },
     woche: rpgWeekLines(t).map(x => ({ tag: x.w, plan: x.long, erledigt: x.dn })),
-    wochenboss: { felder: b.n, braucht: RPG.BOSS_NEED }, sperre: ls.spar ? ls.reason : null, krank: RPG.isSick(S.rpg, t),
+    wochenziel: { tage: b.n, braucht: RPG.BOSS_NEED }, sperre: ls.spar ? ls.reason : null, krank: RPG.isSick(S.rpg, t),
     hartes_sparring: RPG.hardStatus(S.rpg, t), letzte_sparrings: (S.rpg.prot || []).filter(x => !x.imp).slice(-3).map(x => ({ datum: x.d, intensitaet: x.int, kopfsymptome: x.head, chips: x.chips })),
     fight_night: S.rpg.fight, verlauf_bisher: alt
   };
@@ -4598,7 +4655,7 @@ function rpgSettings() {
    <h2 class="r-h">Ruhetage</h2><section class="r-card">
     <p class="r-goal">Diese Woche: ${cur.length ? esc(RPG_WORDER.filter(w => cur.includes(w)).map(w => RPG_WD[w]).join(', ')) : 'keine'}. Änderungen gelten ab Montag, ${esc(rpgD(nm))}, damit du dir keine Woche schönrechnest.</p>
     <div class="r-wdays">${RPG_WORDER.map(w => { const on = pending.includes(w), fix = planRest.includes(w); return `<button class="r-pb r-press${on ? ' on' : ''}" data-rrest="${w}" aria-pressed="${on}" ${fix ? 'disabled' : ''}>${RPG_WD[w]}${fix ? '<small>Plan</small>' : ''}</button>`; }).join('')}</div>
-    <p class="r-label">Höchstens 3 Ruhetage. Ein zusätzlicher Ruhetag streicht die Einheit dieses Tages, er zählt aber für den Wochenboss.</p>
+    <p class="r-label">Höchstens 3 Ruhetage. Ein zusätzlicher Ruhetag streicht die Einheit dieses Tages, er zählt aber fürs Wochenziel.</p>
     ${changed ? `<button class="r-btn r-hlb r-press" data-ract="rsavew">Ab ${esc(rpgD(nm))} übernehmen</button>` : ''}</section>
    <h2 class="r-h">Haptik und Ton</h2><div class="r-list">${sw('haptic', 'Haptik', 'Kurzes Vibrieren bei Start, Rundenwechsel und Abschluss.')}${sw('sound', 'Ton', 'Signale im Timer: Rundenstart, Rundenende, 10 Sekunden vorher.')}</div>
    <h2 class="r-h">Sicherheitsregeln</h2><section class="r-card"><p class="r-label" style="margin:0 0 8px">Lesbar, nicht änderbar. Sie gehen jeder Spielregel vor.</p>${RPG.SAFETY.map(x => `<p class="r-goal" style="margin:0 0 8px">${esc(x)}</p>`).join('')}</section>
@@ -4741,6 +4798,44 @@ const RPG_STREAK_GOALS = [2, 4, 6, 8, 12, 16, 20, 26];
 function rpgSplitTitle(t) { const i = String(t || '').indexOf(': '); return i > 0 ? [t.slice(0, i), t.slice(i + 2)] : [t, '']; }
 
 /* ---------- Heute ---------- */
+/* Status-Fenster: XP und Level im Mittelpunkt (Fundament laut Recherche: ehrliches, nie sinkendes XP-System,
+   „noch X XP bis Level Y“ immer sichtbar). Darunter die Woche als Wochenziel (4 erfüllte Tage, Ruhetage zählen),
+   das die Wochen-Serie trägt. Kein Gegner, keine Lebensbalken. */
+const rpgXpFmt = n => Number(n || 0).toLocaleString('de-DE');
+function rpgWeekStrip(t, fd) {
+  const m = RPG.mon(t), b = RPG.bossWeek(S.rpg, rpgP, m, t), need = RPG.BOSS_NEED, hits = Math.min(b.n, need);
+  const WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+  const cls = { done: 'ok', rest: 'rec', lock: 'lck', pre: 'ok', miss: 'miss', open: 'open' }, lab = { done: 'erfüllt', rest: 'Ruhetag', lock: 'Sperrtag', pre: 'vor dem Start', miss: 'verpasst', open: 'offen' };
+  const cells = b.fields.map((f, i) => `<span class="r-bf ${cls[f.s]}${f.d === t ? ' now' : ''}" aria-label="${WD[i]} ${lab[f.s]}"><i>${f.s === 'lock' ? RPG_LOCK : f.s === 'rest' ? '☾' : f.ok ? '✓' : ''}</i><small>${WD[i]}</small></span>`).join('');
+  const msg = fd ? 'Heute zählt nur der Kampf.' : b.defeated ? 'Wochenziel erreicht · Serie +1' : b.lost ? 'Diesmal nicht. Freeze oder Comeback-Quest retten die Serie.' : 'Noch ' + b.need + ' ' + (b.need === 1 ? 'Tag' : 'Tage') + ' bis zum Wochenziel';
+  return `<button class="r-wk r-boss r-press${b.defeated ? ' ko' : ''}" data-tab="boss" aria-label="Wochenziel KW ${rpgKW(m)}: ${hits} von ${need} Tagen · Details">
+   <span class="r-wkh"><span class="r-label">Wochenziel · KW ${rpgKW(m)}</span><span class="r-num r-wkn">${hits}<small>/${need}</small></span></span>
+   <span class="r-bfs">${cells}</span><span class="r-label r-bmsg">${esc(msg)}</span></button>`;
+}
+function rpgStatus(p) {
+  const t = today(), fd = rpgFightDay(), st = RPG.streak(S.rpg, rpgP, t), xp = rpgXpNow(), L = rpgLvl(xp);
+  const date = new Date(t + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
+  const w = (() => { try { return fnWk(t) || {}; } catch (e) { return {}; } })();
+  const lg = S.rpg.log[t] || {}, qs = [p.main, ...p.sides], got = RPG.xpSum(S.rpg, t, t), can = qs.reduce((a, q) => a + (q.xp || 0), 0);
+  const dd = RPG.days(t, S.rpg.fight), n = (S.name || 'H').trim()[0].toUpperCase();
+  const seen = RPGX.xpSeen, from = seen != null && seen < xp && rpgLvl(seen).lv === L.lv ? Math.round(rpgLvl(seen).into / L.need * 100) : null; RPGX.xpSeen = xp;
+  const pct = Math.round(L.into / L.need * 100);
+  const chips = fd ? '' : `<div class="r-chips">
+    <span class="r-chip${st.n ? ' on' : ''}" aria-label="${st.n} ${st.n === 1 ? 'Woche' : 'Wochen'} Serie">${rpgIc('flame', 'r-ic')}<b>${st.n}</b></span>
+    <span class="r-chip r-frz" aria-label="${st.freezeLeft} Freeze diesen Monat">❄<b>${st.freezeLeft}</b></span>
+    <span class="r-chip r-xpc" aria-label="${rpgXpFmt(xp)} XP gesamt">★<b>${rpgXpFmt(xp)}</b></span></div>`;
+  const top = `<div class="r-top r-stop">${chips}<button class="r-av r-press" data-tab="me" aria-label="Profil">${esc(n)}</button></div>`;
+  if (fd) return top + `<section class="r-card r-stat"><p class="r-label">${esc(date)}</p><p class="r-title">Fight Night</p>${rpgWeekStrip(t, fd)}</section>`;
+  return top + `<section class="r-card r-stat" aria-label="Status">
+   <p class="r-label r-sth"><span>Status</span><span>${esc([date, (w.lab || '').split(' · ').slice(0, 2).join(' · ')].filter(Boolean).join(' · '))}</span></p>
+   <div class="r-stm">${rpgRing(L.into / L.need, 92, 6, 'r-lvr r-lvbig', `<small>LV.</small><b>${L.lv}</b>`)}
+    <div class="r-stx"><p class="r-label">Rang</p><p class="r-rank">${esc(rpgRank(L.lv))}</p>
+     <p class="r-num r-xpn">${rpgXpFmt(L.into)}<small> / ${rpgXpFmt(L.need)} XP</small></p></div></div>
+   <span class="r-bar r-xpb" aria-hidden="true"><i style="width:${pct}%${from != null ? ';--from:' + from + '%' : ''}" class="${from != null ? 'grow' : ''}"></i></span>
+   <p class="r-label r-xpl"><span>noch ${rpgXpFmt(L.left)} XP bis LV. ${L.lv + 1}</span><span class="r-today${got ? ' on' : ''}">Heute +${rpgXpFmt(got)} XP${can > got ? ' · offen ' + rpgXpFmt(Math.max(0, can - (qs.filter(q => lg[q.id]).reduce((a, q) => a + (q.xp || 0), 0)))) : ''}</span></p>
+   ${rpgWeekStrip(t, fd)}
+   <div class="r-stf">${rpgRivalLine()}<p class="r-label">${dd > 0 ? dd + ' Tage bis Fight Night' : ''}</p></div></section>`;
+}
 function rpgTopline() {
   const t = today(), fd = rpgFightDay(), st = RPG.streak(S.rpg, rpgP, t), L = rpgLvl(rpgXpNow());
   const date = new Date(t + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -4753,11 +4848,11 @@ function rpgTopline() {
 }
 function rpgMainCard(p) {
   const q = p.main, L = S.rpg.log[p.d] || {}, dn = L[q.id], rec = q.type === 'erholung', fd = rpgFightDay();
-  const goal = rec ? (p.kind === 'rest' ? 'Ruhetag zählt für den Wochenboss. Spazieren, Mobility, früh schlafen.' : 'Heute zählt Erholung: spazieren, Mobility, viel schlafen. Zählt voll für den Wochenboss.') : (q.goal || '');
+  const goal = rec ? (p.kind === 'rest' ? 'Ruhetag zählt fürs Wochenziel. Spazieren, Mobility, früh schlafen.' : 'Heute zählt Erholung: spazieren, Mobility, viel schlafen. Zählt voll fürs Wochenziel.') : (q.goal || '');
   const all = [q, ...p.sides], done = all.filter(x => L[x.id]).length;
   const [t1, t2] = rpgSplitTitle(q.title || RPG.NAME[q.type]);
   const b = RPG.bossWeek(S.rpg, rpgP, RPG.mon(p.d), p.d);
-  const tags = [rpgDur(q.mins), fd ? '' : '+' + q.xp + ' XP', !fd && !dn && !b.defeated && b.need ? 'Boss −1 Leben' : ''].filter(Boolean);
+  const tags = [rpgDur(q.mins), fd ? '' : '+' + q.xp + ' XP', !fd && !dn && !b.defeated && b.need ? 'Wochenziel +1' : ''].filter(Boolean);
   return `<button class="r-card r-main r-hero2 r-press t-${esc(q.type)}${rec ? ' r-rec' : ''}${dn ? ' r-done' : ''}" data-rwo="${esc(q.id)}" aria-label="Hauptquest ${esc(q.title || RPG.NAME[q.type])}: Übungen ansehen">
    ${rpgIc(q.type, 'r-glyph')}
    <span class="r-hrow"><span class="r-label">${dn ? '✓ Erledigt' : rec ? 'Heute' : 'Hauptquest'}</span>${all.length > 1 ? rpgRing(done / all.length, 46, 5, 'r-dayr', `<small>${done}/${all.length}</small>`) : ''}</span>
@@ -4795,11 +4890,11 @@ function rpgBento() {
 function rpgHeute() {
   if (!S.rpg.ifThen) return rpgOnb();
   const p = rpgDay(today());
-  return `<main class="wrap r-view r-heute">${rpgTopline()}${rpgLockChip(p)}${rpgMainCard(p)}
+  return `<main class="wrap r-view r-heute">${rpgStatus(p)}${rpgLockChip(p)}${rpgMainCard(p)}
    ${p.locked.length ? `<div class="r-list">${rpgLockedRows(p)}</div>` : ''}
    ${p.sides.length ? `<h2 class="r-h r-h2">Nebenquests</h2><div class="r-list">${rpgSideRows(p)}</div>` : ''}
-   ${(p.bonus || []).length ? `<h2 class="r-h r-h2">Bonus <span class="r-label r-free">freiwillig · zählt nicht für den Boss</span></h2><div class="r-list">${rpgSideRows(p, p.bonus)}</div>` : ''}
-   ${rpgBossBar()}${rpgBento()}</main>${rpgMainButton(p)}`;
+   ${(p.bonus || []).length ? `<h2 class="r-h r-h2">Bonus <span class="r-label r-free">freiwillig · zählt nicht fürs Wochenziel</span></h2><div class="r-list">${rpgSideRows(p, p.bonus)}</div>` : ''}
+   </main>${rpgMainButton(p)}`;
 }
 
 /* ---------- Weg ---------- */
