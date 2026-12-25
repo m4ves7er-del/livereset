@@ -883,6 +883,15 @@ button.r-dlink{background:none;border:0;padding:0;font:inherit;color:inherit;tex
 .r-drow.lck{opacity:.6}
 .r-late{margin-left:auto;white-space:nowrap;color:var(--r-hl);font-family:var(--r-sysf);text-transform:uppercase;letter-spacing:.08em;font-size:12px;border:1px solid var(--r-line);border-radius:4px;padding:8px 10px;min-height:40px}
 .r-dnav{display:flex;justify-content:space-between;margin-top:18px}
+/* Routine */
+.r-rt.on .r-box{background:var(--r-ok);border-color:var(--r-ok);color:#04101E}
+.r-rt .r-rowt small{white-space:normal}
+.r-food{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.r-fchip{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border-radius:6px;background:linear-gradient(90deg,rgba(20,40,72,.7),rgba(10,20,38,.7));border:1px solid rgba(60,200,255,.16);color:var(--r-tx);font:inherit;text-align:left}
+.r-fchip .r-box{flex:none;width:24px;height:24px}
+.r-fchip b{display:block;font-size:15px;font-weight:600}
+.r-fchip small{display:block;font-size:12px;color:var(--r-tx2)}
+.r-fchip.on .r-box{background:var(--r-ok);border-color:var(--r-ok);color:#04101E}
 
 </style>
 </head>
@@ -4222,7 +4231,7 @@ function rpgProtList() {
 /* ---------- Tabs und Rahmen ---------- */
 function rpgTabs() {
   const n = document.getElementById('tabs'); n.hidden = (!!S.rpg && !S.rpg.ifThen) || view === 'rq'; n.classList.add('r-tabs');
-  const cur = { rq: 'heute', boss: 'heute', ast: 'weg', sperre: 'heute', wo: 'heute', hist: 'weg', day: 'weg' }[view] || view;
+  const cur = { rq: 'heute', boss: 'heute', ast: 'weg', sperre: 'heute', wo: 'heute', hist: 'weg', day: 'weg', mob: 'heute' }[view] || view;
   n.innerHTML = Object.keys(RPG_TABS).map(k => `<button data-tab="${k}" class="${cur === k ? 'on' : ''}" aria-current="${cur === k ? 'page' : 'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RPG_ICON[k]}</svg>${RPG_TABS[k]}</button>`).join('');
 }
 function rpgFrame(html) {
@@ -4234,7 +4243,7 @@ function rpgFrame(html) {
   return back + html + sheet;
 }
 function rpgView(k, c) {
-  const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest, boss: rpgBoss, ast: rpgAst, sperre: rpgSperre, notify: rpgNotify, settings: rpgSettings, wo: rpgWorkout, hist: rpgHist, day: rpgDayView }[k];
+  const own = { heute: rpgHeute, weg: rpgWeg, coach: rpgCoach, me: rpgMe, rq: rpgQuest, boss: rpgBoss, ast: rpgAst, sperre: rpgSperre, notify: rpgNotify, settings: rpgSettings, wo: rpgWorkout, hist: rpgHist, day: rpgDayView, mob: rpgMob }[k];
   const old = { fight: fnOn() ? vFightFN : vFight, fortschritt: fnOn() ? vFortFN : vFortschritt, tools: vTools, essen: vEssen, journal: vJournal, profil: vProfil }[k];
   if (!own && !old) view = 'heute';
   return rpgFrame(own ? own() : old ? old(c) : rpgHeute());
@@ -4285,6 +4294,13 @@ function rpgClick(b, ds) {
   }
   if (ds.rwo) { RPGX.q = ds.rwo; view = 'wo'; rpgST(0); render(); return true; }
   if (ds.rday) { RPGX.day = ds.rday; view = 'day'; rpgST(0); render(); return true; }
+  if (ds.rdaily) {
+    const i = ds.rdaily.indexOf('|'), d = ds.rdaily.slice(0, i), k = ds.rdaily.slice(i + 1), t = today();
+    if (d !== t && RPG.days(d, t) !== 1) return true;
+    const was = rpgDailyDone(d, k); rpgRtToggle(d, k); const ms = rpgMsCheck(); save();
+    rpgHaptic(was ? RPGT.haptic.tap : RPGT.haptic.questDone); if (ms.length) setTimeout(() => rpgMsToast(ms), 300);
+    rpgRerender(true); return true;
+  }
   if (ds.rhmore) { RPGX.histN = (RPGX.histN || 4) + 4; rpgRerender(true); return true; }
   if (ds.rlate) {
     const i = ds.rlate.indexOf('|'), d = ds.rlate.slice(0, i), id = ds.rlate.slice(i + 1), r = rpgComplete(d, id, {});
@@ -4872,6 +4888,8 @@ function rpgMsCheck() {
   /* Erstes Sparring mit Protokoll (einmalig, keine Mengen-Belohnung) */
   const sp = RPG.entries(st, st.start, t).filter(e => e.spar).sort((a, b) => a.d.localeCompare(b.d))[0];
   if (sp) put('sp1', RPG_MS.sp1, 'Erstes Sparring mit Protokoll', sp.d);
+  /* 6-Wochen-Mobility-Test: an mindestens 30 von 42 Tagen gemacht */
+  if (st.mobStart && t >= RPG.add(st.mobStart, 41)) { const n = Object.keys(st.daily || {}).filter(d => d >= st.mobStart && d <= RPG.add(st.mobStart, 41) && st.daily[d].mob).length; if (n >= 30) put('mob6', 100, '6 Wochen Mobility-Test durchgezogen', RPG.add(st.mobStart, 41)); }
   st.msInit = 1;
   return got;
 }
@@ -4923,7 +4941,7 @@ function rpgWrDue() {
   if (m < RPG.mon(st.start) || (st.wr && st.wr >= RPG.mon(t))) return false;
   return rpgWeekXp(m) > 0;   /* leere Wochen nicht hervorheben (Recherche: verpasste Streaks nicht betonen) */
 }
-function rpgWeekXp(m) { const e = RPG.add(m, 6); return RPG.xpSum(S.rpg, m, e) + rpgMsXp(m, e); }
+function rpgWeekXp(m) { const e = RPG.add(m, 6); return RPG.xpSum(S.rpg, m, e) + rpgMsXp(m, e) + rpgDailyXp(m, e); }
 function rpgWrSheet() {
   const st = S.rpg, t = today(), m = RPG.add(RPG.mon(t), -7), e = RPG.add(m, 6), pm = RPG.add(m, -7), m0 = RPG.mon(st.start);
   const tot = rpgWeekXp(m), prev = pm >= m0 ? rpgWeekXp(pm) : null;
@@ -4954,6 +4972,108 @@ function rpgWrSheet() {
    <button class="r-btn r-hlb r-press" data-ract="wr">Neue Woche starten</button></section></div>`;
 }
 
+/* ---------- Tagesroutine: Supplemente, Mobility & Lockerheit ----------
+   Kleine tägliche Gewohnheiten mit wenig XP. Getrennt vom Trainings-Log (S.rpg.daily[d][key] = xp),
+   damit sie weder Wochenziel noch Skilltree oder Rivale verfälschen. Mobility-Inhalte nach der Zusammenfassung
+   des Nutzers (Studienlage + abgeleitete Übungsauswahl, 6-Wochen-Test). */
+const RPG_RT = [
+  { k: 'prot', t: 'Protein 150 g', s: 'über den Tag verteilt', xp: 10, g: 'Ernährung' },
+  { k: 'crea', t: 'Creatin', s: 'morgens', xp: 5, g: 'Ernährung' },
+  { k: 'vitd', t: 'Vitamin D', s: 'morgens', xp: 5, g: 'Ernährung' },
+  { k: 'omega', t: 'Omega-3', s: 'zum Essen', xp: 5, g: 'Ernährung' },
+  { k: 'mob', t: 'Mobility 10 min', s: '90/90 · Hüftbeuger · Rotation · Knie zur Wand', xp: 20, g: 'Mobility', more: 1 },
+  { k: 'eve', t: 'Abends dehnen', s: 'Brust, Hüftbeuger, Adduktoren · 2–3 × 30–120 s', xp: 10, g: 'Mobility', more: 1 },
+  { k: 'sigh', t: 'Cyclic Sighing 5 min', s: '2 × kurz durch die Nase ein, lang durch den Mund aus', xp: 10, g: 'Mobility', more: 1 }
+];
+const RPG_FILM = { t: 'Video-Check: Schattenboxen und Gang filmen', xp: 20 };
+function rpgDailyXp(from, to) {
+  const D = (S.rpg && S.rpg.daily) || {}; let s = 0;
+  for (const d in D) if ((!from || d >= from) && (!to || d <= to)) for (const k in D[d]) s += +D[d][k] || 0;
+  return s;
+}
+const rpgDailyDone = (d, k) => !!(((S.rpg.daily || {})[d] || {})[k]);
+function rpgFilmItems(d) {
+  const st = S.rpg, D = st.daily || {}, ever = k => Object.keys(D).some(x => D[x][k]), out = [];
+  if ((!ever('film0') && (!st.mobStart || d < RPG.add(st.mobStart, 42))) || rpgDailyDone(d, 'film0')) out.push({ k: 'film0', t: RPG_FILM.t, s: 'Startpunkt für den 6-Wochen-Test', xp: RPG_FILM.xp, g: 'Mobility' });
+  if (st.mobStart && d >= RPG.add(st.mobStart, 42) && (!ever('film6') || rpgDailyDone(d, 'film6'))) out.push({ k: 'film6', t: RPG_FILM.t + ' (nach 6 Wochen)', s: 'mit dem Start-Video vergleichen', xp: RPG_FILM.xp, g: 'Mobility' });
+  return out;
+}
+const rpgRtItems = d => [...RPG_RT, ...rpgFilmItems(d)];
+function rpgRtToggle(d, k) {
+  const it = rpgRtItems(d).find(x => x.k === k); if (!it) return;
+  S.rpg.daily = S.rpg.daily || {}; const day = S.rpg.daily[d] || (S.rpg.daily[d] = {});
+  if (day[k]) delete day[k]; else { day[k] = it.xp; if ((k === 'mob' || k === 'film0') && !S.rpg.mobStart) S.rpg.mobStart = d; }
+  if (!Object.keys(day).length) delete S.rpg.daily[d];
+}
+function rpgRtRows(d, editable) {
+  const fd = rpgFightDay(), its = rpgRtItems(d), food = its.filter(it => it.g === 'Ernährung');
+  const chips = `<div class="r-food">${food.map(it => { const dn = rpgDailyDone(d, it.k), tag = editable ? 'button' : 'span';
+    return `<${tag} class="r-fchip r-press${dn ? ' on' : ''}"${editable ? ` data-rdaily="${esc(d + '|' + it.k)}" role="checkbox" aria-checked="${dn}"` : ''}><span class="r-box" aria-hidden="true">${dn ? '✓' : ''}</span><span><b>${esc(it.t)}</b><small>${esc([it.s, fd ? '' : '+' + it.xp + ' XP'].filter(Boolean).join(' · '))}</small></span></${tag}>`; }).join('')}</div>`;
+  return chips + its.filter(it => it.g !== 'Ernährung').map(it => {
+    const dn = rpgDailyDone(d, it.k);
+    const box = editable ? `<button class="r-row r-side r-rt r-press${dn ? ' on' : ''}" data-rdaily="${esc(d + '|' + it.k)}" role="checkbox" aria-checked="${dn}">` : `<div class="r-row r-side r-rt${dn ? ' on' : ''}">`;
+    return `<div class="r-srow">${box}<span class="r-box" aria-hidden="true">${dn ? '✓' : ''}</span><span class="r-rowt"><b>${esc(it.t)}</b><small>${esc([it.s, fd ? '' : '+' + it.xp + ' XP'].filter(Boolean).join(' · '))}</small></span>${editable ? '</button>' : '</div>'}${it.more ? `<button class="r-sq r-press" data-tab="mob" aria-label="Anleitung: ${esc(it.t)}">›</button>` : ''}</div>`;
+  }).join('');
+}
+function rpgRoutineBlock(d) {
+  const its = rpgRtItems(d), n = its.filter(it => rpgDailyDone(d, it.k)).length;
+  return `<h2 class="r-h r-h2">Routine <span class="r-label r-free">${n}/${its.length} · zählt nicht fürs Wochenziel</span></h2><div class="r-list">${rpgRtRows(d, true)}</div>`;
+}
+
+/* ---------- Anleitung Mobility & Lockerheit ---------- */
+const RPG_MOB = {
+  kurz: 'Stretching allein macht dich nicht locker. Am meisten bringen Hüft- und Brustwirbelsäulen-Rotation, Kraft über den vollen Bewegungsradius und Entspannung unter Tempo.',
+  daily: [
+    ['90/90-Hüftwechsel', '2 × 6 je Seite', 'Hinteren Fuß kurz abheben. Rechts eine Runde mehr: Bei deiner linken Geraden dreht das Becken über die rechte Hüfte ein.', '90 90 hip switch'],
+    ['Hüftbeuger im Halbkniestand', '2 × 45 s je Seite', 'Po fest, kein Hohlkreuz.', 'half kneeling hip flexor stretch'],
+    ['Vierfüßler-Rotation, Po auf den Fersen', '2 × 8 je Seite', 'Beim Aufdrehen ausatmen.', 'quadruped thoracic rotation child pose'],
+    ['Knie zur Wand (Sprunggelenk)', '2 × 10 je Seite', 'Ferse bleibt unten.', 'knee to wall ankle mobility']
+  ],
+  kraft: [
+    ['Bulgarian Split Squat, tief', '2–3 × 8 je Seite', '', 'bulgarian split squat deep'],
+    ['Cossack Squat', '2–3 × 6 je Seite', '', 'cossack squat'],
+    ['Rumänisches Kreuzheben', '2–3 × 8', 'Langsam ablassen.', 'romanian deadlift'],
+    ['Y-Heben bäuchlings auf der Schrägbank', '2–3 × 12', 'Sehr leicht. Für die Schultern.', 'incline prone Y raise'],
+    ['Außenrotation in Seitlage, leichte Kurzhantel', '2–3 × 12 je Seite', 'Für die Schultern: Boxer mit mindestens drei Jahren Training zeigten am dominanten Arm öfter eine gestörte Schulterblattbewegung.', 'side lying external rotation dumbbell']
+  ],
+  vorher: ['Beinpendel', 'Ausfallschritt mit Rotation', 'Armkreisen', 'Lockeres Schattenboxen', 'Pro Muskel nicht länger als 60 s statisch dehnen, sonst leidet die Explosivität.'],
+  drill: [['Runde 1 · 2 min', '30 % Tempo, Schultern tief, Kiefer locker.'], ['Runde 2 · 2 min', 'Bei jedem Schlag kurz ausatmen, Faust erst am Ziel schließen.'], ['Runde 3 · 2 min', '5 s schnell, 10 s ganz locker.']],
+  merk: 'Locker hin, fest beim Treffer, locker zurück.',
+  abends: ['Brust, Hüftbeuger und Adduktoren.', 'Für dauerhaft mehr Beweglichkeit: 2–3 Sätze à 30–120 s pro Muskel, am besten täglich.'],
+  alltag: ['5 min Cyclic Sighing: zweimal kurz durch die Nase ein, lang durch den Mund aus. Hob die Stimmung stärker als Achtsamkeitsmeditation und senkte die Atemfrequenz.', 'Beim Gehen: Arme aus der Schulter schwingen lassen, Hände offen, Blick geradeaus.', 'Mehrmals täglich: Schultern 5 s hochziehen, dann fallen lassen.'],
+  studien: ['Haltung: Dehnen blieb in einer Meta-Analyse ohne Effekt, Kräftigung half deutlich, allerdings an Brust- und Halswirbelsäule, nicht an der Lende.', 'Wirkung auf andere: Einen lockeren, raumgreifenden Gang verbanden Beobachter mit Wärme und Extraversion, auch wenn solche Urteile oft falsch sind.', 'Schlaghand: 17 Elite-Boxer drehten den Rumpf bei der hinteren Geraden rund 73°, bei der vorderen nur etwa 43°.', 'Lockerheit beim Schlagen: Bei fünf Elite-MMA-Kämpfern zeigte sich oft das Muster Anspannen, Lösen, erneutes Anspannen beim Treffer. Ein Hinweis, kein Beweis.', 'Beweglichkeit: Krafttraining mit Gewichten schneidet ähnlich gut ab wie Dehnen.', 'Ob Mobility direkt härter schlagen lässt, ist kaum belegt. Die Übungsauswahl ist eine Ableitung daraus.']
+};
+const rpgMobEx = (list, lk) => list.map((e, i) => rpgWoEx(i + 1, e[0], e[1], e[2], false, e[3], lk)).join('');
+/* Zusatzkarten in der Workout-Ansicht: Kraft bekommt die Mobility-Kraft, Boxtage Aufwärmen und Locker-Drill */
+function rpgMobAdd(q) {
+  if (q.type === 'kraft') return rpgWoCard('Zusatz: Kraft über vollen Bewegungsradius', rpgMobEx(RPG_MOB.kraft, q.id) + '<p class="r-label r-wshort">Je 2–3 Sätze. Übungen, die schon im Plan stehen, nicht doppelt machen.</p>');
+  if (['sack', 'schatten', 'verein'].includes(q.type)) return rpgWoCard('Vorher · 6 min', rpgWoLines(RPG_MOB.vorher))
+    + rpgWoCard('Locker-Drill · 3 × 2 min', RPG_MOB.drill.map((r, i) => rpgWoEx(i + 1, r[0], '', r[1], false, '')).join('') + `<p class="r-wl"><b>Merksatz:</b> „${esc(RPG_MOB.merk)}“</p>`);
+  return '';
+}
+function rpgMob() {
+  const st = S.rpg, t = today(), dn = rpgDailyDone(t, 'mob');
+  let prog = '';
+  if (st.mobStart) {
+    const day = RPG.days(st.mobStart, t), wk = Math.min(6, Math.floor(day / 7) + 1);
+    const n = Object.keys(st.daily || {}).filter(d => d >= st.mobStart && d < RPG.add(st.mobStart, 42) && st.daily[d].mob).length;
+    prog = day < 42 ? `Test läuft: Woche ${wk} von 6 · ${n} von ${day + 1} Tagen gemacht` : `6 Wochen geschafft · ${n} von 42 Tagen. Zeit für das zweite Video.`;
+  } else prog = 'Start: einmal Schattenboxen und deinen Gang filmen, dann 6 Wochen täglich den 10-Minuten-Block.';
+  return `<main class="wrap r-view r-wo"><div class="r-top"><button class="r-back r-press" data-tab="heute">‹ Heute</button></div>
+   <p class="r-label">Routine · täglich ca. 10 min</p><h1 class="r-title">Mobility & Lockerheit</h1>
+   <p class="r-goal">${esc(RPG_MOB.kurz)}</p>
+   <section class="r-card r-wcard"><p class="r-wl"><b>6-Wochen-Test:</b> ${esc(prog)}</p><p class="r-label r-wshort">So lange lief ein Brustwirbelsäulen-Programm, das bei 42 Profifußballern die Rotation verbesserte. Der Block ersetzt dein bisheriges Hip-Mobility/Stretching.</p></section>
+   ${rpgWoCard('Täglich · ca. 10 min', rpgMobEx(RPG_MOB.daily))}
+   ${rpgWoCard('Di/Do im Krafttraining · je 2–3 Sätze', rpgMobEx(RPG_MOB.kraft))}
+   ${rpgWoCard('Rund ums Boxen: vorher · 6 min', rpgWoLines(RPG_MOB.vorher))}
+   ${rpgWoCard('Locker-Drill · 3 × 2 min', RPG_MOB.drill.map((r, i) => rpgWoEx(i + 1, r[0], '', r[1], false, '')).join('') + `<p class="r-wl"><b>Merksatz:</b> „${esc(RPG_MOB.merk)}“</p>`)}
+   ${rpgWoCard('Abends', rpgWoLines(RPG_MOB.abends))}
+   ${rpgWoCard('Gegen Verkrampfung im Alltag', rpgWoLines(RPG_MOB.alltag))}
+   <details class="r-plan r-tab"><summary>Was die Studien sagen</summary>${rpgWoLines(RPG_MOB.studien)}</details>
+   <p class="r-label r-wshort">Bei stechendem Schmerz, etwa vorne in der Hüfte: Übung weglassen und abklären lassen.</p></main>
+   <div class="r-cta r-wcta">${dn ? '<button class="r-btn r-btn2" disabled>Mobility heute erledigt ✓</button>' : `<button class="r-btn r-hlb r-press" data-rdaily="${t}|mob" data-rback="1">Mobility abhaken</button>`}</div>`;
+}
+
 /* ---------- Modernes Erscheinungsbild + Bindung (nach Etappe 7) ----------
    Heute: Spielerlevel mit Ring („noch X XP“), Serie mit Flamme und nächstem Ziel, Hero-Quest mit Symbol und Tagesring,
    Wochenboss mit Charakter und Lebensbalken, Kacheln für Serie und Fight Night.
@@ -4982,7 +5102,7 @@ function rpgLvl(xp) { let lv = 1, need = 400, into = xp; while (into >= need) { 
 /* Ränge entlang des Wegs zur Fight Night */
 const RPG_RANKS = [[1, 'Rekrut'], [3, 'Techniker'], [5, 'Sparringspartner'], [8, 'Kämpfer'], [11, 'Wettkämpfer'], [15, 'Fight Ready'], [20, 'Champion']];
 const rpgRank = lv => RPG_RANKS.filter(r => lv >= r[0]).pop()[1];
-const rpgXpNow = () => RPG.xpSum(S.rpg, S.rpg.start, today()) + rpgMsXp(null, today());
+const rpgXpNow = () => RPG.xpSum(S.rpg, S.rpg.start, today()) + rpgMsXp(null, today()) + rpgDailyXp(null, today());
 /* Wochenboss als Charakter: deine Gewohnheiten als Gegner, in der Kampfwoche „Dein altes Ich“ */
 const RPG_FOES = [
   ['Prokrastinor', 'Fang doch morgen an. Morgen ist auch noch ein Tag.', 'Okay … vielleicht war heute doch ein guter Tag.'],
@@ -5033,7 +5153,7 @@ function rpgStatus(p) {
   const t = today(), fd = rpgFightDay(), st = RPG.streak(S.rpg, rpgP, t), xp = rpgXpNow(), L = rpgLvl(xp);
   const date = new Date(t + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
   const w = (() => { try { return fnWk(t) || {}; } catch (e) { return {}; } })();
-  const lg = S.rpg.log[t] || {}, qs = [p.main, ...p.sides], got = RPG.xpSum(S.rpg, t, t) + rpgMsXp(t, t), can = qs.reduce((a, q) => a + (q.xp || 0), 0);
+  const lg = S.rpg.log[t] || {}, qs = [p.main, ...p.sides], got = RPG.xpSum(S.rpg, t, t) + rpgMsXp(t, t) + rpgDailyXp(t, t), can = qs.reduce((a, q) => a + (q.xp || 0), 0);
   const dd = RPG.days(t, S.rpg.fight), n = (S.name || 'H').trim()[0].toUpperCase();
   const seen = RPGX.xpSeen, from = seen != null && seen < xp && rpgLvl(seen).lv === L.lv ? Math.round(rpgLvl(seen).into / L.need * 100) : null; RPGX.xpSeen = xp;
   const pct = Math.round(L.into / L.need * 100);
@@ -5112,6 +5232,7 @@ function rpgHeute() {
    ${p.locked.length ? `<div class="r-list">${rpgLockedRows(p)}</div>` : ''}
    ${p.sides.length ? `<h2 class="r-h r-h2">Nebenquests</h2><div class="r-list">${rpgSideRows(p)}</div>` : ''}
    ${(p.bonus || []).length ? `<h2 class="r-h r-h2">Bonus <span class="r-label r-free">freiwillig · zählt nicht fürs Wochenziel</span></h2><div class="r-list">${rpgSideRows(p, p.bonus)}</div>` : ''}
+   ${rpgRoutineBlock(p.d)}
    </main>${rpgMainButton(p)}`;
 }
 
@@ -5257,6 +5378,7 @@ function rpgWorkout() {
     body += rpgWoCard('Ablauf', rpgWoLines(rest));
     body += rpgWoCard('Kombis und Merksatz', rpgWoLines(kombi));
   }
+  body += rpgMobAdd(q);
   if (r.min && r.min.t) body += `<p class="r-label r-wshort">Wenig Zeit? Kurzversion: ${esc(r.min.t)}.</p>`;
   if (q.spar) body += `<p class="r-label r-wshort">Danach kommt das kurze Sparring-Protokoll (Kopfsymptome ja/nein).</p>`;
   const alt = q.alt === 'verein' ? `<button class="r-link r-press" data-rdone="${esc(q.id)}|verein">Im Verein trainiert</button>` : '';
@@ -5316,15 +5438,15 @@ function rpgHist() {
   const st = S.rpg, t = today(), m0 = RPG.mon(st.start), n = RPGX.histN || 4;
   let html = '', w = RPG.mon(t), shown = 0;
   for (; w >= m0 && shown < n; w = RPG.add(w, -7), shown++) {
-    const b = RPG.bossWeek(st, rpgP, w, t), e = RPG.add(w, 6), xp = RPG.xpSum(st, w, e < t ? e : t) + rpgMsXp(w, e < t ? e : t);
+    const b = RPG.bossWeek(st, rpgP, w, t), e = RPG.add(w, 6), xp = RPG.xpSum(st, w, e < t ? e : t) + rpgMsXp(w, e < t ? e : t) + rpgDailyXp(w, e < t ? e : t);
     const rows = [];
     for (let i = 6; i >= 0; i--) {
       const d = RPG.add(w, i); if (d > t || d < st.start) continue;
       const p = rpgDay(d), L = st.log[d] || {}, f = b.fields[i] || {}, fs = RPG_FS[f.s] || ['open', ''];
       const all = [p.main, ...p.sides], nd = all.filter(q => L[q.id]).length, bon = (p.bonus || []).filter(q => L[q.id]).length;
-      const dxp = RPG.xpSum(st, d, d) + rpgMsXp(d, d), sets = Object.keys((st.sets || {})[d] || {}).length;
+      const rt = Object.keys((st.daily || {})[d] || {}).length, dxp = RPG.xpSum(st, d, d) + rpgMsXp(d, d) + rpgDailyXp(d, d), sets = Object.keys((st.sets || {})[d] || {}).length;
       const vals = ((S.fn || {}).tests || {})[d] || rpgKgList().some(x => x.d === d);
-      const sub = [d === t ? 'heute' : RPG.days(d, t) === 1 ? 'gestern' : '', fs[1], nd + '/' + all.length + ' Quests' + (bon ? ' + ' + bon + ' Bonus' : ''), dxp ? '+' + rpgXpFmt(dxp) + ' XP' : '', sets ? sets + ' Übungen geloggt' : '', vals ? 'Werte' : ''].filter(Boolean).join(' · ');
+      const sub = [d === t ? 'heute' : RPG.days(d, t) === 1 ? 'gestern' : '', fs[1], nd + '/' + all.length + ' Quests' + (bon ? ' + ' + bon + ' Bonus' : ''), dxp ? '+' + rpgXpFmt(dxp) + ' XP' : '', rt ? rt + ' Routine' : '', sets ? sets + ' Übungen geloggt' : '', vals ? 'Werte' : ''].filter(Boolean).join(' · ');
       const [t1] = rpgSplitTitle(p.main.title || RPG.NAME[p.main.type]);
       rows.push(`<button class="r-row r-press r-hday" data-rday="${d}"><span class="r-bf ${fs[0]}${d === t ? ' now' : ''}" aria-hidden="true"><i>${f.s === 'lock' ? RPG_LOCK : f.s === 'rest' ? '☾' : f.ok ? '✓' : ''}</i><small>${RPG_WD_L[i].slice(0, 2)}</small></span><span class="r-rowt"><b>${esc(rpgDM(d))} · ${esc(t1)}</b><small>${esc(sub)}</small></span><span class="r-chev" aria-hidden="true">›</span></button>`);
     }
@@ -5339,7 +5461,7 @@ function rpgDayView() {
   const p = rpgDay(d), L = st.log[d] || {}, late = RPG.days(d, t) === 1, i = RPG.dow(d);
   const b = RPG.bossWeek(st, rpgP, RPG.mon(d), t), f = b.fields[i] || {}, fs = RPG_FS[f.s] || ['open', ''];
   const w = (() => { try { return fnWk(d) || {}; } catch (e) { return {}; } })();
-  const dxp = RPG.xpSum(st, d, d) + rpgMsXp(d, d);
+  const dxp = RPG.xpSum(st, d, d) + rpgMsXp(d, d) + rpgDailyXp(d, d);
   const qrow = q => {
     const dn = !!L[q.id], role = q.role === 'main' ? 'Hauptquest' : q.role === 'bonus' ? 'Bonus' : q.comeback ? 'Comeback' : 'Nebenquest';
     const act = !dn && late && !rpgFightDay() ? `<button class="r-link r-press r-late" data-rlate="${esc(d + '|' + q.id)}">Nachtragen</button>` : '';
@@ -5359,6 +5481,7 @@ function rpgDayView() {
    <section class="r-card r-dsum"><span><b class="r-num">+${rpgXpFmt(dxp)}</b><small>XP</small></span><span><b class="r-num">${qs.filter(q => L[q.id]).length}/${qs.length}</b><small>Quests</small></span><span><b class="r-num">${Object.keys((st.sets || {})[d] || {}).length}</b><small>Übungen geloggt</small></span></section>
    <h2 class="r-h">Quests</h2><section class="r-card r-dq">${qs.map(qrow).join('')}${locked}
     ${late ? '<p class="r-label" style="margin-top:8px">Vergessen abzuhaken? Gestern lässt sich noch nachtragen.</p>' : ''}</section>
+   <h2 class="r-h">Routine</h2><div class="r-list">${rpgRtRows(d, d === t || late)}</div>
    ${ms.length ? `<h2 class="r-h">Meilensteine</h2>${rpgMsLines(ms)}` : ''}
    ${sets ? `<h2 class="r-h">Sätze</h2><section class="r-card r-wcard">${sets}</section>` : ''}
    ${vals.length ? `<h2 class="r-h">Werte</h2><section class="r-card r-wcard">${vals.map(v => `<p class="r-wl">${esc(v)}</p>`).join('')}</section>` : ''}
